@@ -52,6 +52,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "bgp-prefixes",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "bike-share",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -178,7 +183,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 21/24 runs (88%)",
+      "reason": "conf=0 in 20/24 runs (83%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -307,6 +312,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -323,6 +333,11 @@
     },
     {
       "sector": "nport-filings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nvd-new-cves",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -373,7 +388,7 @@
     },
     {
       "sector": "sec-filings",
-      "reason": "conf=0 in 22/24 runs (92%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -408,11 +423,6 @@
     },
     {
       "sector": "ted-tenders",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "theoretical-cs",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -482,17 +492,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "bgp-prefixes",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "cheapshark-deal-count",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -502,7 +502,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nvd-new-cves",
+      "sector": "theoretical-cs",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -510,7 +510,7 @@
   "investigate": [
     {
       "sector": "art-design",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "carbon-intensity",
@@ -518,7 +518,7 @@
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (78%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -534,7 +534,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -542,7 +542,7 @@
     },
     {
       "sector": "frankfurter-eursek",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -554,7 +554,7 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -609,12 +609,16 @@
       "reason": "spam (100%) but no config found in workers"
     },
     {
+      "sector": "nvd-new-cves-count",
+      "reason": "spam (92%) but no config found in workers"
+    },
+    {
       "sector": "open-digger-openrank-vscode",
       "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "open-source-packages",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -626,7 +630,7 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
@@ -634,7 +638,7 @@
     },
     {
       "sector": "pypi-packages",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -650,7 +654,7 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
@@ -670,11 +674,7 @@
     },
     {
       "sector": "whiskyhunter-lot-count",
-      "reason": "spam (67%) but no config found in workers"
-    },
-    {
-      "sector": "nvd-new-cves-count",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -839,6 +839,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "nvd-cve-count",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "open-source",
       "runs": 24,
       "avg_conf": 1.0
@@ -922,11 +927,6 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.92
-    },
-    {
-      "sector": "nvd-cve-count",
-      "runs": 24,
-      "avg_conf": 0.96
     }
   ]
 }
