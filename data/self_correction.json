@@ -87,6 +87,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "cloud-outages",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "cloud-status",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -277,11 +282,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "korean-culture",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "micar-casps",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -297,12 +297,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
+      "sector": "nasa-eonet",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "natural-disasters",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -332,11 +337,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "particle-physics",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "policy-rates",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -357,8 +357,18 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "renewable-energy",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "scaling-l2",
       "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "science-news",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -448,7 +458,7 @@
     },
     {
       "sector": "web-apps",
-      "reason": "conf=0 in 23/24 runs (96%)",
+      "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -477,28 +487,18 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "cloud-outages",
+      "sector": "korean-culture",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-eonet",
+      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nature-observations",
+      "sector": "particle-physics",
       "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "renewable-energy",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "science-news",
-      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -510,23 +510,23 @@
   "investigate": [
     {
       "sector": "art-design",
-      "reason": "spam (50%) but no config found in workers"
-    },
-    {
-      "sector": "carbon-intensity",
-      "reason": "spam (62%) but no config found in workers"
-    },
-    {
-      "sector": "cisa-kev-count",
       "reason": "spam (54%) but no config found in workers"
     },
     {
+      "sector": "carbon-intensity",
+      "reason": "spam (67%) but no config found in workers"
+    },
+    {
+      "sector": "cisa-kev-count",
+      "reason": "spam (58%) but no config found in workers"
+    },
+    {
       "sector": "cisa-kev-total",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -542,7 +542,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -550,7 +550,7 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -562,7 +562,7 @@
     },
     {
       "sector": "frankfurter-eursek",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -574,11 +574,11 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -629,6 +629,10 @@
       "reason": "spam (100%) but no config found in workers"
     },
     {
+      "sector": "npm-downloads-react",
+      "reason": "spam (54%) but no config found in workers"
+    },
+    {
       "sector": "nvd-new-cves-count",
       "reason": "spam (96%) but no config found in workers"
     },
@@ -638,7 +642,7 @@
     },
     {
       "sector": "open-source-packages",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -650,15 +654,15 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "pypi-packages",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -686,15 +690,11 @@
     },
     {
       "sector": "usgs-earthquake-count",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "usgs-elevated-volcanoes",
       "reason": "spam (100%) but no config found in workers"
-    },
-    {
-      "sector": "npm-downloads-react",
-      "reason": "spam (50%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -724,11 +724,6 @@
       "avg_conf": 1.0
     },
     {
-      "sector": "cern-opendata",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
       "sector": "clearlydefined-react-license",
       "runs": 24,
       "avg_conf": 0.96
@@ -751,7 +746,7 @@
     {
       "sector": "dbnomics-us-debt",
       "runs": 24,
-      "avg_conf": 0.88
+      "avg_conf": 0.83
     },
     {
       "sector": "deps-dev-react-versions",
@@ -770,11 +765,6 @@
     },
     {
       "sector": "doaj-articles",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "drug-recall",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -805,11 +795,6 @@
     },
     {
       "sector": "feodo-c2-count",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "food-drink",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -949,9 +934,14 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "cern-opendata",
+      "runs": 24,
+      "avg_conf": 0.96
+    },
+    {
       "sector": "zenodo-records",
       "runs": 24,
-      "avg_conf": 0.92
+      "avg_conf": 0.96
     }
   ]
 }
