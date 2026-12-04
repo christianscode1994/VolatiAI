@@ -312,6 +312,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "noaa-ndbc",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -352,11 +357,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "pypi-activity",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "radio-stations",
       "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -369,6 +369,11 @@
     {
       "sector": "scaling-l2",
       "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "science-news",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -407,11 +412,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "theoretical-cs",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "tobacco-reports",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -438,11 +438,6 @@
     },
     {
       "sector": "usgs-streamflow",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "usgs-water",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -492,12 +487,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nature-observations",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "science-news",
+      "sector": "pypi-activity",
       "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -505,20 +495,30 @@
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "theoretical-cs",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "usgs-water",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
     }
   ],
   "investigate": [
     {
       "sector": "carbon-intensity",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-total",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "cve-feed",
@@ -546,15 +546,15 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -570,7 +570,7 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -626,15 +626,11 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
       "reason": "spam (96%) but no config found in workers"
-    },
-    {
-      "sector": "open-digger-openrank-vscode",
-      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -647,10 +643,6 @@
     {
       "sector": "pypi-daily-requests",
       "reason": "spam (71%) but no config found in workers"
-    },
-    {
-      "sector": "pypi-downloads-requests",
-      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -683,6 +675,14 @@
     {
       "sector": "usgs-elevated-volcanoes",
       "reason": "spam (100%) but no config found in workers"
+    },
+    {
+      "sector": "open-digger-openrank-vscode",
+      "reason": "spam (88%) but no config found in workers"
+    },
+    {
+      "sector": "pypi-downloads-requests",
+      "reason": "spam (79%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -829,7 +829,7 @@
     {
       "sector": "librariesio-sourcerank-react",
       "runs": 24,
-      "avg_conf": 0.92
+      "avg_conf": 0.88
     },
     {
       "sector": "met-artworks",
