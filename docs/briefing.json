@@ -1,26 +1,26 @@
 {
   "sector": "volati-ai",
-  "ts": "2026-12-03T14:12:46Z",
+  "ts": "2026-12-04T09:25:39Z",
   "run_number": 24,
   "briefing": {
-    "headline": "5 of 43 signals \u00b7 211 sectors evaluated",
+    "headline": "5 of 42 signals \u00b7 211 sectors evaluated",
     "by_domain": {
       "other": {
-        "count": 42,
+        "count": 41,
         "sectors": [
           "cisa-kev-count",
           "cisa-kev-total",
           "dc-crime",
           "defi-fees-aave",
+          "defi-open-interest-total",
           "defi-total-tvl",
           "defillama-protocol-count",
+          "dex-ethereum-volume",
           "dex-total-volume-24h",
           "dex-uniswap-volume",
-          "espn-nba-score-count",
           "frankfurter-eursek",
           "frankfurter-eurusd",
           "fred-fedfunds",
-          "free-games",
           "github-recent-commits",
           "hackernews-top-scores",
           "home-assistant",
@@ -45,7 +45,6 @@
           "stablecoin-total-supply",
           "stablecoin-usdc-supply",
           "stablecoin-usdt-supply",
-          "steam-csgo-players",
           "steam-dota2-players",
           "tweetfeed-c2",
           "usgs-earthquake-count",
@@ -62,75 +61,73 @@
   },
   "signals": [
     {
-      "sector": "nvd-new-cves-count",
+      "sector": "defi-fees-aave",
       "severity": "alert",
-      "summary": "new_cves 1434 (+227.4% vs 30.1d ago)",
+      "summary": "fees_24h_usd 6041288 (+401.7% vs 32.2d ago)",
       "confidence": 1,
       "magnitude": null,
-      "pct_change": 227.39726027397262,
-      "log_rate": 0.0394,
-      "days": 30.1,
-      "fires_24": 23
+      "pct_change": 401.65560879204827,
+      "log_rate": 0.0501,
+      "days": 32.2,
+      "fires_24": 10
+    },
+    {
+      "sector": "dex-uniswap-volume",
+      "severity": "alert",
+      "summary": "uniswap_24h 4511353337 (+287.0% vs 32.3d ago)",
+      "confidence": 1,
+      "magnitude": null,
+      "pct_change": 286.9822931420435,
+      "log_rate": 0.0419,
+      "days": 32.3,
+      "fires_24": 16
+    },
+    {
+      "sector": "dex-ethereum-volume",
+      "severity": "alert",
+      "summary": "eth_24h 3803311448.5 (+219.8% vs 31.8d ago)",
+      "confidence": 1,
+      "magnitude": null,
+      "pct_change": 219.81901011012238,
+      "log_rate": 0.0366,
+      "days": 31.8,
+      "fires_24": 18
     },
     {
       "sector": "pocketworld-space-weather",
       "severity": "alert",
-      "summary": "event_count 3 (+200.0% vs 30.6d ago)",
+      "summary": "event_count 3 (+200.0% vs 31.4d ago)",
       "confidence": 1,
       "magnitude": null,
       "pct_change": 200,
-      "log_rate": 0.0359,
-      "days": 30.6,
+      "log_rate": 0.035,
+      "days": 31.4,
       "fires_24": 14
     },
     {
-      "sector": "espn-nba-score-count",
+      "sector": "usgs-earthquake-count",
       "severity": "alert",
-      "summary": "game_count 11 (+175.0% vs 31.5d ago)",
+      "summary": "m45_count 11 (+175.0% vs 29.6d ago)",
       "confidence": 1,
       "magnitude": null,
       "pct_change": 175,
-      "log_rate": 0.0321,
-      "days": 31.5,
-      "fires_24": 12
-    },
-    {
-      "sector": "defi-fees-aave",
-      "severity": "alert",
-      "summary": "fees_24h_usd 3064573 (+154.5% vs 31.4d ago)",
-      "confidence": 1,
-      "magnitude": null,
-      "pct_change": 154.47557441437553,
-      "log_rate": 0.0297,
-      "days": 31.4,
-      "fires_24": 9
-    },
-    {
-      "sector": "steam-dota2-players",
-      "severity": "alert",
-      "summary": "player_count 978814 (+112.8% vs 30.1d ago)",
-      "confidence": 1,
-      "magnitude": null,
-      "pct_change": 112.80230626744702,
-      "log_rate": 0.0251,
-      "days": 30.1,
-      "fires_24": 23
+      "log_rate": 0.0342,
+      "days": 29.6,
+      "fires_24": 21
     }
   ],
   "delta": {
-    "previous_ts": "2026-12-02 09:50",
-    "signals_before": 44,
-    "signals_after": 43,
+    "previous_ts": "2026-12-03 14:12",
+    "signals_before": 43,
+    "signals_after": 42,
     "new": [
-      "free-games",
-      "github-recent-commits",
-      "usgs-earthquake-count"
+      "defi-open-interest-total",
+      "dex-ethereum-volume"
     ],
     "dropped": [
-      "carbon-intensity",
-      "eu-open-data",
-      "npm-packages",
-      "radio-stations"
+      "espn-nba-score-count",
+      "free-games",
+      "steam-csgo-players"
     ],
     "persistent": [
       "cisa-kev-count",
@@ -142,10 +139,10 @@
       "defillama-protocol-count",
       "dex-total-volume-24h",
       "dex-uniswap-volume",
-      "espn-nba-score-count",
       "frankfurter-eursek",
       "frankfurter-eurusd",
       "fred-fedfunds",
+      "github-recent-commits",
       "hackernews-top-scores",
       "home-assistant",
       "ietf-datatracker",
@@ -169,215 +166,221 @@
       "stablecoin-total-supply",
       "stablecoin-usdc-supply",
       "stablecoin-usdt-supply",
-      "steam-csgo-players",
       "steam-dota2-players",
       "tweetfeed-c2",
+      "usgs-earthquake-count",
       "usgs-elevated-volcanoes"
     ],
     "movements": [
       {
         "sector": "cisa-kev-count",
-        "previous": "known_exploited 1810 (+2.5% vs 30.3d ago)",
-        "current": "known_exploited 1810 (+2.5% vs 31.5d ago)"
+        "previous": "known_exploited 1810 (+2.5% vs 31.5d ago)",
+        "current": "known_exploited 1811 (+2.5% vs 32.3d ago)"
       },
       {
         "sector": "cisa-kev-total",
-        "previous": "kev_count 1810 (+2.5% vs 30.3d ago)",
-        "current": "kev_count 1810 (+2.5% vs 31.5d ago)"
+        "previous": "kev_count 1810 (+2.5% vs 31.5d ago)",
+        "current": "kev_count 1811 (+2.5% vs 32.3d ago)"
       },
       {
         "sector": "cve-feed",
-        "previous": "New: CVE-2026-136486: The Widgetize Pages Light plugin for WordPress is vulnerab",
-        "current": "New: CVE-2026-143811: A vulnerability has been found in Survey Project up to 2.5"
+        "previous": "New: CVE-2026-143811: A vulnerability has been found in Survey Project up to 2.5",
+        "current": "New: CVE-2026-137449: Cross-Site request forgery (CSRF) vulnerability in DivvyDr"
       },
       {
         "sector": "dc-crime",
-        "previous": "crime_incidents 20284 (+9.7% vs 29.9d ago)",
-        "current": "crime_incidents 20395 (+10.3% vs 31.1d ago)"
+        "previous": "crime_incidents 20395 (+10.3% vs 31.1d ago)",
+        "current": "crime_incidents 20395 (+10.3% vs 31.9d ago)"
       },
       {
         "sector": "defi-fees-aave",
-        "previous": "fees_24h_usd 81672 (-93.2% vs 30.3d ago)",
-        "current": "fees_24h_usd 3064573 (+154.5% vs 31.4d ago)"
+        "previous": "fees_24h_usd 3064573 (+154.5% vs 31.4d ago)",
+        "current": "fees_24h_usd 6041288 (+401.7% vs 32.2d ago)"
       },
       {
         "sector": "defi-total-tvl",
-        "previous": "tvl_usd 67643257928 (-18.1% vs 29.8d ago)",
-        "current": "tvl_usd 61866683705 (-25.1% vs 31d ago)"
+        "previous": "tvl_usd 61866683705 (-25.1% vs 31d ago)",
+        "current": "tvl_usd 62085611044 (-26.7% vs 29.4d ago)"
       },
       {
         "sector": "defillama-protocol-count",
-        "previous": "protocol_count 9170 (+3.0% vs 29.9d ago)",
-        "current": "protocol_count 9171 (+3.0% vs 31.1d ago)"
+        "previous": "protocol_count 9171 (+3.0% vs 31.1d ago)",
+        "current": "protocol_count 9181 (+3.1% vs 31.9d ago)"
       },
       {
         "sector": "dex-total-volume-24h",
-        "previous": "total24h 7612258929.920002 (+39.4% vs 29.8d ago)",
-        "current": "total24h 6889628676.339999 (+26.2% vs 31d ago)"
+        "previous": "total24h 6889628676.339999 (+26.2% vs 31d ago)",
+        "current": "total24h 14892344826.770004 (+80.0% vs 29.4d ago)"
       },
       {
         "sector": "dex-uniswap-volume",
-        "previous": "uniswap_24h 1821490134.11 (+56.2% vs 30.3d ago)",
-        "current": "uniswap_24h 1513465402 (+29.8% vs 31.5d ago)"
-      },
-      {
-        "sector": "espn-nba-score-count",
-        "previous": "game_count 8 (+100.0% vs 30.3d ago)",
-        "current": "game_count 11 (+175.0% vs 31.5d ago)"
+        "previous": "uniswap_24h 1513465402 (+29.8% vs 31.5d ago)",
+        "current": "uniswap_24h 4511353337 (+287.0% vs 32.3d ago)"
       },
       {
         "sector": "frankfurter-eursek",
-        "previous": "eur_sek 11.196 (+2.3% vs 29.8d ago)",
-        "current": "eur_sek 11.228 (+2.6% vs 31d ago)"
+        "previous": "eur_sek 11.228 (+2.6% vs 31d ago)",
+        "current": "eur_sek 11.2225 (+2.5% vs 31.8d ago)"
       },
       {
         "sector": "frankfurter-eurusd",
-        "previous": "eur_usd 1.0907 (-2.8% vs 29.8d ago)",
-        "current": "eur_usd 1.0856 (-3.2% vs 31d ago)"
+        "previous": "eur_usd 1.0856 (-3.2% vs 31d ago)",
+        "current": "eur_usd 1.0827 (-3.5% vs 31.8d ago)"
       },
       {
         "sector": "fred-fedfunds",
-        "previous": "fedfunds 3.88 (+3.5% vs 30.3d ago)",
-        "current": "fedfunds 3.88 (+3.5% vs 31.5d ago)"
+        "previous": "fedfunds 3.88 (+3.5% vs 31.5d ago)",
+        "current": "fedfunds 3.88 (+3.5% vs 32.3d ago)"
+      },
+      {
+        "sector": "github-recent-commits",
+        "previous": "commit_count 28339255 (+13.1% vs 30.1d ago)",
+        "current": "commit_count 25975019 (-16.7% vs 29.4d ago)"
       },
       {
         "sector": "hackernews-top-scores",
-        "previous": "top10_score_sum 3562 (-44.9% vs 29.8d ago)",
-        "current": "top10_score_sum 3768 (-22.2% vs 30.1d ago)"
+        "previous": "top10_score_sum 3768 (-22.2% vs 30.1d ago)",
+        "current": "top10_score_sum 3585 (+29.4% vs 29.4d ago)"
       },
       {
         "sector": "home-assistant",
-        "previous": "installations 749862 (+4.4% vs 29.8d ago)",
-        "current": "installations 750458 (+4.5% vs 31d ago)"
+        "previous": "installations 750458 (+4.5% vs 31d ago)",
+        "current": "installations 751764 (+4.7% vs 31.8d ago)"
       },
       {
         "sector": "ietf-datatracker",
-        "previous": "rfc_count 9876 (+0.2% vs 30.3d ago)",
-        "current": "rfc_count 9877 (+0.2% vs 31.5d ago)"
+        "previous": "rfc_count 9877 (+0.2% vs 31.5d ago)",
+        "current": "rfc_count 9878 (+0.2% vs 32.3d ago)"
       },
       {
         "sector": "kraken-ada-usd",
-        "previous": "ada_usd 0.14795049999999998 (-22.5% vs 29.8d ago)",
-        "current": "ada_usd 0.14000600000000002 (-25.8% vs 30.1d ago)"
+        "previous": "ada_usd 0.14000600000000002 (-25.8% vs 30.1d ago)",
+        "current": "ada_usd 0.138312 (-30.8% vs 29.4d ago)"
       },
       {
         "sector": "kraken-btc-usd",
-        "previous": "btc_usd 59624.7 (-23.5% vs 29.8d ago)",
-        "current": "btc_usd 53270.2 (-30.7% vs 30.1d ago)"
+        "previous": "btc_usd 53270.2 (-30.7% vs 30.1d ago)",
+        "current": "btc_usd 51049.6 (-36.7% vs 29.4d ago)"
       },
       {
         "sector": "kraken-doge-usd",
-        "previous": "doge_usd 0.058969 (-21.9% vs 29.8d ago)",
-        "current": "doge_usd 0.0554883 (-25.2% vs 30.1d ago)"
+        "previous": "doge_usd 0.0554883 (-25.2% vs 30.1d ago)",
+        "current": "doge_usd 0.0550598 (-29.0% vs 29.4d ago)"
       },
       {
         "sector": "kraken-dot-usd",
-        "previous": "dot_usd 0.66275 (-29.6% vs 29.8d ago)",
-        "current": "dot_usd 0.6184499999999999 (-33.9% vs 30.1d ago)"
+        "previous": "dot_usd 0.6184499999999999 (-33.9% vs 30.1d ago)",
+        "current": "dot_usd 0.6022 (-37.6% vs 29.4d ago)"
       },
       {
         "sector": "kraken-eth-usd",
-        "previous": "eth_usd 1665.88 (-27.4% vs 29.8d ago)",
-        "current": "eth_usd 1574.21 (-30.5% vs 30.1d ago)"
+        "previous": "eth_usd 1574.21 (-30.5% vs 30.1d ago)",
+        "current": "eth_usd 1548.66 (-36.4% vs 29.4d ago)"
       },
       {
         "sector": "kraken-link-usd",
-        "previous": "link_usd 8.91723 (-21.6% vs 29.8d ago)",
-        "current": "link_usd 8.60279 (-22.4% vs 30.1d ago)"
+        "previous": "link_usd 8.60279 (-22.4% vs 30.1d ago)",
+        "current": "link_usd 8.46153 (-26.8% vs 29.4d ago)"
       },
       {
         "sector": "kraken-sol-usd",
-        "previous": "sol_usd 72.27000000000001 (-23.6% vs 29.8d ago)",
-        "current": "sol_usd 66.71000000000001 (-27.7% vs 30.1d ago)"
+        "previous": "sol_usd 66.71000000000001 (-27.7% vs 30.1d ago)",
+        "current": "sol_usd 67.00999999999999 (-30.2% vs 29.4d ago)"
       },
       {
         "sector": "kraken-xrp-usd",
-        "previous": "xrp_usd 0.939 (-25.3% vs 29.8d ago)",
-        "current": "xrp_usd 0.8833 (-29.5% vs 30.1d ago)"
+        "previous": "xrp_usd 0.8833 (-29.5% vs 30.1d ago)",
+        "current": "xrp_usd 0.824 (-37.2% vs 29.4d ago)"
       },
       {
         "sector": "nbp-gold-spot",
-        "previous": "pln_per_gram 477.97 (-5.1% vs 29.9d ago)",
-        "current": "pln_per_gram 475.33 (-5.6% vs 31.1d ago)"
+        "previous": "pln_per_gram 475.33 (-5.6% vs 31.1d ago)",
+        "current": "pln_per_gram 487.55 (-1.9% vs 29.9d ago)"
       },
       {
         "sector": "noaa-spaceweather-alerts",
-        "previous": "active_alerts 51 (-48.5% vs 29.8d ago)",
-        "current": "active_alerts 52 (-46.9% vs 30.2d ago)"
+        "previous": "active_alerts 52 (-46.9% vs 30.2d ago)",
+        "current": "active_alerts 52 (-40.2% vs 29.4d ago)"
       },
       {
         "sector": "npm-downloads-react",
-        "previous": "downloads 43324830 (+93.6% vs 29.8d ago)",
-        "current": "downloads 47641731 (+112.9% vs 31d ago)"
+        "previous": "downloads 47641731 (+112.9% vs 31d ago)",
+        "current": "downloads 47641731 (+13.2% vs 29.9d ago)"
       },
       {
         "sector": "nvd-new-cves-count",
-        "previous": "new_cves 690 (+243.3% vs 29.8d ago)",
-        "current": "new_cves 1434 (+227.4% vs 30.1d ago)"
+        "previous": "new_cves 1434 (+227.4% vs 30.1d ago)",
+        "current": "new_cves 1040 (+136.9% vs 29.4d ago)"
       },
       {
         "sector": "open-digger-openrank-vscode",
-        "previous": "openrank 611.02 (+43.8% vs 30.3d ago)",
-        "current": "openrank 616.2 (+45.0% vs 31.5d ago)"
+        "previous": "openrank 616.2 (+45.0% vs 31.5d ago)",
+        "current": "openrank 616.2 (+45.0% vs 32.3d ago)"
       },
       {
         "sector": "phishunt-domains",
-        "previous": "active_phishings 756 (-30.6% vs 29.8d ago)",
-        "current": "active_phishings 741 (-32.0% vs 30.2d ago)"
+        "previous": "active_phishings 741 (-32.0% vs 30.2d ago)",
+        "current": "active_phishings 744 (-33.6% vs 29.4d ago)"
       },
       {
         "sector": "pocketworld-space-weather",
-        "previous": "event_count 2 (+100.0% vs 30.3d ago)",
-        "current": "event_count 3 (+200.0% vs 30.6d ago)"
+        "previous": "event_count 3 (+200.0% vs 30.6d ago)",
+        "current": "event_count 3 (+200.0% vs 31.4d ago)"
       },
       {
         "sector": "pypi-daily-requests",
-        "previous": "downloads 56777693 (+48.8% vs 30.3d ago)",
-        "current": "downloads 58005403 (+52.1% vs 31.5d ago)"
+        "previous": "downloads 58005403 (+52.1% vs 31.5d ago)",
+        "current": "downloads 56680668 (+48.6% vs 32.3d ago)"
       },
       {
         "sector": "pypi-downloads-requests",
-        "previous": "last_day 56777693 (+48.8% vs 30.3d ago)",
-        "current": "last_day 58005403 (+52.1% vs 31.5d ago)"
+        "previous": "last_day 58005403 (+52.1% vs 31.5d ago)",
+        "current": "last_day 56680668 (+48.6% vs 32.3d ago)"
       },
       {
         "sector": "stablecoin-total-supply",
-        "previous": "total_usd 281422719398.09125 (-6.5% vs 29.8d ago)",
-        "current": "total_usd 280889201509.7571 (-6.7% vs 31d ago)"
+        "previous": "total_usd 280889201509.7571 (-6.7% vs 31d ago)",
+        "current": "total_usd 279926055465.84045 (-7.0% vs 31.8d ago)"
       },
       {
         "sector": "stablecoin-usdc-supply",
-        "previous": "usdc_usd 68761094597.42822 (-3.6% vs 29.8d ago)",
-        "current": "usdc_usd 68391475388.32851 (-4.1% vs 31d ago)"
+        "previous": "usdc_usd 68391475388.32851 (-4.1% vs 31d ago)",
+        "current": "usdc_usd 68233127218.4012 (-4.4% vs 31.8d ago)"
       },
       {
         "sector": "stablecoin-usdt-supply",
-        "previous": "usdt_usd 173171176813.38446 (-4.5% vs 29.8d ago)",
-        "current": "usdt_usd 172920671823.86984 (-4.6% vs 31d ago)"
-      },
-      {
-        "sector": "steam-csgo-players",
-        "previous": "player_count 654336 (-36.9% vs 29.8d ago)",
-        "current": "player_count 1119032 (+64.0% vs 30.1d ago)"
+        "previous": "usdt_usd 172920671823.86984 (-4.6% vs 31d ago)",
+        "current": "usdt_usd 172263594915.73444 (-5.0% vs 31.8d ago)"
       },
       {
         "sector": "steam-dota2-players",
-        "previous": "player_count 504296 (-27.5% vs 29.8d ago)",
-        "current": "player_count 978814 (+112.8% vs 30.1d ago)"
+        "previous": "player_count 978814 (+112.8% vs 30.1d ago)",
+        "current": "player_count 611210 (+57.5% vs 29.4d ago)"
       },
       {
         "sector": "tweetfeed-c2",
-        "previous": "weekly_c2_ips 241 (+88.3% vs 29.8d ago)",
-        "current": "weekly_c2_ips 234 (+82.8% vs 31d ago)"
+        "previous": "weekly_c2_ips 234 (+82.8% vs 31d ago)",
+        "current": "weekly_c2_ips 239 (-32.1% vs 29.4d ago)"
+      },
+      {
+        "sector": "usgs-earthquake-count",
+        "previous": "m45_count 16 (+60.0% vs 30.2d ago)",
+        "current": "m45_count 11 (+175.0% vs 29.6d ago)"
       },
       {
         "sector": "usgs-elevated-volcanoes",
-        "previous": "elevated_count 3 (-25.0% vs 30.3d ago)",
-        "current": "elevated_count 3 (-25.0% vs 31.5d ago)"
+        "previous": "elevated_count 3 (-25.0% vs 31.5d ago)",
+        "current": "elevated_count 3 (-25.0% vs 32.3d ago)"
       }
     ]
   },
   "watchlist": [
+    {
+      "sector": "espn-nba-score-count",
+      "avg_volatility": 81.25,
+      "max_volatility": 233.33,
+      "fires_in_window": 12
+    },
     {
       "sector": "pypi-activity",
       "avg_volatility": 73.93,
@@ -385,10 +388,10 @@
       "fires_in_window": 1
     },
     {
-      "sector": "dex-ethereum-volume",
-      "avg_volatility": 58.27,
-      "max_volatility": 150.26,
-      "fires_in_window": 18
+      "sector": "steam-csgo-players",
+      "avg_volatility": 34.55,
+      "max_volatility": 64.03,
+      "fires_in_window": 19
     },
     {
       "sector": "13f-holdings",
@@ -397,38 +400,32 @@
       "fires_in_window": 0
     },
     {
-      "sector": "defi-open-interest-total",
-      "avg_volatility": 19.24,
-      "max_volatility": 22.66,
-      "fires_in_window": 9
-    },
-    {
       "sector": "whiskyhunter-lot-count",
       "avg_volatility": 15.72,
       "max_volatility": 15.72,
-      "fires_in_window": 9
+      "fires_in_window": 8
     },
     {
       "sector": "espn-nfl-score-count",
-      "avg_volatility": 10.71,
+      "avg_volatility": 10.88,
       "max_volatility": 14.29,
       "fires_in_window": 0
     },
     {
       "sector": "usgs-streamflow-mississippi",
-      "avg_volatility": 10.39,
+      "avg_volatility": 10.58,
       "max_volatility": 21.56,
       "fires_in_window": 0
     },
     {
       "sector": "usgs-earthquakes",
-      "avg_volatility": 9.5,
+      "avg_volatility": 9.54,
       "max_volatility": 10.37,
       "fires_in_window": 0
     },
     {
       "sector": "usgs-earthquakes-emsc",
-      "avg_volatility": 8.93,
+      "avg_volatility": 8.94,
       "max_volatility": 9.68,
       "fires_in_window": 0
     },
@@ -441,8 +438,8 @@
   ],
   "stats": {
     "total_sectors": 211,
-    "firing_sectors": 43,
-    "fire_rate_pct": 20.38,
+    "firing_sectors": 42,
+    "fire_rate_pct": 19.91,
     "runs_in_history": 24
   }
 }
