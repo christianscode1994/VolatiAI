@@ -307,7 +307,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "natural-disasters",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -412,11 +422,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "theoretical-cs",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "tobacco-reports",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -492,17 +497,12 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nature-observations",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "sec-filings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "theoretical-cs",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -514,11 +514,11 @@
     },
     {
       "sector": "cisa-kev-count",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-total",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "cve-feed",
@@ -527,6 +527,10 @@
     {
       "sector": "dc-crime",
       "reason": "spam (100%) but no config found in workers"
+    },
+    {
+      "sector": "defi-open-interest-total",
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -554,7 +558,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -570,7 +574,7 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -629,10 +633,6 @@
       "reason": "spam (67%) but no config found in workers"
     },
     {
-      "sector": "nvd-new-cves-count",
-      "reason": "spam (96%) but no config found in workers"
-    },
-    {
       "sector": "open-digger-openrank-vscode",
       "reason": "spam (92%) but no config found in workers"
     },
@@ -642,7 +642,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -650,7 +650,7 @@
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -670,7 +670,7 @@
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -683,6 +683,10 @@
     {
       "sector": "usgs-elevated-volcanoes",
       "reason": "spam (100%) but no config found in workers"
+    },
+    {
+      "sector": "nvd-new-cves-count",
+      "reason": "spam (96%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -829,7 +833,7 @@
     {
       "sector": "librariesio-sourcerank-react",
       "runs": 24,
-      "avg_conf": 0.83
+      "avg_conf": 0.79
     },
     {
       "sector": "met-artworks",
@@ -894,7 +898,7 @@
     {
       "sector": "usgs-earthquakes-emsc",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "usgs-streamflow-mississippi",
