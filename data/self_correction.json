@@ -223,7 +223,7 @@
     },
     {
       "sector": "form-d-filings",
-      "reason": "conf=0 in 23/24 runs (96%)",
+      "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -288,7 +288,7 @@
     },
     {
       "sector": "librariesio-sourcerank-react",
-      "reason": "conf=0 in 10/24 runs (42%)",
+      "reason": "conf=0 in 11/24 runs (46%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -318,11 +318,6 @@
     },
     {
       "sector": "natural-disasters",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -452,6 +447,16 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "unesco-sites",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "usgs-streamflow",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "usgs-water",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -497,17 +502,12 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "sec-filings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "unesco-sites",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "usgs-streamflow",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -535,7 +535,7 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "defi-open-interest-total",
@@ -559,7 +559,7 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -587,7 +587,7 @@
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -631,7 +631,7 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (100%) but no config found in workers"
+      "reason": "spam (96%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
@@ -639,10 +639,14 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
+      "reason": "spam (100%) but no config found in workers"
+    },
+    {
+      "sector": "open-digger-openrank-vscode",
       "reason": "spam (100%) but no config found in workers"
     },
     {
@@ -651,7 +655,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -659,7 +663,7 @@
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -675,7 +679,7 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
@@ -691,11 +695,7 @@
     },
     {
       "sector": "usgs-elevated-volcanoes",
-      "reason": "spam (83%) but no config found in workers"
-    },
-    {
-      "sector": "open-digger-openrank-vscode",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -717,7 +717,7 @@
     {
       "sector": "books",
       "runs": 24,
-      "avg_conf": 0.96
+      "avg_conf": 0.92
     },
     {
       "sector": "btc-exchange-spread",
@@ -748,6 +748,11 @@
       "sector": "datacite-dois",
       "runs": 24,
       "avg_conf": 1.0
+    },
+    {
+      "sector": "dbnomics-us-debt",
+      "runs": 24,
+      "avg_conf": 0.75
     },
     {
       "sector": "deps-dev-react-versions",
@@ -933,11 +938,6 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 1.0
-    },
-    {
-      "sector": "dbnomics-us-debt",
-      "runs": 24,
-      "avg_conf": 0.71
     }
   ]
 }
