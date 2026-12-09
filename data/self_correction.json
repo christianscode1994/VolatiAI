@@ -162,11 +162,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "energy-carbon",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "epa-envirofacts",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -288,7 +283,7 @@
     },
     {
       "sector": "librariesio-sourcerank-react",
-      "reason": "conf=0 in 11/24 runs (46%)",
+      "reason": "conf=0 in 12/24 runs (50%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -502,6 +497,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "energy-carbon",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -535,7 +535,7 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "defi-open-interest-total",
@@ -555,7 +555,7 @@
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
@@ -563,7 +563,7 @@
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
@@ -587,7 +587,7 @@
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -631,15 +631,11 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
       "reason": "spam (100%) but no config found in workers"
-    },
-    {
-      "sector": "npm-downloads-react",
-      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -655,7 +651,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -663,7 +659,7 @@
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -695,7 +691,11 @@
     },
     {
       "sector": "usgs-elevated-volcanoes",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
+    },
+    {
+      "sector": "npm-downloads-react",
+      "reason": "spam (75%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -846,11 +846,6 @@
     },
     {
       "sector": "nvd-cve-count",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "open-source",
       "runs": 24,
       "avg_conf": 1.0
     },
