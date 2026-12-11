@@ -288,7 +288,7 @@
     },
     {
       "sector": "librariesio-sourcerank-react",
-      "reason": "conf=0 in 14/24 runs (58%)",
+      "reason": "conf=0 in 15/24 runs (62%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -442,6 +442,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "uk-flood-warnings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "un-governance",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -505,11 +510,6 @@
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "uk-flood-warnings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
     }
   ],
   "investigate": [
@@ -535,11 +535,11 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "defi-open-interest-total",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -555,11 +555,11 @@
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -579,7 +579,7 @@
     },
     {
       "sector": "fred-fedfunds",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "github-recent-commits",
@@ -647,7 +647,7 @@
     },
     {
       "sector": "open-digger-openrank-vscode",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -659,11 +659,11 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -671,7 +671,7 @@
     },
     {
       "sector": "stablecoin-usdc-supply",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -695,7 +695,7 @@
     },
     {
       "sector": "usgs-elevated-volcanoes",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -727,12 +727,7 @@
     {
       "sector": "cern-opendata",
       "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "clearlydefined-react-license",
-      "runs": 24,
-      "avg_conf": 0.88
+      "avg_conf": 0.96
     },
     {
       "sector": "cleveland-artworks",
@@ -933,6 +928,11 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.96
+    },
+    {
+      "sector": "clearlydefined-react-license",
+      "runs": 24,
+      "avg_conf": 0.88
     }
   ]
 }
