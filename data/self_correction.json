@@ -288,7 +288,7 @@
     },
     {
       "sector": "librariesio-sourcerank-react",
-      "reason": "conf=0 in 18/24 runs (75%)",
+      "reason": "conf=0 in 19/24 runs (79%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -303,6 +303,21 @@
     },
     {
       "sector": "monero-network",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nasa-eonet",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -348,7 +363,7 @@
     },
     {
       "sector": "pypi-activity",
-      "reason": "conf=0 in 23/24 runs (96%)",
+      "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -487,21 +502,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-eonet",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "natural-disasters",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -514,8 +514,12 @@
   ],
   "investigate": [
     {
+      "sector": "art-design",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "carbon-intensity",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-count",
@@ -527,7 +531,7 @@
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -535,11 +539,11 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "defi-open-interest-total",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -551,7 +555,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -567,7 +571,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -579,11 +583,11 @@
     },
     {
       "sector": "fred-fedfunds",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -647,7 +651,11 @@
     },
     {
       "sector": "open-digger-openrank-vscode",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
+    },
+    {
+      "sector": "open-source-packages",
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -662,12 +670,20 @@
       "reason": "spam (58%) but no config found in workers"
     },
     {
+      "sector": "pypi-downloads-requests",
+      "reason": "spam (58%) but no config found in workers"
+    },
+    {
+      "sector": "pypi-packages",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "stablecoin-total-supply",
       "reason": "spam (100%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdc-supply",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -675,7 +691,7 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
@@ -687,15 +703,7 @@
     },
     {
       "sector": "usgs-earthquake-count",
-      "reason": "spam (71%) but no config found in workers"
-    },
-    {
-      "sector": "usgs-elevated-volcanoes",
-      "reason": "spam (50%) but no config found in workers"
-    },
-    {
-      "sector": "pypi-downloads-requests",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -748,11 +756,6 @@
       "sector": "datacite-dois",
       "runs": 24,
       "avg_conf": 1.0
-    },
-    {
-      "sector": "dbnomics-us-debt",
-      "runs": 24,
-      "avg_conf": 0.75
     },
     {
       "sector": "deps-dev-react-versions",
@@ -897,7 +900,7 @@
     {
       "sector": "usgs-streamflow-mississippi",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "vehicles",
@@ -928,6 +931,11 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.96
+    },
+    {
+      "sector": "dbnomics-us-debt",
+      "runs": 24,
+      "avg_conf": 0.75
     }
   ]
 }
