@@ -282,8 +282,13 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "korean-culture",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "librariesio-sourcerank-react",
-      "reason": "conf=0 in 20/24 runs (83%)",
+      "reason": "conf=0 in 21/24 runs (88%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -307,7 +312,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nature-observations",
+      "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -492,17 +497,12 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "korean-culture",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "nasa-eonet",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "natural-disasters",
+      "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -515,7 +515,7 @@
   "investigate": [
     {
       "sector": "art-design",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "carbon-intensity",
@@ -571,7 +571,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -583,15 +583,15 @@
     },
     {
       "sector": "fred-fedfunds",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -651,11 +651,11 @@
     },
     {
       "sector": "open-digger-openrank-vscode",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "open-source-packages",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -663,7 +663,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -671,11 +671,11 @@
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "pypi-packages",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
@@ -723,6 +723,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "books",
+      "runs": 24,
+      "avg_conf": 0.96
+    },
+    {
       "sector": "btc-exchange-spread",
       "runs": 24,
       "avg_conf": 1.0
@@ -751,11 +756,6 @@
       "sector": "datacite-dois",
       "runs": 24,
       "avg_conf": 1.0
-    },
-    {
-      "sector": "dbnomics-us-debt",
-      "runs": 24,
-      "avg_conf": 0.79
     },
     {
       "sector": "deps-dev-react-versions",
@@ -918,9 +918,9 @@
       "avg_conf": 0.96
     },
     {
-      "sector": "books",
+      "sector": "dbnomics-us-debt",
       "runs": 24,
-      "avg_conf": 0.92
+      "avg_conf": 0.79
     }
   ]
 }
