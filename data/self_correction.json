@@ -157,6 +157,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "emsc-earthquakes",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "energy-carbon",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -173,7 +178,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 20/24 runs (83%)",
+      "reason": "conf=0 in 21/24 runs (88%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -273,11 +278,6 @@
     },
     {
       "sector": "kaspa-blockdag",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "korean-culture",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -452,11 +452,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "usgs-water",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "volcano-alerts",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -497,7 +492,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "emsc-earthquakes",
+      "sector": "korean-culture",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -510,16 +505,17 @@
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "usgs-water",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
     }
   ],
   "investigate": [
     {
-      "sector": "art-design",
-      "reason": "spam (50%) but no config found in workers"
-    },
-    {
       "sector": "carbon-intensity",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-count",
@@ -551,15 +547,15 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -567,7 +563,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -579,7 +575,7 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -627,7 +623,7 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
@@ -640,10 +636,6 @@
     {
       "sector": "nvd-new-cves-count",
       "reason": "spam (100%) but no config found in workers"
-    },
-    {
-      "sector": "open-source-packages",
-      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -659,15 +651,11 @@
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (50%) but no config found in workers"
-    },
-    {
-      "sector": "pypi-packages",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -679,7 +667,7 @@
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -687,7 +675,7 @@
     },
     {
       "sector": "usgs-earthquake-count",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -738,6 +726,11 @@
     },
     {
       "sector": "datacite-dois",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
+      "sector": "dbnomics-us-debt",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -812,6 +805,11 @@
       "avg_conf": 0.96
     },
     {
+      "sector": "huggingface-models",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "met-artworks",
       "runs": 24,
       "avg_conf": 1.0
@@ -862,6 +860,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "usgs-elevated-volcanoes",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "usgs-streamflow-mississippi",
       "runs": 24,
       "avg_conf": 0.88
@@ -893,16 +896,6 @@
     },
     {
       "sector": "zenodo-records",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
-      "sector": "dbnomics-us-debt",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
-      "sector": "huggingface-models",
       "runs": 24,
       "avg_conf": 0.96
     }
