@@ -282,6 +282,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "korean-culture",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "micar-casps",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -297,17 +302,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-eonet",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -452,6 +447,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "usgs-water",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "volcano-alerts",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -492,12 +492,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "korean-culture",
+      "sector": "librariesio-sourcerank-react",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "librariesio-sourcerank-react",
+      "sector": "nasa-eonet",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -505,17 +510,16 @@
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "usgs-water",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
     }
   ],
   "investigate": [
     {
+      "sector": "art-design",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "carbon-intensity",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "cisa-kev-count",
@@ -547,23 +551,23 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
       "reason": "spam (62%) but no config found in workers"
     },
     {
-      "sector": "dex-uniswap-volume",
+      "sector": "ecosyste-ms-react",
       "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -623,7 +627,7 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
@@ -631,15 +635,19 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
       "reason": "spam (100%) but no config found in workers"
     },
     {
+      "sector": "open-source-packages",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "phishunt-domains",
-      "reason": "spam (100%) but no config found in workers"
+      "reason": "spam (96%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
@@ -654,8 +662,12 @@
       "reason": "spam (54%) but no config found in workers"
     },
     {
+      "sector": "pypi-packages",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "stablecoin-total-supply",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -663,7 +675,7 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
@@ -675,7 +687,7 @@
     },
     {
       "sector": "usgs-earthquake-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -870,11 +882,6 @@
       "avg_conf": 0.88
     },
     {
-      "sector": "vehicles",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
       "sector": "whiskyhunter-lot-count",
       "runs": 24,
       "avg_conf": 1.0
@@ -896,6 +903,11 @@
     },
     {
       "sector": "zenodo-records",
+      "runs": 24,
+      "avg_conf": 0.96
+    },
+    {
+      "sector": "vehicles",
       "runs": 24,
       "avg_conf": 0.96
     }
