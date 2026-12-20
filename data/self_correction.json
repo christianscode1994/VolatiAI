@@ -307,11 +307,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -437,11 +432,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "uk-flood-warnings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "un-governance",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -473,7 +463,7 @@
     },
     {
       "sector": "web-apps",
-      "reason": "conf=0 in 22/24 runs (92%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -507,7 +497,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "sec-filings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "uk-flood-warnings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -547,7 +547,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -555,15 +555,19 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
+    },
+    {
+      "sector": "dex-uniswap-volume",
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -643,15 +647,19 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
+    },
+    {
+      "sector": "pypi-daily-requests",
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -667,7 +675,11 @@
     },
     {
       "sector": "tweetfeed-c2",
-      "reason": "spam (100%) but no config found in workers"
+      "reason": "spam (96%) but no config found in workers"
+    },
+    {
+      "sector": "worldbank-se-gdp",
+      "reason": "spam (50%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -704,7 +716,7 @@
     {
       "sector": "clearlydefined-react-license",
       "runs": 24,
-      "avg_conf": 0.92
+      "avg_conf": 0.88
     },
     {
       "sector": "cleveland-artworks",
@@ -724,7 +736,7 @@
     {
       "sector": "dbnomics-us-debt",
       "runs": 24,
-      "avg_conf": 0.96
+      "avg_conf": 0.92
     },
     {
       "sector": "deps-dev-react-versions",
@@ -789,7 +801,7 @@
     {
       "sector": "fred-fedfunds",
       "runs": 24,
-      "avg_conf": 0.75
+      "avg_conf": 0.71
     },
     {
       "sector": "geocables-incidents",
