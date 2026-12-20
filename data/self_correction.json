@@ -307,11 +307,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -353,11 +348,6 @@
     },
     {
       "sector": "protocols-tvl",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "pypi-activity",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -502,7 +492,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "pypi-activity",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -547,7 +547,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -555,11 +555,11 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
@@ -579,7 +579,7 @@
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -631,7 +631,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -639,15 +639,15 @@
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "stablecoin-total-supply",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -667,7 +667,11 @@
     },
     {
       "sector": "usgs-earthquake-count",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
+      "sector": "pypi-downloads-requests",
+      "reason": "spam (50%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -685,6 +689,11 @@
       "sector": "ballotwatch-bills",
       "runs": 24,
       "avg_conf": 1.0
+    },
+    {
+      "sector": "books",
+      "runs": 24,
+      "avg_conf": 0.92
     },
     {
       "sector": "btc-exchange-spread",
@@ -714,7 +723,7 @@
     {
       "sector": "datacite-dois",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "dbnomics-us-debt",
@@ -895,11 +904,6 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.96
-    },
-    {
-      "sector": "books",
-      "runs": 24,
-      "avg_conf": 0.88
     }
   ]
 }
