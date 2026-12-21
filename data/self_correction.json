@@ -67,6 +67,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "carbon-intensity",
+      "reason": "conf=0 in 8/24 runs (33%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "chainsights-daos",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -422,22 +427,12 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "theoretical-cs",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "tobacco-reports",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "travel-events",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "uk-flood-warnings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -520,6 +515,16 @@
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "theoretical-cs",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "uk-flood-warnings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
     }
   ],
   "investigate": [
@@ -533,7 +538,7 @@
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -565,15 +570,15 @@
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -589,7 +594,7 @@
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -641,7 +646,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -653,7 +658,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -669,11 +674,11 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -681,7 +686,7 @@
     },
     {
       "sector": "worldbank-se-gdp",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -771,11 +776,6 @@
       "avg_conf": 0.96
     },
     {
-      "sector": "drug-recall",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
       "sector": "epss-log4shell",
       "runs": 24,
       "avg_conf": 1.0
@@ -797,11 +797,6 @@
     },
     {
       "sector": "feodo-c2-count",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "food-drink",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -923,7 +918,7 @@
     {
       "sector": "zenodo-records",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     }
   ]
 }
