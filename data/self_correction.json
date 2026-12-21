@@ -162,11 +162,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "energy-carbon",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "epa-envirofacts",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -178,7 +173,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 22/24 runs (92%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -233,12 +228,12 @@
     },
     {
       "sector": "fred-dgs10",
-      "reason": "conf=0 in 9/24 runs (38%)",
+      "reason": "conf=0 in 10/24 runs (42%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "fred-fedfunds",
-      "reason": "conf=0 in 9/24 runs (38%)",
+      "reason": "conf=0 in 10/24 runs (42%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -327,6 +322,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "noaa-ndbc",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -384,11 +384,6 @@
     {
       "sector": "scaling-l2",
       "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "science-news",
-      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -507,13 +502,18 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "energy-carbon",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "librariesio-sourcerank-react",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nature-observations",
-      "reason": "conf=0 in 24/24 runs (100%)",
+      "sector": "science-news",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -533,7 +533,7 @@
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -553,7 +553,7 @@
     },
     {
       "sector": "depin-network",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "dex-ethereum-volume",
@@ -565,11 +565,11 @@
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
@@ -641,7 +641,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -653,7 +653,7 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -673,7 +673,7 @@
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -681,7 +681,7 @@
     },
     {
       "sector": "worldbank-se-gdp",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -741,6 +741,11 @@
       "avg_conf": 0.83
     },
     {
+      "sector": "defi-open-interest-total",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "deps-dev-react-versions",
       "runs": 24,
       "avg_conf": 1.0
@@ -763,7 +768,7 @@
     {
       "sector": "doaj-articles",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "drug-recall",
