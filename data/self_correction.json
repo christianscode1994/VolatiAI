@@ -68,7 +68,7 @@
     },
     {
       "sector": "carbon-intensity",
-      "reason": "conf=0 in 8/24 runs (33%)",
+      "reason": "conf=0 in 9/24 runs (38%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -317,17 +317,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "natural-disasters",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nature-observations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -392,6 +382,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "science-news",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "snapshot-proposals",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -427,12 +422,22 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "theoretical-cs",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "tobacco-reports",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "travel-events",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "uk-flood-warnings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -507,22 +512,17 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "science-news",
-      "reason": "conf=0 in 23/24 runs (96%)",
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "sec-filings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "theoretical-cs",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "uk-flood-warnings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -574,11 +574,11 @@
     },
     {
       "sector": "ecosyste-ms-react",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (96%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -645,10 +645,6 @@
       "reason": "spam (100%) but no config found in workers"
     },
     {
-      "sector": "npm-downloads-react",
-      "reason": "spam (50%) but no config found in workers"
-    },
-    {
       "sector": "nvd-new-cves-count",
       "reason": "spam (100%) but no config found in workers"
     },
@@ -678,7 +674,7 @@
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -686,7 +682,7 @@
     },
     {
       "sector": "worldbank-se-gdp",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -738,7 +734,7 @@
     {
       "sector": "datacite-dois",
       "runs": 24,
-      "avg_conf": 0.96
+      "avg_conf": 0.92
     },
     {
       "sector": "dbnomics-us-debt",
@@ -886,11 +882,6 @@
       "avg_conf": 1.0
     },
     {
-      "sector": "usgs-streamflow-mississippi",
-      "runs": 24,
-      "avg_conf": 0.79
-    },
-    {
       "sector": "vehicles",
       "runs": 24,
       "avg_conf": 1.0
@@ -919,6 +910,11 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.96
+    },
+    {
+      "sector": "usgs-streamflow-mississippi",
+      "runs": 24,
+      "avg_conf": 0.79
     }
   ]
 }
