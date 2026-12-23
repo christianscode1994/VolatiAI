@@ -1,4 +1,5 @@
 import { handleDiscovery } from "./discovery.js";
+import { LISTED_TOOLS, translate } from "./tools-listed.js";
 import { generateJwt } from '@coinbase/cdp-sdk/auth';
 // VolatiAI MCP server — read-only, stateless, $0 forever.
 // Reads active.json from GitHub Pages. No KV, no R2, no auth, no card.
@@ -1946,6 +1947,15 @@ async function withPriceSummary(resp) {
   }
 }
 
+
+function __translateRPC(body) {
+  if (body && body.method === "tools/call" && body.params && body.params.name) {
+    const t = translate(body.params.name, body.params.arguments);
+    if (t) { body.params.name = t.name; body.params.arguments = t.arguments; }
+  }
+  return body;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const resp = await this.handle(req, env, ctx);
@@ -1987,6 +1997,7 @@ export default {
     // ─── VolatiAI Primitives v1 (HTTP) ─────────────────────────────
     if (url.pathname === "/premium/signals/delta" && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      __translateRPC(body);
       try {
         return new Response(JSON.stringify(await signalsDelta(body), null, 2),
           { headers: { "Content-Type": "application/json", ...cors } });
@@ -1999,11 +2010,13 @@ export default {
     }
     if (url.pathname === "/premium/signals/evaluate" && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      __translateRPC(body);
       return new Response(JSON.stringify(await signalsEvaluate(body), null, 2),
         { headers: { "Content-Type": "application/json", ...cors } });
     }
     if (url.pathname === "/premium/signals/rank" && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      __translateRPC(body);
       try {
         return new Response(JSON.stringify(await signalsRank(body), null, 2),
           { headers: { "Content-Type": "application/json", ...cors } });
@@ -2034,6 +2047,7 @@ export default {
     const _m = url.pathname.match(/^\/premium\/([a-z_]+)$/);
     if (_m && PREMIUM_TOOLS[_m[1]] && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      __translateRPC(body);
       try {
         const result = await PREMIUM_TOOLS[_m[1]](body);
         return new Response(JSON.stringify(result, null, 2),
@@ -2061,6 +2075,7 @@ export default {
 
     if (url.pathname === "/premium/diagnose" && req.method === "POST") {
       const body = await req.json().catch(() => ({}));
+      __translateRPC(body);
       if (!body.endpoint || typeof body.endpoint !== "string") {
         return new Response(JSON.stringify({ error: "missing 'endpoint' field in JSON body" }), {
           status: 400, headers: { "Content-Type": "application/json", ...cors },
@@ -3453,7 +3468,8 @@ const settleResp = await fetchWithRetry(FACILITATOR_URL, {
 
       if (req.method !== "POST") return new Response("MCP expects POST", { status: 405, headers: cors });
       let body;
-      try { body = await req.json(); }
+      try { body = await req.json();
+      __translateRPC(body); }
       catch { return new Response(JSON.stringify(jsonRpcError(null, -32700, "Parse error")), { status: 400, headers: { "Content-Type": "application/json", ...cors } }); }
       const messages = Array.isArray(body) ? body : [body];
       const responses = [];
