@@ -1,0 +1,41 @@
+name: publish-registry
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get GitHub OIDC token
+        id: oidc
+        run: |
+          OIDC_TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=modelcontextprotocol" | jq -r '.value')
+          echo "::add-mask::$OIDC_TOKEN"
+          echo "token=$OIDC_TOKEN" >> $GITHUB_OUTPUT
+
+      - name: Exchange for registry JWT
+        id: reg
+        run: |
+          REG_TOKEN=$(curl -s -X POST "https://registry.modelcontextprotocol.io/v0.1/auth/github-oidc" \
+            -H "Content-Type: application/json" \
+            -d "{\"oidc_token\":\"${{ steps.oidc.outputs.token }}\"}" \
+            | jq -r '.token // .registry_token // .access_token // .jwt // empty')
+          echo "::add-mask::$REG_TOKEN"
+          echo "token=$REG_TOKEN" >> $GITHUB_OUTPUT
+
+      - name: Publish
+        run: |
+          curl -s -X POST "https://registry.modelcontextprotocol.io/v0.1/publish" \
+            -H "Authorization: Bearer ${{ steps.reg.outputs.token }}" \
+            -H "Content-Type: application/json" \
+            -d @server.json | jq .
+
+      - name: Verify
+        run: |
+          curl -s "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.christianscode1994%2Fvolatiai-mcp&limit=10" \
+            | jq -r '.servers[] | select(.server.name=="io.github.christianscode1994/volatiai-mcp") | "\(.server.version)\tlatest=\(._meta["io.modelcontextprotocol.registry/official"].isLatest)"'
