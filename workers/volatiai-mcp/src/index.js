@@ -1,3 +1,4 @@
+import { handleDiscovery } from "./discovery.js";
 import { generateJwt } from '@coinbase/cdp-sdk/auth';
 // VolatiAI MCP server — read-only, stateless, $0 forever.
 // Reads active.json from GitHub Pages. No KV, no R2, no auth, no card.
@@ -1899,6 +1900,9 @@ const FORMULA_REGISTRY = {
 function logEvent(env, request, response, extra = {}) {
   try {
     const url = new URL(request.url);
+
+    const __disc = handleDiscovery(request, url);
+    if (__disc) return __disc;
     console.log("ANALYTICS", JSON.stringify({
       has_payment: !!request.headers.get("x-payment"),
       path: url.pathname,

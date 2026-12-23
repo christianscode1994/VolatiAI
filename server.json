@@ -1,26 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "io.github.christianscode1994/volatiai-mcp",
-  "description": "Pay-per-use MCP tools for AI agents. USDC on Base via x402. No API keys.",
-  "version": "1.2.0",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-24/server.schema.json",
+  "name": "io.github.christianscode1994/volatiai",
+  "title": "VolatiAI",
+  "description": "Serverless, stateless AI/DePIN intelligence for autonomous agents: market volatility, social sentiment, developer activity, exchange depth. Keyless sources, no database, no PII.",
+  "version": "1.0.0",
+  "websiteUrl": "https://volatiai-mcp.fourieranalys.workers.dev",
   "repository": {
     "url": "https://github.com/christianscode1994/VolatiAI",
     "source": "github"
   },
-  "homepage": "https://volatiai-mcp.fourieranalys.workers.dev",
-  "license": "MIT",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://volatiai-mcp.fourieranalys.workers.dev/mcp"
     }
-  ],
-  "keywords": [
-    "x402",
-    "usdc",
-    "base",
-    "payments",
-    "agentic",
-    "serverless"
   ]
 }
