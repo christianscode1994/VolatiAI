@@ -1477,7 +1477,7 @@ async function handleRPC(msg, env = {}) {
       case "notifications/initialized":
         return null;
       case "tools/list":
-        return jsonRpc(id, { tools: TOOLS });
+        return jsonRpc(id, { tools: LISTED_TOOLS });
       case "tools/call":
         return jsonRpc(id, await handleToolsCall(params, env));
       case "ping":
@@ -2981,7 +2981,7 @@ contact@fourieranalys.se
             jsonrpc: "2.0",
             id: rpc.id ?? null,
             result: {
-              tools: TOOLS,
+              tools: LISTED_TOOLS,
               _preview: {
                 note: "Free catalog preview. Calling any tool costs 0.01 USDC on Base.",
                 pricing: {
