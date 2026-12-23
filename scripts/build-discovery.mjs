@@ -12,13 +12,14 @@ const SITE = {
   description:
     "Serverless, stateless AI/DePIN intelligence for autonomous agents: market volatility, " +
     "social sentiment, developer activity, exchange depth. Keyless sources, no database, no PII.",
-  version: "1.0.0",   // bump alongside the worker release
+  version: "1.3.0",
+  registryDescription: "Pay-per-use MCP tools for AI agents. USDC on Base via x402. No API keys.",   // bump alongside the worker release
   mcpUrl:      "https://volatiai-mcp.fourieranalys.workers.dev/mcp",
   premiumUrl:  "https://volatiai-mcp.fourieranalys.workers.dev/premium/mcp",
   formulasUrl: "https://volatiai-mcp.fourieranalys.workers.dev/premium/formulas",
   x402Url:     "https://volatiai-mcp.fourieranalys.workers.dev/.well-known/x402",
   repoUrl:     "https://github.com/christianscode1994/VolatiAI",
-  serverName:  "io.github.christianscode1994/volatiai",
+  serverName: "io.github.christianscode1994/volatiai-mcp",
 };
 
 const entries = [
@@ -85,10 +86,10 @@ const serverCard = {
 };
 
 const serverJson = {
-  $schema: "https://static.modelcontextprotocol.io/schemas/2025-10-24/server.schema.json",
+  $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: SITE.serverName,
   title: "VolatiAI",
-  description: SITE.description,
+  description: SITE.registryDescription,
   version: SITE.version,
   websiteUrl: SITE.origin,
   repository: { url: SITE.repoUrl, source: "github" },
