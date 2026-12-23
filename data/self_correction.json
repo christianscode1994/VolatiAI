@@ -183,7 +183,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 21/24 runs (88%)",
+      "reason": "conf=0 in 20/24 runs (83%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -372,6 +372,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "pypi-activity",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "radio-stations",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -423,6 +428,11 @@
     },
     {
       "sector": "ted-tenders",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "theoretical-cs",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -512,17 +522,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "pypi-activity",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "sec-filings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "theoretical-cs",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -541,12 +541,8 @@
       "reason": "spam (58%) but no config found in workers"
     },
     {
-      "sector": "dc-crime",
-      "reason": "spam (96%) but no config found in workers"
-    },
-    {
       "sector": "defi-fees-aave",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (100%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -558,11 +554,11 @@
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -586,7 +582,7 @@
     },
     {
       "sector": "github-recent-commits",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -634,7 +630,7 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
@@ -661,6 +657,10 @@
       "reason": "spam (62%) but no config found in workers"
     },
     {
+      "sector": "pypi-downloads-requests",
+      "reason": "spam (75%) but no config found in workers"
+    },
+    {
       "sector": "stablecoin-usdt-supply",
       "reason": "spam (100%) but no config found in workers"
     },
@@ -678,11 +678,11 @@
     },
     {
       "sector": "worldbank-se-gdp",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
-      "sector": "pypi-downloads-requests",
-      "reason": "spam (71%) but no config found in workers"
+      "sector": "dc-crime",
+      "reason": "spam (96%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -762,11 +762,6 @@
       "avg_conf": 1.0
     },
     {
-      "sector": "develop",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
       "sector": "doaj-articles",
       "runs": 24,
       "avg_conf": 0.96
@@ -793,6 +788,11 @@
     },
     {
       "sector": "feodo-c2-count",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
+      "sector": "free-to-play",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -837,6 +837,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "open-source",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "openfda-device-recalls",
       "runs": 24,
       "avg_conf": 1.0
@@ -863,6 +868,11 @@
     },
     {
       "sector": "spaceflight-news-count",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
+      "sector": "stablecoin-usdc-supply",
       "runs": 24,
       "avg_conf": 1.0
     },
