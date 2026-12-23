@@ -1,4 +1,5 @@
 import { handleDiscovery } from "./discovery.js";
+import { CONSOLIDATED_TOOLS, rewriteRpc } from "./tools-consolidated.js";
 import { generateJwt } from '@coinbase/cdp-sdk/auth';
 // VolatiAI MCP server — read-only, stateless, $0 forever.
 // Reads active.json from GitHub Pages. No KV, no R2, no auth, no card.
@@ -22,149 +23,10 @@ const PROTOCOL_VERSION = "2025-06-18";
 
 const __rlCache = new Map();  // In-memory rate limit cache; resets on isolate restart
 
-const TOOLS = [
-  {
-    name: "list_active_signals",
-    description: "Top-volatility crypto assets ranked by 1h/24h/7d change. Returns up to 10 assets.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        limit: { type: "integer", minimum: 1, maximum: 100, default: 25 },
-        severity: { type: "string", enum: ["info", "notice", "warning", "alert", "critical"] },
-        category: { type: "string", description: "Security, Crypto, Environment, Tech, Markets, Health, Governance, or Other" },
-      },
-    },
-  },
-  {
-    name: "search_sectors",
-    description: "Keyword search over sector IDs. Deterministic, no embeddings, no LLM. Use when you know the topic but not the exact sector ID.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Keywords to match" },
-        limit: { type: "integer", minimum: 1, maximum: 50, default: 10 },
-      },
-      required: ["query"],
-    },
-  },
-  {
-    name: "purchase",
-    description: "Execute a paid tool by providing a valid x402 payment header. Returns the tool result and a signed receipt with transaction hash. Use this to purchase any paid tool in one atomic call.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        tool_name: { type: "string", description: "Name of the paid tool to execute" },
-        arguments: { type: "object", description: "Arguments for the tool" },
-        x_payment: { type: "string", description: "Base64-encoded x402 payment header (X-PAYMENT)" },
-      },
-      required: ["tool_name", "arguments", "x_payment"],
-    },
-  },
-  {
-    name: "explain_pricing",
-    description: "Free. Returns full tool catalog with prices, network details (asset, payTo), and how to pay. Use before making any payment.",
-    inputSchema: {
-      type: "object",
-      properties: {},
-    },
-  },
-  {
-    name: "get_eth_balance",
-    description: "Get ETH balance for a Base mainnet address. Returns balance_wei (string) and balance_eth (formatted).",
-    inputSchema: {
-      type: "object",
-      properties: {
-        address: { type: "string", description: "0x-prefixed 40-char hex address" },
-      },
-      required: ["address"],
-    },
-  },
-  {
-    name: "get_token_balance",
-    description: "Get ERC-20 token balance on Base. decimals_assumed=6 (USDC-style). Use balance_raw for exact integer.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        address: { type: "string", description: "Wallet address" },
-        token: { type: "string", description: "Token contract (USDC: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)" },
-      },
-      required: ["address", "token"],
-    },
-  },
-  {
-    name: "get_block_number",
-    description: "Latest Base mainnet block number.",
-    inputSchema: {
-      type: "object",
-      properties: {},
-    },
-  },
-  {
-    name: "get_gas_price",
-    description: "Current Base mainnet gas price in Gwei.",
-    inputSchema: {
-      type: "object",
-      properties: {},
-    },
-  },
-  {
-    name: "get_wallet_nonce",
-    description: "Transaction count (nonce) for a wallet address on Base mainnet.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        address: { type: "string", description: "0x-prefixed 40-char hex address" },
-      },
-      required: ["address"],
-    },
-  },
-  {
-    name: "get_wallet_summary",
-    description: "Composite read: returns ETH balance, USDC balance, nonce, latest block, and gas price for any wallet in ONE call (5 RPC reads executed in parallel). Replaces 5 separate tool calls — 5x faster, 5x cheaper than calling individual tools.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        address: { type: "string", description: "0x-prefixed 40-char hex wallet address" },
-      },
-      required: ["address"],
-    },
-  },
-  {
-    name: "page_to_markdown",
-    description: "Fetch any URL and return clean Markdown. Strips scripts, styles, and HTML tags; preserves headings, links, bold/italic, lists. Useful for reading docs, news, or competitor pages into an LLM context. Deterministic and stateless — no LLM, no API key. 15s timeout, 50KB default output cap.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        url: { type: "string", description: "http:// or https:// URL to fetch" },
-        max_length: { type: "integer", minimum: 1000, maximum: 200000, default: 50000, description: "Max characters to return (content truncated beyond this)" },
-      },
-      required: ["url"],
-    },
-  }
-];
+const TOOLS = CONSOLIDATED_TOOLS;
 
 // Append primitive tools after the base array — safe, cannot corrupt the literal.
-TOOLS.push(
-  {
-    name: "signals_delta",
-    description: "Delta feed: returns assets changed after a caller-supplied Unix timestamp. Caller holds the cursor; server is stateless. Advance `since` from `next_cursor`.",
-    inputSchema: { type: "object", properties: { since: { type: "integer", description: "Unix seconds; 0 for initial call" } } },
-  },
-  {
-    name: "signals_evaluate",
-    description: "Pure-function alert evaluator. Caller passes snapshot + thresholds; returns {alert, matched, reason}. Same inputs -> same outputs. policy_version=evaluate-v1.",
-    inputSchema: { type: "object", properties: {
-      assets: { type: "array", description: "Array of asset objects (from signals_delta)" },
-      min_volatility: { type: "number", description: "Default 5" },
-      max_change_24h: { type: "number", description: "Default -3 (percent)" },
-    } },
-  },
-  {
-    name: "signals_rank",
-    description: "Deterministic ranking with published formula. risk_adjusted: abs(7d)/max(volatility,0.01). momentum: 0.5*1h+0.3*24h+0.2*7d. formula_version=rank-v1.",
-    inputSchema: { type: "object", properties: { mode: { type: "string", enum: ["risk_adjusted", "momentum"] } } },
-  }
-);
+
 
 
 function categorize(sector) {
@@ -1986,7 +1848,7 @@ export default {
 
     // ─── VolatiAI Primitives v1 (HTTP) ─────────────────────────────
     if (url.pathname === "/premium/signals/delta" && req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
+      const body = rewriteRpc(await req.json()).catch(() => ({}));
       try {
         return new Response(JSON.stringify(await signalsDelta(body), null, 2),
           { headers: { "Content-Type": "application/json", ...cors } });
@@ -1998,12 +1860,12 @@ export default {
       }
     }
     if (url.pathname === "/premium/signals/evaluate" && req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
+      const body = rewriteRpc(await req.json()).catch(() => ({}));
       return new Response(JSON.stringify(await signalsEvaluate(body), null, 2),
         { headers: { "Content-Type": "application/json", ...cors } });
     }
     if (url.pathname === "/premium/signals/rank" && req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
+      const body = rewriteRpc(await req.json()).catch(() => ({}));
       try {
         return new Response(JSON.stringify(await signalsRank(body), null, 2),
           { headers: { "Content-Type": "application/json", ...cors } });
@@ -2033,7 +1895,7 @@ export default {
     };
     const _m = url.pathname.match(/^\/premium\/([a-z_]+)$/);
     if (_m && PREMIUM_TOOLS[_m[1]] && req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
+      const body = rewriteRpc(await req.json()).catch(() => ({}));
       try {
         const result = await PREMIUM_TOOLS[_m[1]](body);
         return new Response(JSON.stringify(result, null, 2),
@@ -2060,7 +1922,7 @@ export default {
     }
 
     if (url.pathname === "/premium/diagnose" && req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
+      const body = rewriteRpc(await req.json()).catch(() => ({}));
       if (!body.endpoint || typeof body.endpoint !== "string") {
         return new Response(JSON.stringify({ error: "missing 'endpoint' field in JSON body" }), {
           status: 400, headers: { "Content-Type": "application/json", ...cors },
@@ -3453,7 +3315,7 @@ const settleResp = await fetchWithRetry(FACILITATOR_URL, {
 
       if (req.method !== "POST") return new Response("MCP expects POST", { status: 405, headers: cors });
       let body;
-      try { body = await req.json(); }
+      try { body = rewriteRpc(await req.json()); }
       catch { return new Response(JSON.stringify(jsonRpcError(null, -32700, "Parse error")), { status: 400, headers: { "Content-Type": "application/json", ...cors } }); }
       const messages = Array.isArray(body) ? body : [body];
       const responses = [];
