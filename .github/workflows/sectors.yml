@@ -14,15 +14,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [0, 1, 2, 3, 4]
     steps:
       - name: Run sector-slow shard ${{ matrix.shard }}
+        shell: bash
         run: |
+          set -euo pipefail
           curl --max-time 300 --fail-with-body -X POST \
             "${{ secrets.SECTOR_SLOW_URL }}/internal/run?shard=${{ matrix.shard }}" \
             -H "Authorization: Bearer ${{ secrets.RUN_TOKEN }}" \
             -H "Content-Type: application/json" \
-            | jq .
+            | jq -e '.ok == true'
 
   dense:
     runs-on: ubuntu-latest
@@ -32,9 +34,11 @@ jobs:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - name: Run sector-dense shard ${{ matrix.shard }}
+        shell: bash
         run: |
+          set -euo pipefail
           curl --max-time 300 --fail-with-body -X POST \
             "${{ secrets.SECTOR_DENSE_URL }}/internal/run?shard=${{ matrix.shard }}" \
             -H "Authorization: Bearer ${{ secrets.RUN_TOKEN }}" \
             -H "Content-Type: application/json" \
-            | jq .
+            | jq -e '.ok == true'

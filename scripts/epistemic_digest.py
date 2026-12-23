@@ -284,7 +284,7 @@ def dedupe_recent_events(arb, envelopes_by_sector, cooldown_runs=8):
         for sector, data in run.get("sectors", {}).items():
             eid = data.get("event_id")
             if eid and data.get("has_signal"):
-                recent_ids.add(str(eid))
+                recent_ids.add((sector, str(eid)))
 
     if not recent_ids:
         return arb
@@ -295,7 +295,7 @@ def dedupe_recent_events(arb, envelopes_by_sector, cooldown_runs=8):
             continue
         env = envelopes_by_sector.get(a["sector"], {})
         eid = (env.get("context") or {}).get("current_event_id")
-        if eid and str(eid) in recent_ids:
+        if eid and (a["sector"], str(eid)) in recent_ids:
             a["has_signal"] = False
             a["summary"] = "quiet"
             env["has_signal"] = False

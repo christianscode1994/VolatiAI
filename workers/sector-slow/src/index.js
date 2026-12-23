@@ -3738,9 +3738,14 @@ export default {
     const shardIdx = CRONS.indexOf(cron);
     const shardCount = CRONS.length;
     const all = Object.entries(COLLECTORS);
-    const slice = shardIdx >= 0
-      ? all.filter((_, i) => i % shardCount === shardIdx)
-      : all;
+    if (shardIdx < 0) {
+      console.error("unknown_cron", cron);
+      return;
+    }
+
+    const slice = all.filter(
+      (_, i) => i % shardCount === shardIdx
+    );
     console.log(`cron shard ${shardIdx + 1}/${shardCount}: ${slice.length} of ${all.length} sectors`);
     for (const [name, collector] of slice) {
       try {
@@ -3844,6 +3849,7 @@ export default {
     // Workers logs).
 
     console.log(`cron summary: ${written} written, ${skipped} skipped, ${failed} failed`);
+    return summary;
   },
 
   async fetch(request, env) {
@@ -3876,20 +3882,38 @@ export default {
         return json({ error: "unauthorized" }, 401);
       }
       const CRONS = [
-        "17 3 * * *", "22 3 * * *", "27 3 * * *", "32 3 * * *", "37 3 * * *",
-        "42 3 * * *", "47 3 * * *", "52 3 * * *", "57 3 * * *", "02 4 * * *",
+        "17 3 * * *",
+        "27 3 * * *",
+        "37 3 * * *",
+        "47 3 * * *",
+        "57 3 * * *",
       ];
       const shardIdx = parseInt(url.searchParams.get("shard") || "-1", 10);
       if (shardIdx < 0 || shardIdx >= CRONS.length) {
         return json({ error: "invalid_shard", allowed: Array.from({length: CRONS.length}, (_, i) => i) }, 400);
       }
       const started = Date.now();
-      await this.scheduled({ cron: CRONS[shardIdx] }, env, {});
-      const meta = await env.SECTOR_KV.get("_last_cron_run", "json");
+      const meta = await this.scheduled(
+        { cron: CRONS[shardIdx] }, env, {}
+      );
+
+      if (!meta || meta.total === 0 || meta.failed > 0) {
+        return json({
+          ok: false,
+          error: "shard_execution_incomplete",
+          shard: shardIdx,
+          result: meta || null,
+        }, 503);
+      }
       return json({
         ok: true, shard: shardIdx, cron: CRONS[shardIdx],
         duration_ms: Date.now() - started,
-        result: meta ? { total: meta.total, written: meta.written, failed: meta.failed } : null,
+        result: {
+          total: meta.total,
+          written: meta.written,
+          skipped: meta.skipped,
+          failed: meta.failed
+        },
       });
     }
 

@@ -1873,6 +1873,23 @@ const FORMULA_REGISTRY = {
           type: "structural",
           note: "structural only — deltas depend on live upstream timestamp. Test asserts response shape and next_cursor > 0."
         }
+      ,
+        {
+          "id": "delta-future",
+          "input": { "since": 2000000000 },
+          "expected": { "changed_count": 0, "changed": [] },
+          "computation": "since=2000000000 (year 2033) is after any live timestamp; changed_count=0, changed=[]"
+        },
+        {
+          "id": "delta-zero",
+          "input": { "since": 0 },
+          "type": "assert",
+          "assert": [
+            { "path": "changed_count", "op": "gt", "value": 0 },
+            { "path": "next_cursor", "op": "gt", "value": 0 }
+          ],
+          "computation": "since=0 -> full delta; changed_count > 0, next_cursor > 0"
+        }
       ]
     }
   ]
@@ -2147,8 +2164,8 @@ export default {
         }
       ];
       return new Response(JSON.stringify({
-        x402Version: 1,
-        version: 1,
+        x402Version: 2,
+        version: 2,
         resources: [{
           resource: "https://volatiai-mcp.fourieranalys.workers.dev/premium/mcp",
           mimeType: "application/json",
@@ -3232,7 +3249,7 @@ contact@fourieranalys.se
         const claimedNetwork = decoded.network || "base";
         if (!SUPPORTED_NETWORKS.has(claimedNetwork)) {
           return new Response(JSON.stringify({
-            x402Version: 1,
+            x402Version: 2,
             error: "unsupported_network",
             detail: `This facilitator supports: ${[...SUPPORTED_NETWORKS].join(", ")}`,
           }), { status: 402, headers: { "Content-Type": "application/json", ...cors } });
@@ -3251,7 +3268,7 @@ contact@fourieranalys.se
           if (currentCount >= 20) {
             const secsLeft = 60 - Math.floor(Date.now() / 1000) % 60;
             return new Response(JSON.stringify({
-              x402Version: 1,
+              x402Version: 2,
               error: "rate_limited",
               detail: "Max 20 calls/minute per payer. Retry in " + secsLeft + "s.",
             }), {
@@ -3287,7 +3304,7 @@ contact@fourieranalys.se
           const seen = await env.PAYMENT_REPLAY.get(nonceKey);
           if (seen) {
             return new Response(JSON.stringify({
-              x402Version: 1,
+              x402Version: 2,
               error: "payment_already_used",
               detail: "This payment signature has already been submitted.",
             }), { status: 402, headers: { "Content-Type": "application/json", ...cors } });
@@ -3413,7 +3430,7 @@ const settleResp = await fetchWithRetry(FACILITATOR_URL, {
           && (gateRpc.params.name === "explain_pricing" || gateRpc.params.name === "search_sectors");
         if (!isFreeMethod && !isFreeTool) {
           return new Response(JSON.stringify({
-            x402Version: 1,
+            x402Version: 2,
             error: "Payment required",
             detail: "Free tier: initialize, notifications/*, tools/list, explain_pricing. Paid tier: all tools/call. Use POST /premium/mcp with X-PAYMENT header for paid tools.",
             payment_endpoint: "https://volatiai-mcp.fourieranalys.workers.dev/premium/mcp",

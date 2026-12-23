@@ -3706,9 +3706,14 @@ export default {
     const shardIdx = CRONS.indexOf(cron);
     const shardCount = CRONS.length;
     const all = Object.entries(COLLECTORS);
-    const slice = shardIdx >= 0
-      ? all.filter((_, i) => i % shardCount === shardIdx)
-      : all;
+    if (shardIdx < 0) {
+      console.error("unknown_dense_cron", cron);
+      return;
+    }
+
+    const slice = all.filter(
+      (_, i) => i % shardCount === shardIdx
+    );
     console.log(`dense cron shard ${shardIdx + 1}/${shardCount}: ${slice.length} of ${all.length} sectors`);
     for (const [name, collector] of slice) {
       try {
@@ -3734,6 +3739,7 @@ export default {
       console.log("dense cron status write failed:", String(e));
     }
     console.log(`dense cron summary: ${written} written, ${skipped} skipped, ${failed} failed`);
+    return summary;
   },
 
   async fetch(request, env) {
@@ -3756,8 +3762,18 @@ export default {
         return json({ error: "invalid_shard", allowed: Array.from({length: CRONS.length}, (_, i) => i) }, 400);
       }
       const started = Date.now();
-      await this.scheduled({ cron: CRONS[shardIdx] }, env, {});
-      const meta = await env.SECTOR_KV.get("_last_cron_run_dense", "json");
+      const meta = await this.scheduled(
+        { cron: CRONS[shardIdx] }, env, {}
+      );
+
+      if (!meta || meta.total === 0 || meta.failed > 0) {
+        return json({
+          ok: false,
+          error: "dense_shard_execution_incomplete",
+          shard: shardIdx,
+          result: meta || null
+        }, 503);
+      }
       return json({
         ok: true, shard: shardIdx, worker: "dense",
         cron: CRONS[shardIdx],

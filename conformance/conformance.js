@@ -28,6 +28,28 @@ async function runVector(formula, vector) {
     return { id: vector.id, pass: true, detail: "no structural check" };
   }
 
+  if (vector.type === "assert") {
+    const r = await post("/premium/signals/delta", vector.input);
+    const ok = vector.assert.every(a => {
+      const v = a.path.split(".").reduce((o, k) => o?.[k], r);
+      return a.op === "gt" ? v > a.value
+           : a.op === "gte" ? v >= a.value
+           : a.op === "eq" ? v === a.value
+           : a.op === "lt" ? v < a.value
+           : false;
+    });
+    return { id: vector.id, pass: ok, detail: `changed_count=${r.changed_count} next_cursor=${r.next_cursor}` };
+  }
+
+  if (formula.id.startsWith("delta") && vector.expected) {
+    const r = await post("/premium/signals/delta", vector.input);
+    const ok = r.changed_count === vector.expected.changed_count
+      && Array.isArray(r.changed)
+      && r.changed.length === (vector.expected.changed || []).length;
+    return { id: vector.id, pass: ok, detail: `changed_count=${r.changed_count} changed=${JSON.stringify(r.changed)}` };
+  }
+
+
   if (formula.id.startsWith("rank")) {
     const out = await post("/premium/signals/rank", vector.input);
     const order = (out.ranked || []).map(r => r.symbol);

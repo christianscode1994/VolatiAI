@@ -2,7 +2,7 @@
 
 Stateless primitives for autonomous agents.
 
-> **Verify any implementation:** `npx @volatiai/conformance <url>`
+> **Verify any implementation:** `deno run -A jsr:@volatiai/conformance <url>`
 > **Install the primitives:** `npm install @volatiai/primitives`
 > **Formula registry:** `GET https://volatiai-mcp.fourieranalys.workers.dev/premium/formulas`
 
@@ -15,6 +15,6 @@ See `PROTOCOL.md` for the wire format.
 
 ## Verify
 
-    npx @volatiai/conformance https://volatiai-mcp.fourieranalys.workers.dev
+    deno run -A jsr:@volatiai/conformance https://volatiai-mcp.fourieranalys.workers.dev
 
 Runs every golden vector from the registry against the live endpoint.
