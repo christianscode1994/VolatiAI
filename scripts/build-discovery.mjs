@@ -114,8 +114,8 @@ const tokenEconomics = {
   workflow: {
     volatiBrief: { calls: 1, priceUsdc: "0.005", facilitatorFeesUsdc: "0.001", outputTokens: 150 },
     naiveBrief: { calls: 3, priceUsdc: "0.015", facilitatorFeesUsdc: "0.003", toolSurfaceTokens: 1230, outputTokens: 450 },
-    savingsPct: 90,
-    savingsRatio: "10-11x",
+    savingsPct: 56,
+    savingsRatio: "2.3x-vs-self; 7.8x-vs-typical-competitor; 34x-vs-p75",
   },
   contentCache: { header: "X-Content-Hash", ifNoneMatchHeader: "If-None-Match", defaultFreshnessSeconds: 60 },
 };
