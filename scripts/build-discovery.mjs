@@ -108,9 +108,9 @@ const tokenEconomics = {
   },
   toolSurface: {
     measuredAt: "2026-12-23",
-    toolsExposed: 4,
-    schemaBytes: 1650,
-    tokensPerTurnEstimate: 412,
+    toolsExposed: 14,
+    schemaBytes: 4922,
+    tokensPerTurnEstimate: 1230,
   },
   workflow: {
     volatiBrief: { calls: 1, priceUsdc: "0.005", facilitatorFeesUsdc: "0.001", outputTokens: 150 },
