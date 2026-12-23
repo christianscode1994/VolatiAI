@@ -1901,8 +1901,6 @@ function logEvent(env, request, response, extra = {}) {
   try {
     const url = new URL(request.url);
 
-    const __disc = handleDiscovery(request, url);
-    if (__disc) return __disc;
     console.log("ANALYTICS", JSON.stringify({
       has_payment: !!request.headers.get("x-payment"),
       path: url.pathname,
@@ -1961,6 +1959,12 @@ export default {
     if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
       url.pathname = url.pathname.slice(0, -1);
     }
+    // Discovery manifests — baked static strings, zero KV
+    {
+      const __disc = handleDiscovery(req, url);
+      if (__disc) return __disc;
+    }
+
     if (url.pathname === "/.well-known/mcp.json") {
       return new Response("{}", {
         headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
