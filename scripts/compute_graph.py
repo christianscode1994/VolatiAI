@@ -114,6 +114,21 @@ def main():
             if len(closes) >= MIN_POINTS:
                 histories[s] = closes
 
+    # VOLATIAI_USE_ROLLUP=1: merge persistent history rollup into histories.
+    # Rollup (data/graph_history.jsonl) outlives the 31-day KV TTL; Worker
+    # values win on overlap, rollup fills the older gap. No-op when unset.
+    if os.environ.get("VOLATIAI_USE_ROLLUP", "").lower() in ("1", "true", "yes"):
+        try:
+            _sdir = str(Path(__file__).resolve().parent)
+            if _sdir not in sys.path:
+                sys.path.insert(0, _sdir)
+            from graph_rollup_merge import merge_rollup_into_histories, report
+            _before = {k: dict(v) for k, v in histories.items()}
+            histories = merge_rollup_into_histories(histories)
+            report(_before, histories)
+        except Exception as _e:
+            print(f"rollup merge skipped: {_e}", file=sys.stderr)
+
     print(f"{len(histories)} sectors with {MIN_POINTS}+ daily points", file=sys.stderr)
 
     names = sorted(histories.keys())
