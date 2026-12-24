@@ -183,7 +183,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 18/24 runs (75%)",
+      "reason": "conf=0 in 19/24 runs (79%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -318,6 +318,11 @@
     },
     {
       "sector": "nasa-eonet",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -517,11 +522,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "sec-filings",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -558,7 +558,7 @@
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
@@ -566,7 +566,7 @@
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
@@ -578,7 +578,7 @@
     },
     {
       "sector": "frankfurter-eursek",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -646,7 +646,7 @@
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
@@ -654,11 +654,11 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -678,7 +678,7 @@
     },
     {
       "sector": "worldbank-se-gdp",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (96%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -704,6 +704,11 @@
     },
     {
       "sector": "btc-exchange-spread",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
+      "sector": "cern-opendata",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -790,7 +795,7 @@
     {
       "sector": "geocables-incidents",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "github-trending",
@@ -898,11 +903,6 @@
       "avg_conf": 1.0
     },
     {
-      "sector": "whiskyhunter-lot-count",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
       "sector": "wikidata-triples",
       "runs": 24,
       "avg_conf": 1.0
@@ -919,11 +919,6 @@
     },
     {
       "sector": "zenodo-records",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
-      "sector": "cern-opendata",
       "runs": 24,
       "avg_conf": 0.96
     }
