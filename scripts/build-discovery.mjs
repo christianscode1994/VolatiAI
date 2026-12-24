@@ -245,6 +245,7 @@ const robotsTxt = "User-agent: *\nAllow: /\nAgentmap: " + SITE.origin + "/.well-
 
 const startHtml = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>VolatiAI - Start</title>" +
   "<link rel=\"ard\" href=\"" + SITE.origin + "/.well-known/ard.json\">" +
+  "<link rel=\"ai-catalog\" href=\"" + SITE.origin + "/.well-known/ai-catalog.json\">" +
   "<link rel=\"alternate\" type=\"application/mcp-server-card+json\" href=\"" + SITE.origin + "/mcp/server-card\">" +
   "</head><body><h1>VolatiAI</h1>" +
   "<p>Deterministic, signed intelligence for autonomous agents. 421 public data sources.</p>" +
@@ -277,6 +278,7 @@ const files = [
   ["/sitemap.xml",                      "application/xml",                  sitemapXml],
   ["/robots.txt",                       "text/plain; charset=utf-8",        robotsTxt],
   ["/start",                            "text/html; charset=utf-8",         startHtml],
+  ["/index.html", "text/html; charset=utf-8", startHtml],
   ["/llms.txt",                         "text/plain; charset=utf-8",        llmsTxt],
 ];
 

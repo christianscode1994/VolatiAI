@@ -1,5 +1,8 @@
 # MCP Registry
 
+[![volatiai-mcp.fourieranalys.workers.dev on the Neuronto ARD Registry](https://neuronto.com/badge/volatiai-mcp.fourieranalys.workers.dev.svg)](https://neuronto.com/ard-publishers/volatiai-mcp.fourieranalys.workers.dev)
+
+
 The MCP registry provides MCP clients with a list of MCP servers, like an app store for MCP servers.
 
 [**📤 Publish my MCP server**](docs/modelcontextprotocol-io/quickstart.mdx) | [**⚡️ Live API docs**](https://registry.modelcontextprotocol.io/docs) | [**👀 Ecosystem vision**](docs/design/ecosystem-vision.md) | 📖 **[Full documentation](./docs)**

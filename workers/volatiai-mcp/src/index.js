@@ -2123,13 +2123,17 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
 
+    
+    // ARD + AI Catalog advertising via HTTP Link header (IETF initial contact draft)
+    const ARD_LINK = '</.well-known/ard.json>; rel="ard", </.well-known/ai-catalog.json>; rel="ai-catalog"';
+
     if (url.pathname === "/" || url.pathname === "/health") {
       return new Response(JSON.stringify({
         name: "volatiai-mcp", status: "ok",
         protocol: PROTOCOL_VERSION,
         tools: TOOLS.map(t => t.name),
         docs: "https://christianscode1994.github.io/VolatiAI/",
-      }), { headers: { "Content-Type": "application/json", ...cors } });
+      }), { headers: { "Content-Type": "application/json", "Link": ARD_LINK, ...cors } });
     }
 
     if (url.pathname === "/.well-known/x402" || url.pathname === "/.well-known/x402.json") {

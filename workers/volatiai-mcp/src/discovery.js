@@ -12,6 +12,7 @@ export function handleDiscovery(request, url) {
     "Access-Control-Allow-Headers": "If-None-Match",
     "Access-Control-Expose-Headers": "ETag",
     ETag: hit.etag,
+    "Link": '</.well-known/ard.json>; rel="ard", </.well-known/ai-catalog.json>; rel="ai-catalog"',
   };
 
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
