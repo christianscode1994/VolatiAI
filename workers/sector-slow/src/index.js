@@ -3972,14 +3972,15 @@ export default {
     if (parts[0] === "history" && parts[1]) {
       try {
         const sector = parts[1];
-        const list = await env.SECTOR_KV.list({ prefix: `${sector}_`, limit: 10 });
-        const key = list.keys.find(k => k.name.endsWith("_history"));
-        if (!key) return json({ error: "not_found", sector }, 404);
-        const hist = await env.SECTOR_KV.get(key.name, "json");
+        const def = SECTORS[sector];
+        const metric = def && def.config && def.config.metric;
+        if (!metric) return json({ error: "unknown_sector", sector }, 404);
+        const key = `${sector}_${metric}_history`;
+        const hist = await env.SECTOR_KV.get(key, "json");
         if (!Array.isArray(hist)) return json({ error: "no_history", sector }, 404);
         return json({
           sector,
-          metric: key.name.replace(`_history`, "").replace(`${sector}_`, ""),
+          metric,
           points: hist.length,
           first: hist[0]?.t || null,
           last: hist[hist.length - 1]?.t || null,

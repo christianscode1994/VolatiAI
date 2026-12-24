@@ -25,14 +25,27 @@ CORR_THRESHOLD = float(os.environ.get("VOLATIAI_CORR_THRESHOLD", "0.8"))
 MIN_POINTS = int(os.environ.get("VOLATIAI_MIN_POINTS", "30"))
 
 def fetch_json(url):
+    """GET url -> parsed JSON | None. Tries urllib (with UA), then curl."""
+    ua = "VolatiAI/1.0 (+https://volatiai.dev)"
     try:
-        with urllib.request.urlopen(url, timeout=20) as r:
+        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        with urllib.request.urlopen(req, timeout=20) as r:
             return json.loads(r.read())
-    except Exception:
-        out = subprocess.run(["curl","-sfL","--max-time","20",url], capture_output=True, text=True)
-        if out.returncode == 0:
-            try: return json.loads(out.stdout)
-            except: return None
+    except Exception as e:
+        err1 = f"{type(e).__name__}: {str(e)[:100]}"
+    out = subprocess.run(
+        ["curl", "-sfL", "--max-time", "20", "-A", ua, url],
+        capture_output=True, text=True,
+    )
+    if out.returncode == 0 and out.stdout:
+        try:
+            return json.loads(out.stdout)
+        except ValueError as e:
+            print(f"fetch_json: curl ok, bad JSON: {e}", file=sys.stderr)
+            return None
+    print(f"fetch_json: urllib={err1} curl_rc={out.returncode} "
+          f"curl_err={out.stderr.strip()[:100]}", file=sys.stderr)
+    return None
     return None
 
 def normalize_ts(t):
