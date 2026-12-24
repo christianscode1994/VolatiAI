@@ -1,0 +1,41 @@
+name: graph-rollup
+
+on:
+  schedule:
+    - cron: '35 4 * * *'   # 04:35 UTC, after the worker's 03:17–03:57 cron writes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rollup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install certifi
+        run: pip install --quiet certifi
+
+      - name: Run rollup
+        run: python3 scripts/graph_history_rollup.py
+        env:
+          SSL_CERT_FILE: /opt/hostedtoolcache/Python/_setup-python_latest_x64/lib/python3.11/site-packages/certifi/cacert.pem
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/graph_history.jsonl
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit --no-verify -m "rollup: daily snapshot [skip ci]"
+          git push
