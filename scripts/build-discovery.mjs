@@ -25,6 +25,13 @@ const SITE = {
 };
 
 async function fetchLiveTools() {
+  if (process.env.USE_LOCAL_TOOLS === "1") {
+    try {
+      const mod = await import("file://" + process.cwd() + "/workers/volatiai-mcp/src/tools-listed.js");
+      console.log("using local tools-listed.js:", (mod.LISTED_TOOLS || []).length, "tools");
+      return mod.LISTED_TOOLS || [];
+    } catch (e) { console.error("local import failed:", e.message); }
+  }
   try {
     const r = await fetch(SITE.mcpUrl, {
       method: "POST", headers: { "content-type": "application/json" },
@@ -151,15 +158,15 @@ const signalSchema = {
 };
 
 const entries = [
-  { identifier: `urn:air:${SITE.domain}:mcp:volatiai`, displayName: "VolatiAI MCP Server", type: "application/mcp-server-card+json", url: `${SITE.origin}/mcp/server-card`, description: "VolatiAI remote MCP server. 4 tools, 345 tokens." },
-  { identifier: `urn:air:${SITE.domain}:skill:volatiai`, displayName: "VolatiAI Agent Skill", type: "text/markdown", url: SITE.skillUrl, description: "Agent Skill (SKILL.md)." },
-  { identifier: `urn:air:${SITE.domain}:plugin:volatiai`, displayName: "VolatiAI Agent Plugin", type: "application/json", url: SITE.pluginUrl, description: "Agent Plugin manifest." },
-  { identifier: `urn:air:${SITE.domain}:a2a:volatiai`, displayName: "VolatiAI A2A Agent Card", type: "application/json", url: SITE.agentCardUrl, description: "A2A v1.0 agent card." },
-  { identifier: `urn:air:${SITE.domain}:api:premium-signals`, displayName: "VolatiAI Premium Signals (x402)", type: "application/json", url: SITE.premiumUrl, description: "$0.005 per call, USDC via x402." },
-  { identifier: `urn:air:${SITE.domain}:api:formulas`, displayName: "VolatiAI Formula Registry", type: "application/json", url: SITE.formulasUrl, description: "Published formulas with golden vectors." },
-  { identifier: `urn:air:${SITE.domain}:schema:tools`, displayName: "Tool Integrity Manifest", type: "application/json", url: SITE.toolIntegrityUrl, description: "SHA-256 of each tool definition." },
-  { identifier: `urn:air:${SITE.domain}:schema:sectors`, displayName: "Sector Schema", type: "application/json", url: SITE.sectorSchemaUrl, description: "All 421 public data sectors." },
-  { identifier: `urn:air:${SITE.domain}:schema:signals`, displayName: "Signal Schema", type: "application/json", url: SITE.signalSchemaUrl, description: "Signal modes, units, freshness." },
+  { identifier: "urn:air:" + SITE.domain + ":mcp:volatiai", displayName: "VolatiAI MCP Server", type: "application/mcp-server-card+json", url: SITE.origin + "/mcp/server-card", description: "VolatiAI remote MCP server. 4 tools, 345 tokens.", representativeQueries: ["how to connect to volatiai mcp", "what tools does volatiai expose", "volatiai mcp server setup", "volatiai claude setup"] },
+  { identifier: "urn:air:" + SITE.domain + ":skill:volatiai", displayName: "VolatiAI Agent Skill", type: "text/markdown", url: SITE.skillUrl, description: "Agent Skill (SKILL.md).", representativeQueries: ["volatiai agent skill", "how to add volatiai to my agent", "volatiai skill file"] },
+  { identifier: "urn:air:" + SITE.domain + ":plugin:volatiai", displayName: "VolatiAI Agent Plugin", type: "application/json", url: SITE.pluginUrl, description: "Agent Plugin manifest.", representativeQueries: ["volatiai plugin install", "volatiai agent plugin"] },
+  { identifier: "urn:air:" + SITE.domain + ":a2a:volatiai", displayName: "VolatiAI A2A Agent Card", type: "application/json", url: SITE.agentCardUrl, description: "A2A v1.0 agent card.", representativeQueries: ["volatiai a2a agent", "volatiai agent card", "volatiai a2a"] },
+  { identifier: "urn:air:" + SITE.domain + ":api:premium-signals", displayName: "VolatiAI Premium Signals (x402)", type: "application/json", url: SITE.premiumUrl, description: "$0.005 per call, USDC via x402.", representativeQueries: ["volatiai premium signals", "volatiai x402 paid api", "buy volatiai signals"] },
+  { identifier: "urn:air:" + SITE.domain + ":api:formulas", displayName: "VolatiAI Formula Registry", type: "application/json", url: SITE.formulasUrl, description: "Published formulas with golden vectors.", representativeQueries: ["volatiai ranking formula", "how does volatiai rank assets", "volatiai formulas"] },
+  { identifier: "urn:air:" + SITE.domain + ":schema:tools", displayName: "Tool Integrity Manifest", type: "application/json", url: SITE.toolIntegrityUrl, description: "SHA-256 of each tool definition.", representativeQueries: ["volatiai tool integrity", "volatiai rug pull protection", "volatiai tool hashes"] },
+  { identifier: "urn:air:" + SITE.domain + ":schema:sectors", displayName: "Sector Schema", type: "application/json", url: SITE.sectorSchemaUrl, description: "All 421 public data sectors.", representativeQueries: ["volatiai data sectors", "what data does volatiai cover", "list volatiai sectors"] },
+  { identifier: "urn:air:" + SITE.domain + ":schema:signals", displayName: "Signal Schema", type: "application/json", url: SITE.signalSchemaUrl, description: "Signal modes, units, freshness.", representativeQueries: ["volatiai signal modes", "volatiai delta evaluate rank", "volatiai signal shapes"] },
 ];
 
 const aiCatalog = { specVersion: "1.0", host: { displayName: SITE.displayName, identifier: SITE.domain }, entries };
@@ -214,6 +221,41 @@ deno run -A jsr:@volatiai/conformance ${SITE.origin}
 const etagOf = (s) => `"${createHash("sha256").update(s).digest("hex").slice(0, 16)}"`;
 const json = (o) => JSON.stringify(o, null, 2);
 
+
+const mcpAlias = { name: "volatiai-mcp", description: SITE.description, version: SITE.version, mcp: SITE.mcpUrl, server_card: SITE.origin + "/mcp/server-card", llms_txt: SITE.origin + "/llms.txt", ai_catalog: SITE.origin + "/.well-known/ai-catalog.json", ard: SITE.origin + "/.well-known/ard.json", agent_card: SITE.agentCardUrl };
+
+const serversJson = { mcpServers: { volatiai: { url: SITE.mcpUrl, transport: "streamable-http", description: "VolatiAI MCP server (4 tools)" } } };
+
+const agentsTxt = "# VolatiAI Agents\nAgent Card: " + SITE.agentCardUrl + "\nAgent Skill: " + SITE.skillUrl + "\nMCP Server: " + SITE.mcpUrl + "\nServer Card: " + SITE.origin + "/mcp/server-card\n";
+
+const sitemapXml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
+  "<url><loc>" + SITE.origin + "/</loc><priority>1.0</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/start</loc><priority>0.9</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/llms.txt</loc><priority>0.8</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/.well-known/ai-catalog.json</loc><priority>0.9</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/.well-known/ard.json</loc><priority>0.9</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/mcp/server-card</loc><priority>0.8</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/.well-known/agent-card.json</loc><priority>0.8</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/skills/volatiai/SKILL.md</loc><priority>0.7</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/schema/sectors.json</loc><priority>0.6</priority></url>\n" +
+  "<url><loc>" + SITE.origin + "/schema/signals.json</loc><priority>0.6</priority></url>\n" +
+  "</urlset>\n";
+
+const robotsTxt = "User-agent: *\nAllow: /\nAgentmap: " + SITE.origin + "/.well-known/agent-card.json\nSitemap: " + SITE.origin + "/sitemap.xml\n";
+
+const startHtml = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>VolatiAI - Start</title>" +
+  "<link rel=\"ard\" href=\"" + SITE.origin + "/.well-known/ard.json\">" +
+  "<link rel=\"alternate\" type=\"application/mcp-server-card+json\" href=\"" + SITE.origin + "/mcp/server-card\">" +
+  "</head><body><h1>VolatiAI</h1>" +
+  "<p>Deterministic, signed intelligence for autonomous agents. 421 public data sources.</p>" +
+  "<ul><li><a href=\"" + SITE.origin + "/llms.txt\">llms.txt</a></li>" +
+  "<li><a href=\"" + SITE.origin + "/.well-known/ai-catalog.json\">ai-catalog.json</a></li>" +
+  "<li><a href=\"" + SITE.origin + "/mcp/server-card\">MCP Server Card</a></li>" +
+  "<li><a href=\"" + SITE.origin + "/skills/volatiai/SKILL.md\">Agent Skill</a></li>" +
+  "<li><a href=\"" + SITE.origin + "/.well-known/agent-card.json\">A2A Agent Card</a></li>" +
+  "<li><a href=\"https://github.com/christianscode1994/VolatiAI/blob/main/START.md\">START.md</a></li>" +
+  "</ul><pre>deno run -A jsr:@volatiai/conformance " + SITE.origin + "</pre></body></html>";
+
 const files = [
   ["/.well-known/ai-catalog.json",      "application/ai-catalog+json",      json(aiCatalog)],
   ["/.well-known/ard.json",             "application/ard+json",             json(ardDoc)],
@@ -227,6 +269,14 @@ const files = [
   ["/schema/sectors.json",              "application/json",                 json(sectorSchema)],
   ["/schema/signals.json",              "application/json",                 json(signalSchema)],
   ["/token-economics.json",             "application/json",                 json(tokenEconomics)],
+  ["/mcp.json",                         "application/json",                 json(mcpAlias)],
+  ["/agents.json",                      "application/json",                 json(agentCard)],
+  ["/.well-known/agents.json",          "application/json",                 json(agentCard)],
+  ["/agents.txt",                       "text/plain; charset=utf-8",        agentsTxt],
+  ["/.well-known/mcp/servers.json",     "application/json",                 json(serversJson)],
+  ["/sitemap.xml",                      "application/xml",                  sitemapXml],
+  ["/robots.txt",                       "text/plain; charset=utf-8",        robotsTxt],
+  ["/start",                            "text/html; charset=utf-8",         startHtml],
   ["/llms.txt",                         "text/plain; charset=utf-8",        llmsTxt],
 ];
 

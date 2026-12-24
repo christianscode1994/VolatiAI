@@ -1246,7 +1246,7 @@ async function toolExplainPricing(env = {}) {
     asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     payTo: "0x3EE508f75342315164301B2282f302DF3d3beD47",
     scheme: "exact",
-    price_usdc_flat: 0.01,
+    price_usdc_flat: 0.005,
     maxTimeoutSeconds: 60,
     how_to_pay: "Sign EIP-712 TransferWithAuthorization; send base64 JSON as X-PAYMENT header",
     free_tools: ["explain_pricing", "tools/list", "search_sectors"],
@@ -1268,7 +1268,7 @@ async function toolExplainPricing(env = {}) {
       { name: "resolve_entity",      args: ["query"],                 what: "Entity lookup" },
       { name: "list_entities",       args: ["type?"],                 what: "Entity registry" },
     ],
-    note: "All paid tools are 0.01 USDC flat. Chain reads will be repriced to 0.001 in a future release.",
+    note: "All paid tools are 0.005 USDC flat.",
   };
 }
 
