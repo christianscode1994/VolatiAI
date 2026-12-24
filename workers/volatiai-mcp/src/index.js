@@ -1,4 +1,4 @@
-import { handleDiscovery } from "./discovery.js";
+import { handleDiscovery, getDiscoveryBody } from "./discovery.js";
 import { LISTED_TOOLS, translate } from "./tools-listed.js";
 import { generateJwt } from '@coinbase/cdp-sdk/auth';
 // VolatiAI MCP server — read-only, stateless, $0 forever.
@@ -2128,6 +2128,21 @@ export default {
     const ARD_LINK = '</.well-known/ard.json>; rel="ard", </.well-known/ai-catalog.json>; rel="ai-catalog"';
 
     if (url.pathname === "/" || url.pathname === "/health") {
+
+      // HTML content negotiation for ARD crawlers — <link rel="ard"> in head
+      const __accept = (req.headers.get("accept") || "").toLowerCase();
+      if (url.pathname === "/" && __accept.includes("text/html")) {
+        const __startBody = getDiscoveryBody("/start");
+        if (__startBody) {
+          return new Response(__startBody, {
+            headers: {
+              "Content-Type": "text/html; charset=utf-8",
+              "Link": '</.well-known/ard.json>; rel="ard", </.well-known/ai-catalog.json>; rel="ai-catalog"',
+              ...cors,
+            },
+          });
+        }
+      }
       return new Response(JSON.stringify({
         name: "volatiai-mcp", status: "ok",
         protocol: PROTOCOL_VERSION,

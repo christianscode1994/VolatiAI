@@ -26,3 +26,9 @@ export function handleDiscovery(request, url) {
 
   return new Response(hit.body, { status: 200, headers });
 }
+
+
+export function getDiscoveryBody(pathname) {
+  const hit = DISCOVERY[pathname];
+  return hit ? hit.body : null;
+}
