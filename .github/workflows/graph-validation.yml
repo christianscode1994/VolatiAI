@@ -1,0 +1,25 @@
+name: Graph Validation
+on:
+  push:
+    paths:
+      - scripts/compute_graph.py
+      - scripts/graph_statistics.py
+      - scripts/graph_metrics.py
+      - scripts/graph_temporal.py
+      - config/graph_metric_registry.json
+      - tests/test_graph_*.py
+      - .github/workflows/graph-validation.yml
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile graph modules
+        run: python -m py_compile scripts/compute_graph.py scripts/graph_statistics.py scripts/graph_metrics.py scripts/graph_temporal.py scripts/graph_v3.py
+      - name: Run offline graph tests
+        run: python -m unittest discover -s tests -p "test_graph_*.py" -v

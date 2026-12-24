@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# certifi-ca-fix: force urllib to use certifi CA bundle (macOS python.org builds)
+try:
+    import ssl as _ssl, certifi as _certifi
+    _ssl._create_default_https_context = (
+        lambda: _ssl.create_default_context(cafile=_certifi.where())
+    )
+except Exception:
+    pass
+
 """compute_graph.py — correlation graph + cluster detection from history."""
 import json, os, sys, math, urllib.request, subprocess
 from collections import defaultdict
@@ -7,6 +16,7 @@ from datetime import datetime
 from itertools import combinations
 from pathlib import Path
 from graph_statistics import pearson, benjamini_hochberg, correlation_pvalue
+from graph_temporal import temporal_quality
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
