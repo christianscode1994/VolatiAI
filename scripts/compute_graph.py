@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """compute_graph.py — correlation graph + cluster detection from history."""
-import json, os, sys, urllib.request, subprocess
+import json, os, sys, math, urllib.request, subprocess
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
+from graph_statistics import pearson, benjamini_hochberg, correlation_pvalue
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 BASE = os.environ.get("VOLATIAI_BASE", "https://sector-slow.fourieranalys.workers.dev")
 CORR_THRESHOLD = float(os.environ.get("VOLATIAI_CORR_THRESHOLD", "0.8"))
-MIN_POINTS = int(os.environ.get("VOLATIAI_MIN_POINTS", "10"))
+MIN_POINTS = int(os.environ.get("VOLATIAI_MIN_POINTS", "30"))
 
 def fetch_json(url):
     try:
@@ -41,15 +42,50 @@ def daily_closes(history):
             by_date[d] = v
     return by_date
 
-def pearson(ra, rb):
-    n = len(ra)
-    if n < 5: return None
-    ma, mb = sum(ra)/n, sum(rb)/n
-    va = sum((x-ma)**2 for x in ra)
-    vb = sum((x-mb)**2 for x in rb)
-    if va == 0 or vb == 0: return None
-    cov = sum((ra[i]-ma)*(rb[i]-mb) for i in range(n))
-    return cov / (va**0.5 * vb**0.5)
+
+def validate_graph(graph):
+    nodes=graph["nodes"]
+    if len(nodes)!=len(set(nodes)):
+        raise ValueError("Duplicate nodes")
+    seen=set()
+    for e in graph["edges"]:
+        a,b=e["a"],e["b"]
+        if a not in nodes or b not in nodes or a==b:
+            raise ValueError("Invalid edge")
+        key=tuple(sorted((a,b)))
+        if key in seen:
+            raise ValueError("Duplicate edge")
+        seen.add(key)
+        for k in ("p_value","q_value"):
+            if not 0<=e[k]<=1:
+                raise ValueError("Invalid probability")
+    return True
+
+def compare_graph(graph):
+    p=BASE_DIR/"config"/"graph.json"
+    if not p.exists():
+        return
+    old=json.loads(p.read_text())
+    print("Previous:",len(old["nodes"]),"nodes,",len(old["edges"]),"edges",file=sys.stderr)
+    print("Candidate:",len(graph["nodes"]),"nodes,",len(graph["edges"]),"edges",file=sys.stderr)
+
+def atomic_graph_write(graph):
+    import tempfile
+    payload=json.dumps(graph,indent=2,allow_nan=False)+"\n"
+    targets=[BASE_DIR/"config"/"graph.json",BASE_DIR/"docs"/"graph.json"]
+    staged=[]
+    try:
+        for target in targets:
+            with tempfile.NamedTemporaryFile(mode="w",dir=target.parent,delete=False) as f:
+                f.write(payload)
+                staged.append((Path(f.name),target))
+        for tmp,target in staged:
+            tmp.replace(target)
+    finally:
+        for tmp,target in staged:
+            if tmp.exists():
+                tmp.unlink()
+
 
 def main():
     latest = fetch_json(f"{BASE}/latest")
@@ -72,17 +108,46 @@ def main():
 
     names = sorted(histories.keys())
     edges = []
+    candidates = []
     for a, b in combinations(names, 2):
         ha, hb = histories[a], histories[b]
         common = sorted(set(ha.keys()) & set(hb.keys()))
         if len(common) < MIN_POINTS: continue
         va = [ha[t] for t in common]
         vb = [hb[t] for t in common]
-        ra = [(va[i]-va[i-1])/va[i-1] if va[i-1] else 0 for i in range(1,len(va))]
-        rb = [(vb[i]-vb[i-1])/vb[i-1] if vb[i-1] else 0 for i in range(1,len(vb))]
+        ra, rb = [], []
+        for i in range(1, len(common)):
+            previous_date = datetime.fromisoformat(common[i-1]).date()
+            current_date = datetime.fromisoformat(common[i]).date()
+            if (current_date - previous_date).days != 1:
+                continue
+            if va[i-1] == 0 or vb[i-1] == 0:
+                continue
+            xa = (va[i] - va[i-1]) / abs(va[i-1])
+            xb = (vb[i] - vb[i-1]) / abs(vb[i-1])
+            if not (math.isfinite(xa) and math.isfinite(xb)):
+                continue
+            ra.append(xa)
+            rb.append(xb)
+        if len(ra) < MIN_POINTS:
+            continue
         c = pearson(ra, rb)
-        if c is not None and abs(c) >= CORR_THRESHOLD:
-            edges.append({"a": a, "b": b, "corr": round(c, 3), "n": len(common)})
+        if c is not None:
+            mid = len(ra) // 2
+            c1 = pearson(ra[:mid], rb[:mid])
+            c2 = pearson(ra[mid:], rb[mid:])
+            stable = (
+                c1 is not None and c2 is not None
+                and c1 * c2 > 0
+                and min(abs(c1), abs(c2)) >= 0.5
+            )
+            candidates.append({"a": a, "b": b, "corr": c, "n": len(ra), "p_value": correlation_pvalue(c, len(ra)), "stability": min(abs(c1), abs(c2)) if stable else 0.0})
+
+    valid = [x for x in candidates if x["p_value"] is not None]
+    qvalues = benjamini_hochberg([x["p_value"] for x in valid])
+    for item, q in zip(valid, qvalues):
+        if abs(item["corr"]) >= CORR_THRESHOLD and q <= 0.05 and item["stability"] >= 0.5:
+            edges.append({"a": item["a"], "b": item["b"], "corr": round(item["corr"], 6), "n": item["n"], "p_value": item["p_value"], "q_value": q, "relation": "statistical_association", "causal": False})
 
     adj = defaultdict(set)
     for e in edges:
@@ -114,8 +179,12 @@ def main():
         "clusters": [{"id": f"cluster_{i}", "members": c} for i, c in enumerate(clusters)],
         "sector_to_cluster": sector_to_cluster,
     }
-    (docs / "graph.json").write_text(json.dumps(graph, indent=2))
-    (BASE_DIR / "config" / "graph.json").write_text(json.dumps(graph, indent=2))
+    validate_graph(graph)
+    compare_graph(graph)
+    if "--write" not in sys.argv:
+        print("DRY RUN: graph artifacts preserved", file=sys.stderr)
+        return
+    atomic_graph_write(graph)
 
     print(f"✅ {len(names)} nodes, {len(edges)} edges, {len(clusters)} clusters", file=sys.stderr)
     for c in graph["clusters"]:

@@ -1,15 +1,13 @@
 {
-  "computed_at": "2026-12-24T03:00:17.738645Z",
+  "computed_at": "2026-12-24T17:10:17.591117Z",
   "threshold": 0.8,
-  "min_points": 10,
+  "min_points": 30,
   "nodes": [
     "7timer-berlin-temp",
     "apis-guru-directory",
     "arbetsformedlingen",
-    "avoindata-fi-dataset-count",
     "ballotwatch-bills",
     "baltic-wave-height",
-    "bfs-swiss-dataset-count",
     "bts-containership-capacity",
     "bts-us-canada-truck-crossings",
     "cdc-covid-total-deaths",
@@ -24,7 +22,6 @@
     "crossref-works",
     "datacite-dois",
     "datafirst-african-surveys",
-    "dbnomics-us-debt",
     "dc-crime",
     "defi-fees-aave",
     "defi-open-interest-total",
@@ -51,8 +48,6 @@
     "frankfurter-eur-usd",
     "frankfurter-eursek",
     "frankfurter-eurusd",
-    "fred-dgs10",
-    "fred-fedfunds",
     "gbif-homo-sapiens-key",
     "gdacs-active-disasters",
     "gdp",
@@ -66,7 +61,6 @@
     "hackernews-top-scores",
     "hn-tech-sentiment",
     "home-assistant",
-    "idigbio-total-specimens",
     "ietf-datatracker",
     "kraken-ada-usd",
     "kraken-btc-usd",
@@ -122,10 +116,7 @@
     "steam-csgo-players",
     "steam-dota2-players",
     "sunrise-berlin-daylength",
-    "treasuries",
-    "treasuries-gov",
     "tweetfeed-c2",
-    "uk-carbon-intensity-now",
     "unemployment",
     "usgs-earthquake-count",
     "usgs-earthquakes",
@@ -146,421 +137,339 @@
   ],
   "edges": [
     {
-      "a": "avoindata-fi-dataset-count",
-      "b": "baltic-wave-height",
-      "corr": -0.891,
-      "n": 10
-    },
-    {
-      "a": "avoindata-fi-dataset-count",
-      "b": "espn-nba-score-count",
-      "corr": -0.954,
-      "n": 10
-    },
-    {
-      "a": "avoindata-fi-dataset-count",
-      "b": "eurostat-inland-waterway-freight",
-      "corr": -0.993,
-      "n": 10
-    },
-    {
-      "a": "avoindata-fi-dataset-count",
-      "b": "noaa-swpc-kp-index",
-      "corr": -0.844,
-      "n": 10
-    },
-    {
-      "a": "avoindata-fi-dataset-count",
-      "b": "obis-marine-occurrences",
-      "corr": 0.802,
-      "n": 10
-    },
-    {
-      "a": "bfs-swiss-dataset-count",
-      "b": "cleveland-artworks",
-      "corr": -0.963,
-      "n": 29
-    },
-    {
-      "a": "cisa-kev-count",
-      "b": "cisa-kev-total",
-      "corr": 1.0,
-      "n": 30
-    },
-    {
-      "a": "datacite-dois",
-      "b": "defi-fees-aave",
-      "corr": 0.845,
-      "n": 29
-    },
-    {
-      "a": "datacite-dois",
-      "b": "open-digger-openrank-vscode",
-      "corr": 0.833,
-      "n": 30
-    },
-    {
-      "a": "datacite-dois",
-      "b": "usgs-significant-hour",
-      "corr": -0.833,
-      "n": 30
-    },
-    {
-      "a": "defi-fees-aave",
-      "b": "open-digger-openrank-vscode",
-      "corr": 0.996,
-      "n": 29
-    },
-    {
-      "a": "defi-fees-aave",
-      "b": "usgs-significant-hour",
-      "corr": -0.996,
-      "n": 30
-    },
-    {
       "a": "defi-total-tvl",
       "b": "kraken-ada-usd",
-      "corr": 0.817,
-      "n": 31
+      "corr": 0.820476,
+      "n": 30,
+      "p_value": 1.7597634922092344e-09,
+      "q_value": 3.3832872301829154e-08,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "defi-total-tvl",
       "b": "kraken-btc-usd",
-      "corr": 0.879,
-      "n": 31
+      "corr": 0.88131,
+      "n": 30,
+      "p_value": 7.021466234380845e-13,
+      "q_value": 2.2025230924689387e-11,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "defi-total-tvl",
       "b": "kraken-doge-usd",
-      "corr": 0.855,
-      "n": 31
+      "corr": 0.852296,
+      "n": 30,
+      "p_value": 5.015985664406319e-11,
+      "q_value": 1.0853232299498034e-09,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "defi-total-tvl",
       "b": "kraken-dot-usd",
-      "corr": 0.815,
-      "n": 31
+      "corr": 0.816519,
+      "n": 30,
+      "p_value": 2.580677902466636e-09,
+      "q_value": 4.80651259334411e-08,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "defi-total-tvl",
       "b": "kraken-eth-usd",
-      "corr": 0.92,
-      "n": 31
+      "corr": 0.92174,
+      "n": 30,
+      "p_value": 9.07453652889602e-17,
+      "q_value": 6.760529714027534e-15,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "defi-total-tvl",
       "b": "kraken-sol-usd",
-      "corr": 0.861,
-      "n": 31
-    },
-    {
-      "a": "dex-ethereum-volume",
-      "b": "dex-total-volume-24h",
-      "corr": 0.972,
-      "n": 30
-    },
-    {
-      "a": "dex-ethereum-volume",
-      "b": "dex-uniswap-volume",
-      "corr": 0.909,
-      "n": 30
-    },
-    {
-      "a": "dex-total-volume-24h",
-      "b": "dex-uniswap-volume",
-      "corr": 0.918,
-      "n": 30
-    },
-    {
-      "a": "espn-nfl-score-count",
-      "b": "langpop-python-composite-score",
-      "corr": 0.853,
-      "n": 30
-    },
-    {
-      "a": "eurostat-inland-waterway-freight",
-      "b": "obis-marine-occurrences",
-      "corr": -0.899,
-      "n": 30
-    },
-    {
-      "a": "frankfurter-eur-usd",
-      "b": "frankfurter-eurusd",
-      "corr": -1.0,
-      "n": 30
-    },
-    {
-      "a": "fred-dgs10",
-      "b": "treasuries",
-      "corr": 0.922,
-      "n": 27
-    },
-    {
-      "a": "gdp",
-      "b": "worldbank-se-gdp",
-      "corr": 1.0,
-      "n": 30
-    },
-    {
-      "a": "gleif-leis",
-      "b": "gleif-total-leis",
-      "corr": 1.0,
-      "n": 30
-    },
-    {
-      "a": "hn-tech-sentiment",
-      "b": "met-artworks",
-      "corr": 0.863,
-      "n": 30
+      "corr": 0.8639,
+      "n": 30,
+      "p_value": 1.0515470918962719e-11,
+      "q_value": 2.848736667137173e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-btc-usd",
-      "corr": 0.808,
-      "n": 31
+      "corr": 0.811927,
+      "n": 30,
+      "p_value": 3.969494820961902e-09,
+      "q_value": 7.169148222100889e-08,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-doge-usd",
-      "corr": 0.894,
-      "n": 31
+      "corr": 0.887523,
+      "n": 30,
+      "p_value": 2.348657487952146e-13,
+      "q_value": 8.748749142621743e-12,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-dot-usd",
-      "corr": 0.927,
-      "n": 31
+      "corr": 0.926792,
+      "n": 30,
+      "p_value": 1.9540203771826425e-17,
+      "q_value": 1.6637087782869357e-15,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-eth-usd",
-      "corr": 0.897,
-      "n": 31
+      "corr": 0.89724,
+      "n": 30,
+      "p_value": 3.581056574580974e-14,
+      "q_value": 1.5245069417501862e-12,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-link-usd",
-      "corr": 0.917,
-      "n": 31
+      "corr": 0.91917,
+      "n": 30,
+      "p_value": 1.8895645324392728e-16,
+      "q_value": 1.2513116237042295e-14,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.911,
-      "n": 31
+      "corr": 0.911701,
+      "n": 30,
+      "p_value": 1.358764276359184e-15,
+      "q_value": 8.098235087100736e-14,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-ada-usd",
       "b": "kraken-xrp-usd",
-      "corr": 0.85,
-      "n": 31
+      "corr": 0.852168,
+      "n": 30,
+      "p_value": 5.0988339662071305e-11,
+      "q_value": 1.0853232299498034e-09,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-btc-usd",
       "b": "kraken-doge-usd",
-      "corr": 0.86,
-      "n": 31
+      "corr": 0.855479,
+      "n": 30,
+      "p_value": 3.3225714174408575e-11,
+      "q_value": 7.921010259179004e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-btc-usd",
       "b": "kraken-eth-usd",
-      "corr": 0.87,
-      "n": 31
+      "corr": 0.870908,
+      "n": 30,
+      "p_value": 3.748578985490528e-12,
+      "q_value": 1.1006974452049799e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-btc-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.93,
-      "n": 31
+      "corr": 0.93131,
+      "n": 30,
+      "p_value": 4.393807124274712e-18,
+      "q_value": 4.3645150767795474e-16,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-btc-usd",
       "b": "kraken-xrp-usd",
-      "corr": 0.861,
-      "n": 31
+      "corr": 0.863155,
+      "n": 30,
+      "p_value": 1.1686159857542314e-11,
+      "q_value": 3.0282396848240084e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-doge-usd",
       "b": "kraken-dot-usd",
-      "corr": 0.841,
-      "n": 31
+      "corr": 0.839831,
+      "n": 30,
+      "p_value": 2.261687115910583e-10,
+      "q_value": 4.493218403609025e-09,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-doge-usd",
       "b": "kraken-eth-usd",
-      "corr": 0.934,
-      "n": 31
+      "corr": 0.931716,
+      "n": 30,
+      "p_value": 3.819787259240173e-18,
+      "q_value": 4.3645150767795474e-16,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-doge-usd",
       "b": "kraken-link-usd",
-      "corr": 0.886,
-      "n": 31
+      "corr": 0.882437,
+      "n": 30,
+      "p_value": 5.788336699674186e-13,
+      "q_value": 1.9165825961143415e-11,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-doge-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.901,
-      "n": 31
+      "corr": 0.897595,
+      "n": 30,
+      "p_value": 3.3292319696169624e-14,
+      "q_value": 1.5245069417501862e-12,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-dot-usd",
       "b": "kraken-eth-usd",
-      "corr": 0.851,
-      "n": 31
+      "corr": 0.853353,
+      "n": 30,
+      "p_value": 4.3805048254908837e-11,
+      "q_value": 1.0041464907663718e-09,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-dot-usd",
       "b": "kraken-link-usd",
-      "corr": 0.884,
-      "n": 31
+      "corr": 0.885093,
+      "n": 30,
+      "p_value": 3.6376549245959733e-13,
+      "q_value": 1.275319020623059e-11,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-dot-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.855,
-      "n": 31
+      "corr": 0.857171,
+      "n": 30,
+      "p_value": 2.6560442168550638e-11,
+      "q_value": 6.595843138523409e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-dot-usd",
       "b": "kraken-xrp-usd",
-      "corr": 0.842,
-      "n": 31
+      "corr": 0.843421,
+      "n": 30,
+      "p_value": 1.490193244104038e-10,
+      "q_value": 3.062604046503471e-09,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-eth-usd",
       "b": "kraken-link-usd",
-      "corr": 0.898,
-      "n": 31
+      "corr": 0.899919,
+      "n": 30,
+      "p_value": 2.0466243533129875e-14,
+      "q_value": 1.0164900954787837e-12,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-eth-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.887,
-      "n": 31
+      "corr": 0.88837,
+      "n": 30,
+      "p_value": 2.0106120546939234e-13,
+      "q_value": 7.988831897317189e-12,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-link-usd",
       "b": "kraken-sol-usd",
-      "corr": 0.868,
-      "n": 31
+      "corr": 0.870684,
+      "n": 30,
+      "p_value": 3.878296367332983e-12,
+      "q_value": 1.1006974452049799e-10,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "kraken-sol-usd",
       "b": "kraken-xrp-usd",
-      "corr": 0.899,
-      "n": 31
-    },
-    {
-      "a": "npm-downloads-react",
-      "b": "openfda-device-recalls",
-      "corr": 0.84,
-      "n": 30
+      "corr": 0.900505,
+      "n": 30,
+      "p_value": 1.8063715635555508e-14,
+      "q_value": 9.787249562537348e-13,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "npm-downloads-react",
       "b": "pypi-daily-requests",
-      "corr": 0.992,
-      "n": 31
+      "corr": 0.992491,
+      "n": 30,
+      "p_value": 1.2134027960029603e-47,
+      "q_value": 2.4106268880592145e-45,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "npm-downloads-react",
       "b": "pypi-downloads-requests",
-      "corr": 0.992,
-      "n": 31
-    },
-    {
-      "a": "open-digger-openrank-vscode",
-      "b": "usgs-significant-hour",
-      "corr": -1.0,
-      "n": 30
-    },
-    {
-      "a": "openfda-device-recalls",
-      "b": "openfda-food-recalls",
-      "corr": 0.909,
-      "n": 30
-    },
-    {
-      "a": "openfda-device-recalls",
-      "b": "pypi-daily-requests",
-      "corr": 0.818,
-      "n": 30
-    },
-    {
-      "a": "openfda-device-recalls",
-      "b": "pypi-downloads-requests",
-      "corr": 0.818,
-      "n": 30
-    },
-    {
-      "a": "openfda-drug-recalls",
-      "b": "openfda-food-recalls",
-      "corr": 0.899,
-      "n": 30
-    },
-    {
-      "a": "openfda-drug-recalls",
-      "b": "ossf-scorecard-linux",
-      "corr": 0.96,
-      "n": 30
+      "corr": 0.992491,
+      "n": 30,
+      "p_value": 1.2134027960029603e-47,
+      "q_value": 2.4106268880592145e-45,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "pypi-daily-requests",
       "b": "pypi-downloads-requests",
       "corr": 1.0,
-      "n": 31
+      "n": 30,
+      "p_value": 0.0,
+      "q_value": 0.0,
+      "relation": "statistical_association",
+      "causal": false
     },
     {
       "a": "steam-csgo-players",
       "b": "steam-dota2-players",
-      "corr": 0.956,
-      "n": 31
-    },
-    {
-      "a": "whiskyhunter-lot-count",
-      "b": "zenodo-records",
-      "corr": 0.826,
-      "n": 30
+      "corr": 0.956634,
+      "n": 30,
+      "p_value": 4.2944147577873526e-23,
+      "q_value": 6.3986779891031554e-21,
+      "relation": "statistical_association",
+      "causal": false
     }
   ],
   "clusters": [
     {
       "id": "cluster_0",
-      "members": [
-        "avoindata-fi-dataset-count",
-        "baltic-wave-height",
-        "espn-nba-score-count",
-        "eurostat-inland-waterway-freight",
-        "noaa-swpc-kp-index",
-        "obis-marine-occurrences"
-      ]
-    },
-    {
-      "id": "cluster_1",
-      "members": [
-        "bfs-swiss-dataset-count",
-        "cleveland-artworks"
-      ]
-    },
-    {
-      "id": "cluster_2",
-      "members": [
-        "cisa-kev-count",
-        "cisa-kev-total"
-      ]
-    },
-    {
-      "id": "cluster_3",
-      "members": [
-        "datacite-dois",
-        "defi-fees-aave",
-        "open-digger-openrank-vscode",
-        "usgs-significant-hour"
-      ]
-    },
-    {
-      "id": "cluster_4",
       "members": [
         "defi-total-tvl",
         "kraken-ada-usd",
@@ -574,131 +483,35 @@
       ]
     },
     {
-      "id": "cluster_5",
-      "members": [
-        "dex-ethereum-volume",
-        "dex-total-volume-24h",
-        "dex-uniswap-volume"
-      ]
-    },
-    {
-      "id": "cluster_6",
-      "members": [
-        "espn-nfl-score-count",
-        "langpop-python-composite-score"
-      ]
-    },
-    {
-      "id": "cluster_7",
-      "members": [
-        "frankfurter-eur-usd",
-        "frankfurter-eurusd"
-      ]
-    },
-    {
-      "id": "cluster_8",
-      "members": [
-        "fred-dgs10",
-        "treasuries"
-      ]
-    },
-    {
-      "id": "cluster_9",
-      "members": [
-        "gdp",
-        "worldbank-se-gdp"
-      ]
-    },
-    {
-      "id": "cluster_10",
-      "members": [
-        "gleif-leis",
-        "gleif-total-leis"
-      ]
-    },
-    {
-      "id": "cluster_11",
-      "members": [
-        "hn-tech-sentiment",
-        "met-artworks"
-      ]
-    },
-    {
-      "id": "cluster_12",
+      "id": "cluster_1",
       "members": [
         "npm-downloads-react",
-        "openfda-device-recalls",
-        "openfda-drug-recalls",
-        "openfda-food-recalls",
-        "ossf-scorecard-linux",
         "pypi-daily-requests",
         "pypi-downloads-requests"
       ]
     },
     {
-      "id": "cluster_13",
+      "id": "cluster_2",
       "members": [
         "steam-csgo-players",
         "steam-dota2-players"
       ]
-    },
-    {
-      "id": "cluster_14",
-      "members": [
-        "whiskyhunter-lot-count",
-        "zenodo-records"
-      ]
     }
   ],
   "sector_to_cluster": {
-    "avoindata-fi-dataset-count": "cluster_0",
-    "baltic-wave-height": "cluster_0",
-    "espn-nba-score-count": "cluster_0",
-    "eurostat-inland-waterway-freight": "cluster_0",
-    "noaa-swpc-kp-index": "cluster_0",
-    "obis-marine-occurrences": "cluster_0",
-    "bfs-swiss-dataset-count": "cluster_1",
-    "cleveland-artworks": "cluster_1",
-    "cisa-kev-count": "cluster_2",
-    "cisa-kev-total": "cluster_2",
-    "datacite-dois": "cluster_3",
-    "defi-fees-aave": "cluster_3",
-    "open-digger-openrank-vscode": "cluster_3",
-    "usgs-significant-hour": "cluster_3",
-    "defi-total-tvl": "cluster_4",
-    "kraken-ada-usd": "cluster_4",
-    "kraken-btc-usd": "cluster_4",
-    "kraken-doge-usd": "cluster_4",
-    "kraken-dot-usd": "cluster_4",
-    "kraken-eth-usd": "cluster_4",
-    "kraken-link-usd": "cluster_4",
-    "kraken-sol-usd": "cluster_4",
-    "kraken-xrp-usd": "cluster_4",
-    "dex-ethereum-volume": "cluster_5",
-    "dex-total-volume-24h": "cluster_5",
-    "dex-uniswap-volume": "cluster_5",
-    "espn-nfl-score-count": "cluster_6",
-    "langpop-python-composite-score": "cluster_6",
-    "frankfurter-eur-usd": "cluster_7",
-    "frankfurter-eurusd": "cluster_7",
-    "fred-dgs10": "cluster_8",
-    "treasuries": "cluster_8",
-    "gdp": "cluster_9",
-    "worldbank-se-gdp": "cluster_9",
-    "gleif-leis": "cluster_10",
-    "gleif-total-leis": "cluster_10",
-    "hn-tech-sentiment": "cluster_11",
-    "met-artworks": "cluster_11",
-    "npm-downloads-react": "cluster_12",
-    "openfda-device-recalls": "cluster_12",
-    "openfda-drug-recalls": "cluster_12",
-    "openfda-food-recalls": "cluster_12",
-    "ossf-scorecard-linux": "cluster_12",
-    "pypi-daily-requests": "cluster_12",
-    "pypi-downloads-requests": "cluster_12",
-    "steam-csgo-players": "cluster_13",
-    "steam-dota2-players": "cluster_13",
-    "whiskyhunter-lot-count": "cluster_14",
-    "zenodo-records": "cluster_14"
+    "defi-total-tvl": "cluster_0",
+    "kraken-ada-usd": "cluster_0",
+    "kraken-btc-usd": "cluster_0",
+    "kraken-doge-usd": "cluster_0",
+    "kraken-dot-usd": "cluster_0",
+    "kraken-eth-usd": "cluster_0",
+    "kraken-link-usd": "cluster_0",
+    "kraken-sol-usd": "cluster_0",
+    "kraken-xrp-usd": "cluster_0",
+    "npm-downloads-react": "cluster_1",
+    "pypi-daily-requests": "cluster_1",
+    "pypi-downloads-requests": "cluster_1",
+    "steam-csgo-players": "cluster_2",
+    "steam-dota2-players": "cluster_2"
   }
 }
