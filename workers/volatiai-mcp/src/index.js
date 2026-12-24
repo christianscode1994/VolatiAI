@@ -3452,6 +3452,10 @@ const settleResp = await fetchWithRetry(FACILITATOR_URL, {
       const gateBody = await req.clone().text();
       try {
         const gateRpc = JSON.parse(gateBody);
+        if (gateRpc && gateRpc.method === "tools/call" && gateRpc.params && gateRpc.params.name) {
+          const __gateT = translate(gateRpc.params.name, gateRpc.params.arguments || {});
+          if (__gateT) gateRpc.params.name = __gateT.name;
+        }
         const freeMethods = ["initialize", "notifications/initialized", "notifications/cancelled", "ping", "tools/list"];
         const isFreeMethod = freeMethods.includes(gateRpc.method);
         const isFreeTool = gateRpc.method === "tools/call"
