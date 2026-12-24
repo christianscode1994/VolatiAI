@@ -1432,6 +1432,12 @@ async function toolPageToMarkdown(args) {
 }
 
 async function handleToolsCall(params = {}, env = {}) {
+  // Translate consolidated name -> legacy (idempotent)
+  if (params && params.name) {
+    const __pt = translate(params.name, params.arguments || {});
+    if (__pt) { params.name = __pt.name; params.arguments = __pt.arguments; }
+  }
+
   const name = params.name;
   const args = params.arguments || {};
   switch (name) {
