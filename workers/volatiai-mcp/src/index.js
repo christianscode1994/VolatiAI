@@ -2131,7 +2131,10 @@ export default {
 
       // HTML content negotiation for ARD crawlers — <link rel="ard"> in head
       const __accept = (req.headers.get("accept") || "").toLowerCase();
-      if (url.pathname === "/" && __accept.includes("text/html")) {
+      const __firstJson = __accept.indexOf("application/json");
+      const __firstHtml = __accept.indexOf("text/html");
+      const __wantsJson = __firstJson >= 0 && (__firstHtml < 0 || __firstJson < __firstHtml);
+      if (url.pathname === "/" && !__wantsJson) {
         const __startBody = getDiscoveryBody("/start");
         if (__startBody) {
           return new Response(__startBody, {
