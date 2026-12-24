@@ -180,7 +180,12 @@ def main():
         print(f"With >=30 days: {long}/{len(per)}")
         sys.exit(0)
 
-    sectors = args.sectors or load_registry_sectors() or load_active_sectors()
+    if args.sectors:
+        sectors = args.sectors
+    else:
+        sectors = sorted(
+            set(load_active_sectors()) | set(load_registry_sectors())
+        )
     if not sectors:
         sys.exit("FAIL: no sectors (neither registry nor active_sectors.json)")
 

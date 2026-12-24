@@ -5,31 +5,11 @@ Companion to graph_v3.py. Adds:
   - analyze_lagged(a, b, kind_a, kind_b, max_lag=3, min_n=30) -> dict | None
   - partial_correlation(r_xy, r_xc, r_yc) -> float | None
   - find_confounders(corr_matrix, x, y, candidates, min_shared=0.5) -> list
-
-Zero deps beyond graph_v3.
 """
 from datetime import date, timedelta
 
-import importlib
-
-def _resolve_stats_module():
-    for name in ("graph_statistics", "graph_v3", "graph_temporal"):
-        try:
-            mod = importlib.import_module(name)
-        except ImportError:
-            continue
-        if hasattr(mod, "effective_n") and hasattr(mod, "paired"):
-            return mod
-    raise ImportError(
-        "could not find module exporting effective_n/paired/pearson/transform"
-    )
-
-_stats = _resolve_stats_module()
-paired = _stats.paired
-pearson = _stats.pearson
-transform = _stats.transform
-correlation_pvalue = _stats.correlation_pvalue
-effective_n = _stats.effective_n
+from graph_metrics import transform
+from graph_statistics import pearson, correlation_pvalue
 
 
 def _day_deltas(series, kind):
