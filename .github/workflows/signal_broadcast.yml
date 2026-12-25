@@ -67,6 +67,11 @@ jobs:
           git config user.name "VolatiAI Bot"
           git config user.email "bot@volatiai.local"
 
+          if [ ! -f reports/.broadcast-sent.json ]; then
+            echo "No delivery-state file — nothing to commit"
+            exit 0
+          fi
+
           git add reports/.broadcast-sent.json
 
           if git diff --staged --quiet; then
