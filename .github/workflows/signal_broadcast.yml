@@ -58,6 +58,11 @@ jobs:
 
         run: node broadcast-from-history.js
 
+      - name: Calibrate signal thresholds
+        if: always()
+        run: python3 scripts/calibrate_signals.py --days 14
+        continue-on-error: true
+
       - name: Commit broadcast state
         if: always()
         shell: bash
@@ -73,6 +78,9 @@ jobs:
           fi
 
           git add -f reports/.broadcast-sent.json
+          if [ -f calibration_log.csv ]; then
+            git add -f calibration_log.csv
+          fi
 
           if git diff --staged --quiet; then
             echo "No delivery-state changes"
