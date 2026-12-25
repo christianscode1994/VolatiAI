@@ -32,7 +32,7 @@ const SKIP_SECTORS = new Set(["sports-fitness"]);
 const FILTER_SECTORS = new Set(["news", "events"]);
 
 // Real news keywords — acquisitions, deals, money, regulation, security
-const NEWSWORTHY = /\b(acqui(?:re|red|sition)|merger|IPO|SEC|FTC|DOJ|lawsuit|bankrupt|shutdown|raise[sd]?\s+\$|valuation|deal|billion|million|hack|breach|leak|recall)\b/i;
+const NEWSWORTHY = /\b(acqui(?:re|red|sition)|merger|IPO|SEC|FTC|DOJ|lawsuit|bankrupt|shutdown|raise[sd]?\s+\$|valuation|deal|billion|million|hack|breach|leak|recall|backdoor|ransomware|malware|zero[- ]day|CVE-\d+|vulnerab\w+|exploit|RCE|remote code execution|sanction\w*|antitrust|settlement|guilty|indict\w+|subpoena|probe|investigat\w+|fine[sd]?|penalt\w+|enforcement|ruling|verdict|injunction|10-[KQ]|8-K|prospectus|guidance|earnings|downgrade|upgrade|layoff|union|strike|resign\w+|departure|CEO|CFO|CTO|COO)\b/i;
 
 function isNewsworthy(summary) {
   if (!summary) return false;
