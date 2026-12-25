@@ -99,6 +99,10 @@ def main():
                 "has_signal": bool(data.get("has_signal")),
                 "summary": (data.get("summary") or "").strip(),
                 "link": (data.get("context") or {}).get("link") or "",
+                "severity": data.get("severity"),
+                "confidence": data.get("confidence"),
+                "density": data.get("density"),
+                "delta": data.get("delta"),
                 "signature": sig,
             }
             f.write(json.dumps(entry) + "\n")
