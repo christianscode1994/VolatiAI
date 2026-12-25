@@ -41,9 +41,14 @@ jobs:
             echo "No graph_history changes"
             exit 0
           fi
-          if git diff --cached --quiet; then
-            echo "no changes"
-            exit 0
-          fi
           git commit --no-verify -m "rollup: daily snapshot [skip ci]"
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "graph_history pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 2; fi
+          done
+          echo "ERROR: graph_history could not be persisted"
+          exit 1
