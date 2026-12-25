@@ -72,7 +72,7 @@ jobs:
             exit 0
           fi
 
-          git add reports/.broadcast-sent.json
+          git add -f reports/.broadcast-sent.json
 
           if git diff --staged --quiet; then
             echo "No delivery-state changes"
