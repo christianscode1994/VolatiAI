@@ -5,6 +5,9 @@ on:
     - cron: "0 */6 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: volatiai-main-writer-${{ github.workflow }}
   cancel-in-progress: false
@@ -22,7 +25,33 @@ jobs:
 
       - name: Notify new high-severity signals
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: python3 scripts/signal_notifier.py
+
+      - name: Commit notify state
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "VolatiAI Bot"
+          git config user.email "bot@volatiai.local"
+          if [ ! -f .signal-notify-state.json ]; then
+            echo "No notify state — nothing to commit"
+            exit 0
+          fi
+          git add -f .signal-notify-state.json
+          if git diff --staged --quiet; then
+            echo "No notify state changes"
+            exit 0
+          fi
+          git commit -m "notify: state [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "notify state pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 2; fi
+          done
+          echo "ERROR: notify state could not be persisted"
+          exit 1
 
