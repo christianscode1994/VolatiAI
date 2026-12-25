@@ -60,14 +60,35 @@ jobs:
 
       - name: Commit broadcast state
         if: always()
+        shell: bash
         run: |
+          set -euo pipefail
+
           git config user.name "VolatiAI Bot"
           git config user.email "bot@volatiai.local"
-          git add reports/.broadcast-sent.json 2>/dev/null || true
-          if ! git diff --staged --quiet 2>/dev/null; then
-            git commit -m "broadcast: state update [skip ci]" || true
-            for i in 1 2 3; do
-              git pull --rebase origin main 2>/dev/null && git push 2>/dev/null && break
-              sleep 2
-            done
+
+          git add reports/.broadcast-sent.json
+
+          if git diff --staged --quiet; then
+            echo "No delivery-state changes"
+            exit 0
           fi
+
+          git commit -m "broadcast: delivery receipts [skip ci]"
+
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main &&
+               git push origin main; then
+              echo "Delivery receipts synchronized"
+              exit 0
+            fi
+
+            echo "State push attempt $attempt failed"
+
+            if [ "$attempt" -lt 3 ]; then
+              sleep 2
+            fi
+          done
+
+          echo "ERROR: delivery receipts could not be persisted"
+          exit 1

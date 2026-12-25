@@ -1,4 +1,13 @@
 #!/usr/bin/env node
+
+import deliveryV7 from "./broadcast-delivery-v7.cjs";
+
+const {
+  loadConfig,
+  deliver,
+  pendingEvents
+} = deliveryV7;
+
 import fs from "fs";
 import path from "path";
 import axios from "axios";
@@ -146,16 +155,35 @@ async function postDiscord(events) {
   return "ok";
 }
 
+
 async function postTelegram(events) {
-  const t = process.env.TELEGRAM_BOT_TOKEN;
-  const c = process.env.TELEGRAM_CHAT_ID;
-  if (!t || !c) return "skipped";
-  await axios.post(`https://api.telegram.org/bot${t}/sendMessage`, {
-    chat_id: c,
-    text: truncate(formatFull(events), 4000),
-    parse_mode: "Markdown",
-  }, { timeout: 10000 });
-  return "ok";
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+
+  if (!token || !chat) return "skipped";
+
+  const response = await axios.post(
+    `https://api.telegram.org/bot${token}/sendMessage`,
+    {
+      chat_id: chat,
+      text: truncate(formatFull(events), 4000),
+      disable_web_page_preview: true
+    },
+    { timeout: 10000 }
+  );
+
+  if (
+    response.status !== 200 ||
+    response.data?.ok !== true ||
+    !Number.isInteger(response.data?.result?.message_id)
+  ) {
+    throw new Error("Telegram acknowledgment invalid");
+  }
+
+  return {
+    ok: true,
+    message_id: response.data.result.message_id
+  };
 }
 
 async function postBluesky(events) {
@@ -229,27 +257,17 @@ async function postNostr(events) {
   }
 }
 
+
+
 async function main() {
+  const config = loadConfig();
   const state = loadState();
-  const all = loadEvents();
-  const unsent = all.filter(e => !state.sent[e.signature || (e.worker + ":" + e.summary)]);
-  if (unsent.length === 0) {
-    console.log("No new events.");
-    return;
+  const events = loadEvents();
+
+  if (!state.delivered) {
+    state.delivered = {};
   }
 
-  if (DRY_RUN) {
-    console.log("=== FULL (telegram/discord/slack/nostr) ===");
-    console.log(formatFull(unsent));
-    console.log("\n=== SHORT (bluesky) ===");
-    console.log(formatShort(unsent, 3));
-    console.log("\n=== MEDIUM (mastodon) ===");
-    console.log(formatShort(unsent, 5));
-    console.log(`\n${unsent.length} event(s) would post`);
-    return;
-  }
-
-  console.log(`Broadcasting ${unsent.length} event(s)...`);
   const platforms = [
     ["slack", postSlack],
     ["discord", postDiscord],
@@ -258,25 +276,84 @@ async function main() {
     ["mastodon", postMastodon],
     ["nostr", postNostr],
   ];
-  let successCount = 0;
-  for (const [name, fn] of platforms) {
+
+  if (DRY_RUN) {
+    console.log("=== V7 DELIVERY PREVIEW ===");
+    console.log("Migration cutoff:", config.migration_cutoff);
+    console.log("Total events:", events.length);
+
+    for (const [name] of platforms) {
+      const pending = pendingEvents(
+        events, state, name, config, Date.now()
+      );
+
+      console.log(name + ": " + pending.length + " pending");
+    }
+
+    return;
+  }
+
+  const stateFile = "reports/.broadcast-sent.json";
+  let failures = 0;
+
+  for (const [name, sender] of platforms) {
+    if (!config.enabled_platforms.includes(name)) {
+      continue;
+    }
+
     try {
-      const r = await fn(unsent);
-      console.log(`${name}: ${r}`);
-      if (r === "ok" || r.startsWith("ok ")) successCount++;
-    } catch (e) {
-      const status = e.response?.status ?? "error";
-      const msg = String(e.response?.data?.error ?? e.message).slice(0, 100);
-      console.log(`${name}: failed (${status}) — ${msg}`);
+      const result = await deliver({
+        events,
+        state,
+        platform: name,
+        sender: async pending => {
+          const response = await sender(pending);
+
+          if (response === "skipped") {
+            return "skipped";
+          }
+
+          if (
+            response &&
+            typeof response === "object" &&
+            response.ok === true
+          ) {
+            return response;
+          }
+
+          if (
+            response === "ok" ||
+            String(response).startsWith("ok ")
+          ) {
+            return { ok: true };
+          }
+
+          throw new Error(
+            "Unexpected sender response: " + response
+          );
+        },
+        config,
+        stateFile,
+        now: Date.now()
+      });
+
+      console.log(
+        name + ": " + result.status +
+        " (" + result.count + ")"
+      );
+
+    } catch (error) {
+      failures++;
+
+      console.error(
+        name + ": failed: " +
+        String(error.message || error)
+      );
     }
   }
-  if (successCount > 0) {
-    const now = new Date().toISOString();
-    for (const e of unsent) state.sent[e.signature || (e.worker + ":" + e.summary)] = now;
-    saveState(state);
-    console.log(`\n${unsent.length} event(s) marked sent (${successCount} platforms OK)`);
-  } else {
-    console.log("\nNo platform succeeded — will retry next run.");
+
+  if (failures > 0) {
+    process.exitCode = 1;
   }
 }
 
