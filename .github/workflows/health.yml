@@ -34,4 +34,13 @@ jobs:
           git config user.email "bot@example.com"
           git add public/health.json public/health.html
           git commit -m "Update VolatiAI health dashboard" || echo "No changes"
-          git push
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "health state pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 2; fi
+          done
+          echo "ERROR: health state could not be persisted"
+          exit 1
