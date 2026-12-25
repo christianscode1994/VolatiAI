@@ -12,7 +12,7 @@ on:
       - 'requirements*.txt'
 
 concurrency:
-  group: volatiai-main-writer
+  group: volatiai-main-writer-${{ github.workflow }}
   cancel-in-progress: false
 
 jobs:

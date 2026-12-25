@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: volatiai-main-writer
+  group: volatiai-main-writer-${{ github.workflow }}
   cancel-in-progress: false
 
 permissions:
