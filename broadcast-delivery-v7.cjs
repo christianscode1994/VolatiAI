@@ -29,6 +29,7 @@ function eventId(event) {
 
 function eventTimestamp(event) {
   const raw = event.timestamp ||
+    event.ts ||
     event.observed_at ||
     event.created_at ||
     event.date;
