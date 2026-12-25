@@ -18,7 +18,11 @@ def main():
     posted = 0
     for name, url in WORKERS.items():
         try:
-            with urllib.request.urlopen(url + "/signal", timeout=10) as r:
+            req_sig = urllib.request.Request(
+                url + "/signal",
+                headers={"User-Agent": "VolatiAI-Notifier/1.0 (+https://volatiai.dev)"},
+            )
+            with urllib.request.urlopen(req_sig, timeout=10) as r:
                 data = json.loads(r.read())
         except Exception as e:
             print(f"{name}: fetch failed: {e}", file=sys.stderr)
