@@ -162,7 +162,16 @@ jobs:
             git add docs/snapshots/_anchors.jsonl.ots 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -m "anchors: OpenTimestamps stamp $(date -u +%Y-%m-%d) [skip ci]"
-              git push origin main || true
+              for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "snapshot anchor pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push attempt $attempt failed"
+            if [ "$attempt" -lt 3 ]; then sleep 2; fi
+          done
+          echo "WARN: snapshot anchor push failed after 3 attempts"
+          exit 0
             fi
           else
             echo "⚠ ots not available — skipping (FreeTSA .tsr cover is sufficient)"
