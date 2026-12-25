@@ -28,13 +28,17 @@ jobs:
 
       - name: Commit notify state
         run: |
-          if [ -z "$(git status --porcelain .signal-notify-state.json)" ]; then
-            echo "no state change"
+          if [ ! -f .signal-notify-state.json ]; then
+            echo "No notify-state file — nothing to commit"
             exit 0
           fi
           git config user.name "VolatiAI Bot"
           git config user.email "bot@volatiai.local"
-          git add .signal-notify-state.json
+          git add -f .signal-notify-state.json
+          if git diff --staged --quiet; then
+            echo "No notify-state changes"
+            exit 0
+          fi
           git commit -m "chore: update signal notify state [skip ci]"
           for i in 1 2 3; do
             if git push; then
