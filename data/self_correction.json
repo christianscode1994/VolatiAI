@@ -183,7 +183,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 17/24 runs (71%)",
+      "reason": "conf=0 in 16/24 runs (67%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -332,11 +332,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nature-observations",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "noaa-ndbc",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -348,11 +343,6 @@
     },
     {
       "sector": "nport-filings",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nvd-new-cves",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -472,11 +462,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "usgs-water",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "volcano-alerts",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -522,7 +507,22 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nature-observations",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nvd-new-cves",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "sec-filings",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "usgs-water",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     }
@@ -538,7 +538,7 @@
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "dc-crime",
@@ -562,7 +562,7 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -574,7 +574,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
@@ -583,10 +583,6 @@
     {
       "sector": "frankfurter-eurusd",
       "reason": "spam (100%) but no config found in workers"
-    },
-    {
-      "sector": "github-recent-commits",
-      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "hackernews-top-scores",
@@ -638,7 +634,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -654,7 +650,11 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
+    },
+    {
+      "sector": "pypi-downloads-requests",
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -662,23 +662,23 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (92%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
       "reason": "spam (92%) but no config found in workers"
     },
     {
-      "sector": "worldbank-se-gdp",
-      "reason": "spam (96%) but no config found in workers"
+      "sector": "github-recent-commits",
+      "reason": "spam (92%) but no config found in workers"
     },
     {
-      "sector": "pypi-downloads-requests",
-      "reason": "spam (58%) but no config found in workers"
+      "sector": "worldbank-se-gdp",
+      "reason": "spam (96%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -694,6 +694,11 @@
     },
     {
       "sector": "ballotwatch-bills",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
+      "sector": "books",
       "runs": 24,
       "avg_conf": 1.0
     },
@@ -818,6 +823,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "nvd-cve-count",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "open-digger-openrank-vscode",
       "runs": 24,
       "avg_conf": 1.0
@@ -914,16 +924,6 @@
     },
     {
       "sector": "zenodo-records",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
-      "sector": "books",
-      "runs": 24,
-      "avg_conf": 0.96
-    },
-    {
-      "sector": "nvd-cve-count",
       "runs": 24,
       "avg_conf": 0.96
     }
