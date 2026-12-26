@@ -36,16 +36,32 @@ def _build_transitions(obs_by_source):
             prev = o.state
     return transitions
 
-def build_metadata_from_snapshots(snapshot_dir, generated_at=None):
-    snapshots = load_snapshots(Path(snapshot_dir))
+def build_metadata_from_snapshots(snapshot_source, generated_at=None):
+    """snapshot_source: directory of *.json files OR single graph_snapshot.json."""
+    src = Path(snapshot_source)
     generated_at = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     hashes = []
     obs_by_source = {}
-    for snap in snapshots:
-        hashes.append(snapshot_hash(snap))
-        for obs in observations_from_snapshot(snap):
-            obs_by_source.setdefault(obs.source_id, []).append(obs)
-    report = build_report(obs_by_source, hashes, generated_at)
+    from_graph = False
+
+    if src.is_file():
+        from ..source_state.loader import observations_from_graph_snapshot
+        obs_by_source, hashes = observations_from_graph_snapshot(src)
+        from_graph = True
+    elif src.is_dir():
+        snapshots = load_snapshots(src)
+        for snap in snapshots:
+            hashes.append(snapshot_hash(snap))
+            for obs in observations_from_snapshot(snap):
+                obs_by_source.setdefault(obs.source_id, []).append(obs)
+    else:
+        raise FileNotFoundError(f"snapshot source not found: {src}")
+
+    if from_graph:
+        report = build_report(obs_by_source, hashes, generated_at,
+                              missing_threshold_seconds=10**9)
+    else:
+        report = build_report(obs_by_source, hashes, generated_at)
     observations = []
     for sid in sorted(obs_by_source):
         for o in obs_by_source[sid]:

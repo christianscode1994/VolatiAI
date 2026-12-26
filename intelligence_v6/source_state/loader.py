@@ -64,3 +64,57 @@ def observations_from_snapshot(snapshot: dict) -> list:
             state=state, detail=str(item.get("detail", "")), source_id=str(sid),
         ))
     return out
+
+
+def observations_from_graph_snapshot(path):
+    """Produce Observations from data/graph_snapshot.json via source_state engine.
+
+    Uses transition events (first_observed + state_transition) as observations.
+    observation_count reflects state changes, not raw snapshot count. Callers
+    should pass missing_threshold_seconds very high to disable missing-interval
+    detection (would produce false positives from failed-state duration).
+    """
+    from .engine import analyze
+
+    p = Path(path)
+    if not p.exists():
+        return {}, []
+
+    data = json.loads(p.read_text())
+    snapshots = data.get("snapshots", [])
+    if isinstance(snapshots, dict):
+        snapshots = list(snapshots.values())
+    if not snapshots:
+        return {}, []
+
+    report = analyze(snapshots)
+
+    obs_by_source = {}
+    for rel in report.get("relationships", []):
+        sid = rel.get("source_id")
+        if not sid:
+            continue
+        obs = []
+        for event in rel.get("events", []):
+            state = str(event.get("state") or event.get("to") or "unknown").lower()
+            if state not in ("healthy", "failed", "unknown"):
+                state = "unknown"
+            ts = event.get("timestamp")
+            if not ts:
+                continue
+            obs.append(Observation(
+                timestamp=ts,
+                state=state,
+                source_id=str(sid),
+                detail=event.get("type", ""),
+            ))
+        if obs:
+            obs_by_source[str(sid)] = obs
+
+    # Per-snapshot content hashes (deterministic)
+    hashes = []
+    for snap in snapshots:
+        h = hashlib.sha256(_canonical_json(snap).encode()).hexdigest()
+        hashes.append(h)
+
+    return obs_by_source, hashes

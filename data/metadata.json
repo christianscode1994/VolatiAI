@@ -1,47 +1,4330 @@
 {
   "availability_metrics": {
-    "sources_currently_failed": 0,
-    "sources_currently_healthy": 0,
-    "sources_total": 0,
+    "sources_currently_failed": 7,
+    "sources_currently_healthy": 204,
+    "sources_total": 211,
     "sources_with_missing_intervals": 0,
-    "sources_with_repeated_failures": 0,
-    "sources_with_transitions": 0
+    "sources_with_repeated_failures": 3,
+    "sources_with_transitions": 17
   },
-  "generated_at": "2026-12-26T19:33:59Z",
+  "generated_at": "2026-12-26T19:39:10Z",
   "limitations": [
     "Metadata describes observed source states, not source truth.",
     "Snapshot hashes are deterministic identifiers, not cryptographic signatures.",
     "Transition timestamps are bounded by snapshot cadence.",
     "Source-health success never substitutes for evidence verification."
   ],
-  "metadata_hash": "f619fbe32b3444599f16772bb14883d8886a6e307415dbc452808ee64694ef46",
-  "observation_count": 0,
-  "observations": [],
-  "relationship_count": 0,
-  "relationships": [],
+  "metadata_hash": "ed1a49c2b422cfa3e35359ec5e91b8bb9200d0bd979ef4cce891ef326644b1bd",
+  "observation_count": 249,
+  "observations": [
+    {
+      "detail": "first_observed",
+      "source_id": "13f-holdings",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "13f-holdings",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "13f-holdings",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "abuse-ch-feodo",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "agent-census",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ai-enforcement-events",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ai-governance-records",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ai-implementation-milestones",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ai-news",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "api-directory",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "apis-guru-directory",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "art-design",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "arweave-network",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "arxiv-ai",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "arxiv-cs",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "autonomous-tech",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "aviation-weather",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ballotwatch-bills",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "bgp-prefixes",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "bike-share",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "bluesky-posts",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "books",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "box-status",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "btc-exchange-spread",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "carbon-intensity",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cern-opendata",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "chainsights-daos",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "chainsights-daos",
+      "state": "failed",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cheapshark-deal-count",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cisa-kev",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cisa-kev-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cisa-kev-total",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "clearlydefined-react-license",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cleveland-artworks",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "climate-datasets",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cloud-components",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cloud-outages",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cloud-status",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cloudflare-status",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "crates-io",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "crossref-works",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "crypto-defi",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "currency-ex",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "cve-feed",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "data-validity",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "datacite-dois",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dbnomics-us-debt",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dc-crime",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-dex-volume",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-fees",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-fees-aave",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-open-interest-total",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-stablecoins",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-total-tvl",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defi-yields",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "defillama-protocol-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "depin-network",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "deps-dev-react-versions",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dev-metaverse",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dev-vr-ar",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "develop",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "devto-articles",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dex-ethereum-volume",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dex-total-volume-24h",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dex-uniswap-volume",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "disease-outbreaks",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "doaj-articles",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "dropbox-status",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "drug-recall",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ecosyste-ms-react",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "education",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "education",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "education",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "emsc-earthquakes",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "energy-carbon",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "epa-envirofacts",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "epss-log4shell",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "espn-nba-score-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "espn-nfl-score-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "eth-exchange-spread",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "eu-legal-acts",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "eu-open-data",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "eurostat-eu-unemployment",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "eurostat-hicp",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "exchange-rate",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "fed-rate",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "fema-disasters",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "feodo-c2-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "filecoin-miners",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "filecoin-network",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "finance",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "flux-nodes",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "food-drink",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "form-d-filings",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "form-d-filings",
+      "state": "failed",
+      "timestamp": "2026-12-25T03:58:03.132493Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "form-d-filings",
+      "state": "healthy",
+      "timestamp": "2026-12-25T22:20:33.231741Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "frankfurter-eursek",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "frankfurter-eurusd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "frankfurter-fx",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "fred-dgs10",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "fred-fedfunds",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "free-games",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "free-to-play",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "geocables-incidents",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "geocables-incidents",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "geocables-incidents",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "github-recent-commits",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "github-trending",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "gleif-leis",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "government-data",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "grid-demand",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "grid-mix",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "hackernews-top-scores",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "hedera-blocks",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "hedge-fund-monitor",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "helium-hotspots",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "hn-tech-sentiment",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "home-assistant",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "huggingface-models",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "huggingface-models",
+      "state": "failed",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "huggingface-models",
+      "state": "healthy",
+      "timestamp": "2026-12-25T03:58:03.132493Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "humanitarian-aid",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ietf-datatracker",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "institutional-finance",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "interop-messaging",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kaspa-blockdag",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "korean-culture",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-ada-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-btc-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-doge-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-dot-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-eth-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-link-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-sol-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "kraken-xrp-usd",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "librariesio-sourcerank-react",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "met-artworks",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "micar-casps",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "miso-grid",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "monero-network",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nasa-eonet",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nasa-eonet",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nasa-neo",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nasa-neo",
+      "state": "healthy",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nasa-neo",
+      "state": "failed",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nasa-neo",
+      "state": "healthy",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nasa-neo",
+      "state": "failed",
+      "timestamp": "2026-12-26T12:10:38.502581Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "natural-disasters",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "natural-disasters",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "natural-disasters",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "natural-disasters",
+      "state": "failed",
+      "timestamp": "2026-12-25T22:20:33.231741Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "natural-disasters",
+      "state": "healthy",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nature-observations",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nature-observations",
+      "state": "failed",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nature-observations",
+      "state": "healthy",
+      "timestamp": "2026-12-25T03:58:03.132493Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nature-observations",
+      "state": "failed",
+      "timestamp": "2026-12-25T22:20:33.231741Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nature-observations",
+      "state": "healthy",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nbp-gold-spot",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "noaa-ndbc",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "noaa-spaceweather-alerts",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "npm-downloads-react",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "npm-downloads-react",
+      "state": "failed",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "npm-downloads-react",
+      "state": "healthy",
+      "timestamp": "2026-12-26T12:10:38.502581Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "npm-packages",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "npm-search",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nport-filings",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nport-filings",
+      "state": "failed",
+      "timestamp": "2026-12-25T03:58:03.132493Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "nport-filings",
+      "state": "healthy",
+      "timestamp": "2026-12-25T22:20:33.231741Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nvd-cve-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nvd-new-cves",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "nvd-new-cves-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "open-digger-openrank-vscode",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "open-source",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "open-source-packages",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "openfda-device-recalls",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "openfda-drug-recalls",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "openfda-food-recalls",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "openfda-recalls",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ossf-scorecard-linux",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "osv-lodash-vuln-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "osv-vulnerabilities",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "particle-physics",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "phishunt-domains",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "pocketworld-space-weather",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "policy-rates",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "protocols-tvl",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "pypi-activity",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "pypi-daily-requests",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "pypi-downloads-requests",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "pypi-packages",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "radio-stations",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "renewable-energy",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ripe-atlas-public",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "scaling-l2",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "science-math",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "science-math",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "science-math",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "science-news",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "sec-filings",
+      "state": "failed",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "security",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "snapshot-proposals",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "space-news",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "spaceflight-news-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "species-observations",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "sports-scores",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "stablecoin-supply",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "stablecoin-total-supply",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "stablecoin-usdc-supply",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "stablecoin-usdt-supply",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "steam-csgo-players",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "steam-dota2-players",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "swiss-federal-laws",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "ted-tenders",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "ted-tenders",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "ted-tenders",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "theoretical-cs",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "theoretical-cs",
+      "state": "failed",
+      "timestamp": "2026-12-24T04:16:26.246135Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "theoretical-cs",
+      "state": "healthy",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "tobacco-reports",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "travel-events",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "treasuries-gov",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "tweetfeed-c2",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "uk-flood-warnings",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "un-governance",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "unesco-sites",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-earthquake-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-earthquakes",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-earthquakes-emsc",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-elevated-volcanoes",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-streamflow",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-streamflow-mississippi",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "usgs-water",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "usgs-water",
+      "state": "failed",
+      "timestamp": "2026-12-25T22:20:33.231741Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "usgs-water",
+      "state": "healthy",
+      "timestamp": "2026-12-26T03:56:07.649715Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "vehicles",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "volcano-alerts",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "volcano-alerts",
+      "state": "failed",
+      "timestamp": "2026-12-24T22:22:38.459012Z"
+    },
+    {
+      "detail": "state_transition",
+      "source_id": "volcano-alerts",
+      "state": "healthy",
+      "timestamp": "2026-12-25T03:58:03.132493Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "weather",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "web-apps",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "whiskyhunter-lot-count",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "wikidata-triples",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "worldbank-indicators",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "worldbank-se-gdp",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "worldbank-us-gdp",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "worldbank-us-unemployment",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "xbrl-frames",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "yc-companies",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    },
+    {
+      "detail": "first_observed",
+      "source_id": "zenodo-records",
+      "state": "healthy",
+      "timestamp": "2026-12-23T22:27:36.682449Z"
+    }
+  ],
+  "relationship_count": 211,
+  "relationships": [
+    {
+      "current_state": "healthy",
+      "key": "13f-holdings",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "abuse-ch-feodo",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "agent-census",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ai-enforcement-events",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ai-governance-records",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ai-implementation-milestones",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ai-news",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "api-directory",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "apis-guru-directory",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "art-design",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "arweave-network",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "arxiv-ai",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "arxiv-cs",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "autonomous-tech",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "aviation-weather",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ballotwatch-bills",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "failed",
+      "key": "bgp-prefixes",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "bike-share",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "bluesky-posts",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "books",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "box-status",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "btc-exchange-spread",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "carbon-intensity",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cern-opendata",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "failed",
+      "key": "chainsights-daos",
+      "observation_count": 2,
+      "transition_count": 1
+    },
+    {
+      "current_state": "failed",
+      "key": "cheapshark-deal-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cisa-kev",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cisa-kev-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cisa-kev-total",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "clearlydefined-react-license",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cleveland-artworks",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "climate-datasets",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cloud-components",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cloud-outages",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cloud-status",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cloudflare-status",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "crates-io",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "crossref-works",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "crypto-defi",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "currency-ex",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "cve-feed",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "data-validity",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "datacite-dois",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dbnomics-us-debt",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dc-crime",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-dex-volume",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-fees",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-fees-aave",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-open-interest-total",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-stablecoins",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-total-tvl",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defi-yields",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "defillama-protocol-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "depin-network",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "deps-dev-react-versions",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dev-metaverse",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dev-vr-ar",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "develop",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "devto-articles",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dex-ethereum-volume",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dex-total-volume-24h",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dex-uniswap-volume",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "disease-outbreaks",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "doaj-articles",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "dropbox-status",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "drug-recall",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ecosyste-ms-react",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "education",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "emsc-earthquakes",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "energy-carbon",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "epa-envirofacts",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "epss-log4shell",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "espn-nba-score-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "espn-nfl-score-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "eth-exchange-spread",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "eu-legal-acts",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "eu-open-data",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "eurostat-eu-unemployment",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "eurostat-hicp",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "exchange-rate",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "fed-rate",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "fema-disasters",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "feodo-c2-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "filecoin-miners",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "filecoin-network",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "finance",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "flux-nodes",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "food-drink",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "form-d-filings",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "frankfurter-eursek",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "frankfurter-eurusd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "frankfurter-fx",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "fred-dgs10",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "fred-fedfunds",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "free-games",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "free-to-play",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "geocables-incidents",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "github-recent-commits",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "github-trending",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "gleif-leis",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "government-data",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "grid-demand",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "grid-mix",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "hackernews-top-scores",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "hedera-blocks",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "hedge-fund-monitor",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "helium-hotspots",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "hn-tech-sentiment",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "home-assistant",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "huggingface-models",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "humanitarian-aid",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ietf-datatracker",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "institutional-finance",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "interop-messaging",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kaspa-blockdag",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "korean-culture",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-ada-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-btc-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-doge-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-dot-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-eth-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-link-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-sol-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "kraken-xrp-usd",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "failed",
+      "key": "librariesio-sourcerank-react",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "met-artworks",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "micar-casps",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "miso-grid",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "monero-network",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "nasa-eonet",
+      "observation_count": 2,
+      "transition_count": 1
+    },
+    {
+      "current_state": "failed",
+      "key": "nasa-neo",
+      "observation_count": 5,
+      "transition_count": 4
+    },
+    {
+      "current_state": "healthy",
+      "key": "natural-disasters",
+      "observation_count": 5,
+      "transition_count": 4
+    },
+    {
+      "current_state": "healthy",
+      "key": "nature-observations",
+      "observation_count": 5,
+      "transition_count": 4
+    },
+    {
+      "current_state": "healthy",
+      "key": "nbp-gold-spot",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "noaa-ndbc",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "noaa-spaceweather-alerts",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "npm-downloads-react",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "npm-packages",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "npm-search",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "nport-filings",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "nvd-cve-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "nvd-new-cves",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "nvd-new-cves-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "open-digger-openrank-vscode",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "open-source",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "open-source-packages",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "openfda-device-recalls",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "openfda-drug-recalls",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "openfda-food-recalls",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "openfda-recalls",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ossf-scorecard-linux",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "osv-lodash-vuln-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "osv-vulnerabilities",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "particle-physics",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "phishunt-domains",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "pocketworld-space-weather",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "failed",
+      "key": "policy-rates",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "protocols-tvl",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "pypi-activity",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "pypi-daily-requests",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "pypi-downloads-requests",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "pypi-packages",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "radio-stations",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "renewable-energy",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ripe-atlas-public",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "scaling-l2",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "science-math",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "science-news",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "failed",
+      "key": "sec-filings",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "security",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "snapshot-proposals",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "space-news",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "spaceflight-news-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "species-observations",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "sports-scores",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "stablecoin-supply",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "stablecoin-total-supply",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "stablecoin-usdc-supply",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "stablecoin-usdt-supply",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "steam-csgo-players",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "steam-dota2-players",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "swiss-federal-laws",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "ted-tenders",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "theoretical-cs",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "tobacco-reports",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "travel-events",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "treasuries-gov",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "tweetfeed-c2",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "uk-flood-warnings",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "un-governance",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "unesco-sites",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-earthquake-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-earthquakes",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-earthquakes-emsc",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-elevated-volcanoes",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-streamflow",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-streamflow-mississippi",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "usgs-water",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "vehicles",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "volcano-alerts",
+      "observation_count": 3,
+      "transition_count": 2
+    },
+    {
+      "current_state": "healthy",
+      "key": "weather",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "web-apps",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "whiskyhunter-lot-count",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "wikidata-triples",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "worldbank-indicators",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "worldbank-se-gdp",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "worldbank-us-gdp",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "worldbank-us-unemployment",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "xbrl-frames",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "yc-companies",
+      "observation_count": 1,
+      "transition_count": 0
+    },
+    {
+      "current_state": "healthy",
+      "key": "zenodo-records",
+      "observation_count": 1,
+      "transition_count": 0
+    }
+  ],
   "schema": "volatiai-source-state-metadata-v1",
   "snapshot_hashes": [
-    "0790a23a2968f124097a9cb70913d370dfb56a82c1c8353ff59c4b248e4d2bd6",
-    "07cb5a70bc262397d64e6f7bf0c3b0da8524db47c9f2c8bf64de0a9b28aa78a2",
-    "2851ccbcbf1d9d7b68b42804cf743dc5e77282ad88e7acc3204f9240e9dd67f3",
-    "2d15b4421592ed8ead3e2dd49335a3bdb2b0692a4bd35c68a95f308b68bf93bf",
-    "2d1ccdd63213ea5a0cde24016eb2f3b71802a2c70398c71b7b275c5a6edff079",
-    "44f25ec5468f17aba905b6e18cdeef19d1e715dfe8ed5fe210c7dcfd7c4daf70",
-    "4f089fcae45662ffff0dae8fec9c6200dd470c5eb22439296ed2e209b9569cd2",
-    "55121040d6b8e4ade6e48703683ab6c1d564946b738a5d86c5030af8c85cab03",
-    "5c4c0e4aacef97c2cbdebb406af44532935c485bcb93c99665f8797b834379e2",
-    "6f596d9fa2445c088ca8c553b229370959e0336ee58149e644f5586144b727d2",
-    "769cdfb40c3bd6964f9f88eaa0807e644d1b47a1831538a61f6a916accb9965e",
-    "7d87181f6189ba6d4cf10474ac4b5f6e31aad9dda530986fec9b7ac9034572d0",
-    "9eca217435262bc599170b5708a1e644ec4b5692c8fde9c7eb6684e59d29da75",
-    "be09023a29b3479de2e1eca28630c77d4faf98eb1c1f7df7dd71f138cc5069b2",
-    "c4dbb92121679bc7802f8cf5134f55cd52c19398d89b40792fc74d8bbca4964c",
-    "d8580096d97bcfc1797207b6693b35659fa23816015bf1ff55039cea7c85d383",
-    "dacbff548d9669bc1f967611197863a69b934d9ee411e89a985c2cf435264238",
-    "ef6057e9329a0b64e4d570dac29e1192e2d3e28916bd9752b7e96849c5a5be7d",
-    "ff13d9b51769c8ec9fddf297db04a31ed668ee8020538c408a3dca5c4a8ecdad"
+    "010b6675b185fc0e0eb0467262ca38d3e2d7a412762b8c8e8e89bb7a2d4f95f4",
+    "08511b5cc06cf172a8797d1d569fd7190efe6b32d0152f85d60483bf5c5bbdce",
+    "bbc4006d8f0935061c8e5e18309f274262eb5d1247472929bd4edda9d6a608bb",
+    "ddacc09192c9d3be3d80d18b7487db4b1e3d8b53cd03cdc5bdc1419360b7dc23",
+    "ec6eed93df3086799fa4c1e03e1555f25c11acdcc67c047746ab5effa8d73753",
+    "f1ff5d62aa7231ae725c49520367d1f16f61f0705b9fe237ffd9695ec0b19b2b",
+    "fc00111751c9bc4418ac0d02be459dd7a079523e94df45aef764fac449c70be4"
   ],
-  "transition_count": 0,
-  "transitions": [],
+  "transition_count": 249,
+  "transitions": [
+    {
+      "source_id": "13f-holdings",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "13f-holdings",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "13f-holdings",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "abuse-ch-feodo",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "agent-census",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ai-enforcement-events",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ai-governance-records",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ai-implementation-milestones",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ai-news",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "api-directory",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "apis-guru-directory",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "art-design",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "arweave-network",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "arxiv-ai",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "arxiv-cs",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "autonomous-tech",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "aviation-weather",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ballotwatch-bills",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "bgp-prefixes",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "bike-share",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "bluesky-posts",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "books",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "box-status",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "btc-exchange-spread",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "carbon-intensity",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cern-opendata",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "chainsights-daos",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "chainsights-daos",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "cheapshark-deal-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cisa-kev",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cisa-kev-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cisa-kev-total",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "clearlydefined-react-license",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cleveland-artworks",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "climate-datasets",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cloud-components",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cloud-outages",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cloud-status",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cloudflare-status",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "crates-io",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "crossref-works",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "crypto-defi",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "currency-ex",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "cve-feed",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "data-validity",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "datacite-dois",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dbnomics-us-debt",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dc-crime",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-dex-volume",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-fees",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-fees-aave",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-open-interest-total",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-stablecoins",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-total-tvl",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defi-yields",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "defillama-protocol-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "depin-network",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "deps-dev-react-versions",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dev-metaverse",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dev-vr-ar",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "develop",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "devto-articles",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dex-ethereum-volume",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dex-total-volume-24h",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dex-uniswap-volume",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "disease-outbreaks",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "doaj-articles",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "dropbox-status",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "drug-recall",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ecosyste-ms-react",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "education",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "education",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "education",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "emsc-earthquakes",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "energy-carbon",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "epa-envirofacts",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "epss-log4shell",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "espn-nba-score-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "espn-nfl-score-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "eth-exchange-spread",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "eu-legal-acts",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "eu-open-data",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "eurostat-eu-unemployment",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "eurostat-hicp",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "exchange-rate",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "fed-rate",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "fema-disasters",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "feodo-c2-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "filecoin-miners",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "filecoin-network",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "finance",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "flux-nodes",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "food-drink",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "form-d-filings",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "form-d-filings",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "form-d-filings",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "frankfurter-eursek",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "frankfurter-eurusd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "frankfurter-fx",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "fred-dgs10",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "fred-fedfunds",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "free-games",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "free-to-play",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "geocables-incidents",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "geocables-incidents",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "geocables-incidents",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "github-recent-commits",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "github-trending",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "gleif-leis",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "government-data",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "grid-demand",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "grid-mix",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "hackernews-top-scores",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "hedera-blocks",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "hedge-fund-monitor",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "helium-hotspots",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "hn-tech-sentiment",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "home-assistant",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "huggingface-models",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "huggingface-models",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "huggingface-models",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "humanitarian-aid",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ietf-datatracker",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "institutional-finance",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "interop-messaging",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kaspa-blockdag",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "korean-culture",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-ada-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-btc-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-doge-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-dot-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-eth-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-link-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-sol-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "kraken-xrp-usd",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "librariesio-sourcerank-react",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "met-artworks",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "micar-casps",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "miso-grid",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "monero-network",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "nasa-eonet",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "from": "failed",
+      "source_id": "nasa-eonet",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "nasa-neo",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "from": "failed",
+      "source_id": "nasa-neo",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "from": "healthy",
+      "source_id": "nasa-neo",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "nasa-neo",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "from": "healthy",
+      "source_id": "nasa-neo",
+      "timestamp": "2026-12-26T12:10:38.502581Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "natural-disasters",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "natural-disasters",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "natural-disasters",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "from": "healthy",
+      "source_id": "natural-disasters",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "natural-disasters",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "nature-observations",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "nature-observations",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "nature-observations",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "from": "healthy",
+      "source_id": "nature-observations",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "nature-observations",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "nbp-gold-spot",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "noaa-ndbc",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "noaa-spaceweather-alerts",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "npm-downloads-react",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "npm-downloads-react",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "npm-downloads-react",
+      "timestamp": "2026-12-26T12:10:38.502581Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "npm-packages",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "npm-search",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "nport-filings",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "nport-filings",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "nport-filings",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "nvd-cve-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "nvd-new-cves",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "nvd-new-cves-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "open-digger-openrank-vscode",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "open-source",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "open-source-packages",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "openfda-device-recalls",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "openfda-drug-recalls",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "openfda-food-recalls",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "openfda-recalls",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ossf-scorecard-linux",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "osv-lodash-vuln-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "osv-vulnerabilities",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "particle-physics",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "phishunt-domains",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "pocketworld-space-weather",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "policy-rates",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "protocols-tvl",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "pypi-activity",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "pypi-daily-requests",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "pypi-downloads-requests",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "pypi-packages",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "radio-stations",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "renewable-energy",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ripe-atlas-public",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "scaling-l2",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "science-math",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "science-math",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "science-math",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "science-news",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "sec-filings",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "failed",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "security",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "snapshot-proposals",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "space-news",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "spaceflight-news-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "species-observations",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "sports-scores",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "stablecoin-supply",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "stablecoin-total-supply",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "stablecoin-usdc-supply",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "stablecoin-usdt-supply",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "steam-csgo-players",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "steam-dota2-players",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "swiss-federal-laws",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "ted-tenders",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "ted-tenders",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "ted-tenders",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "theoretical-cs",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "theoretical-cs",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "theoretical-cs",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "tobacco-reports",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "travel-events",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "treasuries-gov",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "tweetfeed-c2",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "uk-flood-warnings",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "un-governance",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "unesco-sites",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-earthquake-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-earthquakes",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-earthquakes-emsc",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-elevated-volcanoes",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-streamflow",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-streamflow-mississippi",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "usgs-water",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "usgs-water",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "usgs-water",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "vehicles",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "volcano-alerts",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "from": "healthy",
+      "source_id": "volcano-alerts",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "to": "failed",
+      "type": "state_transition"
+    },
+    {
+      "from": "failed",
+      "source_id": "volcano-alerts",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "to": "healthy",
+      "type": "state_transition"
+    },
+    {
+      "source_id": "weather",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "web-apps",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "whiskyhunter-lot-count",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "wikidata-triples",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "worldbank-indicators",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "worldbank-se-gdp",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "worldbank-us-gdp",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "worldbank-us-unemployment",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "xbrl-frames",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "yc-companies",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    },
+    {
+      "source_id": "zenodo-records",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "to": "healthy",
+      "type": "first_observed"
+    }
+  ],
   "version": 1
 }

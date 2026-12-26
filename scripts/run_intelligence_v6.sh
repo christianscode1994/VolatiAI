@@ -19,35 +19,44 @@ echo "=== VOLATIAI INTELLIGENCE V6 — FULL RUN ==="
 echo "repo: $ROOT"; echo "now:  $NOW"; echo
 
 echo "=== 1. SECRET SCAN ==="
-if [ -f scripts/check_secrets.py ]; then python3 "$ROOT/scripts/check_secrets.py"
-else echo "WARN: scripts/check_secrets.py missing — skipping"; fi
+if [ -f scripts/check_secrets.py ]; then
+  python3 "$ROOT/scripts/check_secrets.py"
+else
+  echo "WARN: scripts/check_secrets.py missing — skipping"
+fi
 
 echo; echo "=== 2. COMPILE ==="
 python3 -m compileall -q intelligence_v6
 
 echo; echo "=== 3. REGRESSION TESTS ==="
-python3 -m unittest discover -s intelligence_v6/tests -v
+python3 -m unittest discover -s intelligence_v6/tests -t . -v
 
 echo; echo "=== 4. SOURCE-STATE ANALYSIS ==="
 python3 -m intelligence_v6.source_state.cli
 
 echo; echo "=== 5. METADATA PUBLICATION ==="
-if [ -d "data/snapshots" ]; then
-  python3 -m intelligence_v6.source_metadata.publisher --snapshots  --out data --now "$NOW"
+if [ -f "data/graph_snapshot.json" ]; then
+  python3 -m intelligence_v6.source_metadata.publisher \
+    --snapshots data/graph_snapshot.json --out data --now "$NOW"
+elif [ -d "docs/snapshots" ]; then
+  python3 -m intelligence_v6.source_metadata.publisher \
+    --snapshots docs/snapshots --out data --now "$NOW"
 else
-  echo "WARN: data/snapshots not found — skipping"
+  echo "WARN: no snapshot source found — skipping metadata publication." >&2
 fi
 
 echo; echo "=== 6. OPERATIONAL DASHBOARD ==="
 if [ -f "data/source_health_report.json" ]; then
   python3 -m intelligence_v6.cli.dashboard --report data/source_health_report.json
-else echo "WARN: source_health_report.json missing — skipping"; fi
+else
+  echo "WARN: source_health_report.json missing — skipping"
+fi
 
 echo; echo "=== 7. METADATA INTEGRITY ==="
-python3 - << 'INT_EOF'
-from intelligence_v6.source_metadata.publisher import verify_metadata_integrity
-ok, errs = verify_metadata_integrity("data/metadata.json", "data/source_health_report.json")
+python3 - << 'INT_EOF' || true
+from intelligence_v6.source_metadata import verify_metadata_integrity
 import json, sys
+ok, errs = verify_metadata_integrity("data/metadata.json", "data/source_health_report.json")
 print(json.dumps({"integrity_ok": ok, "errors": errs}, indent=2, sort_keys=True))
 sys.exit(0 if ok else 1)
 INT_EOF

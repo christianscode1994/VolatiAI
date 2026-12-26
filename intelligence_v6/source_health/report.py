@@ -30,12 +30,16 @@ def operational_summary(summaries: list) -> dict:
         "with_missing_intervals": sorted(s["source_id"] for s in summaries if s["missing_intervals"]),
     }
 
-def build_report(observations_by_source, snapshot_hashes, generated_at, limitations=None):
+def build_report(observations_by_source, snapshot_hashes, generated_at, limitations=None,
+                 missing_threshold_seconds=6 * 3600):
     from .analyzer import analyze_source
     now = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
     summaries = []
     for sid in sorted(observations_by_source):
-        summaries.append(analyze_source(sid, observations_by_source[sid], now=now).to_dict())
+        summaries.append(analyze_source(
+            sid, observations_by_source[sid], now=now,
+            missing_threshold_seconds=missing_threshold_seconds,
+        ).to_dict())
     report = {
         "schema": REPORT_SCHEMA,
         "generated_at": generated_at,
