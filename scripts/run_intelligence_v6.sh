@@ -13,10 +13,9 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT"
 if [ ! -d ".git" ]; then echo "ERROR: $ROOT not a repo root." >&2; exit 2; fi
 
-NOW="${VOLATIAI_NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
-
 echo "=== VOLATIAI INTELLIGENCE V6 — FULL RUN ==="
-echo "repo: $ROOT"; echo "now:  $NOW"; echo
+echo "repo: $ROOT"
+echo
 
 echo "=== 1. SECRET SCAN ==="
 if [ -f scripts/check_secrets.py ]; then
@@ -36,11 +35,16 @@ python3 -m intelligence_v6.source_state.cli
 
 echo; echo "=== 5. METADATA PUBLICATION ==="
 if [ -f "data/graph_snapshot.json" ]; then
-  python3 -m intelligence_v6.source_metadata.publisher \
-    --snapshots data/graph_snapshot.json --out data --now "$NOW"
+  if [ -n "${VOLATIAI_NOW:-}" ]; then
+    python3 -m intelligence_v6.source_metadata.publisher \
+      --snapshots data/graph_snapshot.json --out data --now "$VOLATIAI_NOW"
+  else
+    python3 -m intelligence_v6.source_metadata.publisher \
+      --snapshots data/graph_snapshot.json --out data
+  fi
 elif [ -d "docs/snapshots" ]; then
   python3 -m intelligence_v6.source_metadata.publisher \
-    --snapshots docs/snapshots --out data --now "$NOW"
+    --snapshots docs/snapshots --out data
 else
   echo "WARN: no snapshot source found — skipping metadata publication." >&2
 fi
@@ -61,8 +65,12 @@ print(json.dumps({"integrity_ok": ok, "errors": errs}, indent=2, sort_keys=True)
 sys.exit(0 if ok else 1)
 INT_EOF
 
-echo; echo "=== 8. SEMANTIC GATE ==="
-python3 -m intelligence_v6.release_gate_v2
+echo; echo "=== 8. SEMANTIC GATE (extended, requires source metadata) ==="
+python3 -m intelligence_v6.release_gate_v2_extended \
+  --require-source-metadata \
+  --metadata data/metadata.json \
+  --report data/source_health_report.json \
+  --out data/release_gate_v2_extended.json
 
 echo; echo "=== 9. VERIFIED GATE (expected INCOMPLETE) ==="
 python3 -m intelligence_v6.release_gate || true
