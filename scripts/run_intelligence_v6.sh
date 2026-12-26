@@ -33,7 +33,7 @@ python3 -m intelligence_v6.source_state.cli
 
 echo; echo "=== 5. METADATA PUBLICATION ==="
 if [ -d "data/snapshots" ]; then
-  python3 -m intelligence_v6.source_metadata.publisher --snapshots data/snapshots --out data --now "$NOW"
+  python3 -m intelligence_v6.source_metadata.publisher --snapshots  --out data --now "$NOW"
 else
   echo "WARN: data/snapshots not found — skipping"
 fi
