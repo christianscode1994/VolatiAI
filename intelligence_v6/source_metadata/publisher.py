@@ -44,17 +44,65 @@ def _iter_snapshot_items(snapshot: dict):
                     yield merged
 
 
-def _build_snapshot_trend(snapshots_list) -> list:
-    """Per-snapshot health counts. Deterministic."""
+def _build_snapshot_trend(obs_by_source, snapshots_list) -> list:
+    """Per-snapshot health computed from the engine's transition events.
+
+    Avoids re-parsing the snapshot structure. For each snapshot timestamp,
+    each source's state is the state produced by its latest event at or
+    before that timestamp. Sources with no event <= ts count as unknown.
+    """
+    from datetime import datetime
+
+    def parse_ts(s):
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+    if not snapshots_list or not obs_by_source:
+        return []
+
+    def extract_ts(snap, fallback_key=None):
+        if isinstance(snap, dict):
+            for key in ("timestamp", "ts", "generated_at", "created_at",
+                        "updated_at", "date"):
+                v = snap.get(key)
+                if isinstance(v, str) and v:
+                    return v
+        if isinstance(fallback_key, str) and fallback_key:
+            return fallback_key
+        return None
+
+    ts_list = []
+    if isinstance(snapshots_list, dict):
+        for k, snap in snapshots_list.items():
+            ts = extract_ts(snap, fallback_key=k)
+            if ts:
+                ts_list.append(ts)
+    else:
+        for snap in snapshots_list:
+            ts = extract_ts(snap)
+            if ts:
+                ts_list.append(ts)
+
+    if not ts_list:
+        return []
+
+    ts_list.sort(key=parse_ts)
+
+    sorted_obs = {
+        sid: sorted(obs_list, key=lambda o: parse_ts(o.timestamp))
+        for sid, obs_list in obs_by_source.items()
+    }
+
     trend = []
-    for snap in snapshots_list:
-        if not isinstance(snap, dict):
-            continue
-        ts = _timestamp_of(snap)
+    for ts in ts_list:
+        ts_dt = parse_ts(ts)
         healthy = failed = unknown = 0
-        for item in _iter_snapshot_items(snap):
-            state = str(item.get("health") or item.get("state")
-                        or item.get("status") or "unknown").lower()
+        for sid, obs_list in sorted_obs.items():
+            state = "unknown"
+            for o in obs_list:
+                if parse_ts(o.timestamp) <= ts_dt:
+                    state = o.state
+                else:
+                    break
             if state == "healthy":
                 healthy += 1
             elif state == "failed":
@@ -63,17 +111,40 @@ def _build_snapshot_trend(snapshots_list) -> list:
                 unknown += 1
         trend.append({
             "timestamp": ts,
-            "snapshot_hash": snapshot_hash(snap),
-            "healthy": healthy, "failed": failed, "unknown": unknown,
+            "healthy": healthy,
+            "failed": failed,
+            "unknown": unknown,
             "total": healthy + failed + unknown,
         })
     return trend
 
 
 def _deterministic_generated_at(snapshots_list) -> str:
-    """Use the latest snapshot timestamp for deterministic output."""
-    ts_list = [s.get("timestamp") for s in snapshots_list
-               if isinstance(s, dict) and s.get("timestamp")]
+    """Use the latest snapshot timestamp for deterministic output.
+
+    Handles snapshots_list as dict (keys as timestamp fallback) or list.
+    """
+    ts_list = []
+    if isinstance(snapshots_list, dict):
+        for k, s in snapshots_list.items():
+            if isinstance(s, dict):
+                for key in ("timestamp", "ts", "generated_at", "created_at",
+                            "updated_at", "date"):
+                    v = s.get(key)
+                    if isinstance(v, str) and v:
+                        ts_list.append(v)
+                        break
+            elif isinstance(k, str):
+                ts_list.append(k)
+    else:
+        for s in snapshots_list:
+            if isinstance(s, dict):
+                for key in ("timestamp", "ts", "generated_at", "created_at",
+                            "updated_at", "date"):
+                    v = s.get(key)
+                    if isinstance(v, str) and v:
+                        ts_list.append(v)
+                        break
     if ts_list:
         return max(ts_list)
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -110,8 +181,6 @@ def build_metadata_from_snapshots(snapshot_source, generated_at=None):
         try:
             data = json.loads(src.read_text(encoding="utf-8"))
             snapshots_list = data.get("snapshots", [])
-            if isinstance(snapshots_list, dict):
-                snapshots_list = list(snapshots_list.values())
         except Exception:
             snapshots_list = []
     elif src.is_dir():
@@ -126,7 +195,7 @@ def build_metadata_from_snapshots(snapshot_source, generated_at=None):
     if generated_at is None:
         generated_at = _deterministic_generated_at(snapshots_list)
 
-    trend = _build_snapshot_trend(snapshots_list)
+    trend = _build_snapshot_trend(obs_by_source, snapshots_list)
 
     if from_graph:
         report = build_report(obs_by_source, hashes, generated_at,

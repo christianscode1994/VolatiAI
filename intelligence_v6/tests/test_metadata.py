@@ -48,5 +48,50 @@ class TestMetadata(unittest.TestCase):
         after = sorted(p.name for p in sd.iterdir())
         self.assertEqual(before, after)
 
+
+class TestSnapshotTrend(unittest.TestCase):
+    def test_trend_from_events(self):
+        from intelligence_v6.source_health.models import Observation
+        from intelligence_v6.source_metadata.publisher import _build_snapshot_trend
+
+        obs_by_source = {
+            "s1": [
+                Observation("2026-12-23T00:00:00Z", "healthy", source_id="s1"),
+                Observation("2026-12-24T00:00:00Z", "failed", source_id="s1"),
+            ],
+            "s2": [
+                Observation("2026-12-23T00:00:00Z", "healthy", source_id="s2"),
+            ],
+        }
+        snapshots = [
+            {"timestamp": "2026-12-23T00:00:00Z"},
+            {"timestamp": "2026-12-24T00:00:00Z"},
+        ]
+        trend = _build_snapshot_trend(obs_by_source, snapshots)
+        self.assertEqual(len(trend), 2)
+        self.assertEqual(trend[0]["healthy"], 2)
+        self.assertEqual(trend[0]["failed"], 0)
+        self.assertEqual(trend[1]["healthy"], 1)
+        self.assertEqual(trend[1]["failed"], 1)
+
+    def test_trend_dict_snapshots(self):
+        from intelligence_v6.source_health.models import Observation
+        from intelligence_v6.source_metadata.publisher import _build_snapshot_trend
+
+        obs_by_source = {
+            "s1": [Observation("2026-12-23T00:00:00Z", "healthy", source_id="s1")],
+        }
+        snapshots = {
+            "2026-12-23T00:00:00Z": {"timestamp": "2026-12-23T00:00:00Z"},
+        }
+        trend = _build_snapshot_trend(obs_by_source, snapshots)
+        self.assertEqual(len(trend), 1)
+        self.assertEqual(trend[0]["healthy"], 1)
+
+    def test_trend_empty_when_no_events(self):
+        from intelligence_v6.source_metadata.publisher import _build_snapshot_trend
+        trend = _build_snapshot_trend({}, [{"timestamp": "2026-12-23T00:00:00Z"}])
+        self.assertEqual(trend, [])
+
 if __name__ == "__main__":
     unittest.main()
