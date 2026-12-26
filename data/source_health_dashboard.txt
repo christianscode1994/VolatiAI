@@ -1,9 +1,11 @@
 === VOLATIAI SOURCE-HEALTH DASHBOARD ===
 Schema:       volatiai-source-health-v1
-Generated:    2026-12-26T19:39:10Z
-Report hash:  3b97f0ea67b8713bfd43007055939c0c8068a97cff8bcb5a36218820a7f4c470
+Generated:    2026-12-26T12:10:38.502581Z
+Report hash:  3e2cbb13cd3c6063e0bc019850f871f52dd9c2bde40dfa4bff1b6d5f44007bb8
 Sources:      211
 Snapshots:    7
+
+Fleet: 211 sources, 204 healthy, 7 failed (3.3% failure rate)
 
 Currently failed: 7
   - bgp-prefixes
@@ -56,3 +58,30 @@ Mixed observations: 17
   - volcano-alerts
 
 With missing intervals: 0
+
+Longest current failures:
+  - bgp-prefixes: 2.57d
+  - cheapshark-deal-count: 2.57d
+  - librariesio-sourcerank-react: 2.57d
+  - policy-rates: 2.57d
+  - sec-filings: 2.57d
+  - chainsights-daos: 8.2h
+  - nasa-neo: 0s
+
+Longest historical failure durations (top 5):
+  - bgp-prefixes: 2.57d
+  - cheapshark-deal-count: 2.57d
+  - librariesio-sourcerank-react: 2.57d
+  - policy-rates: 2.57d
+  - sec-filings: 2.57d
+
+Fleet mean failure duration: 1.02d (22 sources had at least one failure)
+
+Snapshot trend (newest first):
+  2026-12-26T12:10:38.502581Z: 0 healthy / 0 failed / 663 total
+  2026-12-26T03:56:07.649715Z: 0 healthy / 0 failed / 663 total
+  2026-12-25T22:20:33.231741Z: 0 healthy / 0 failed / 663 total
+  2026-12-25T03:58:03.132493Z: 0 healthy / 0 failed / 663 total
+  2026-12-24T22:22:38.459012Z: 0 healthy / 0 failed / 663 total
+  2026-12-24T04:16:26.246135Z: 0 healthy / 0 failed / 663 total
+  2026-12-23T22:27:36.682449Z: 0 healthy / 0 failed / 663 total

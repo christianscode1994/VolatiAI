@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T19:39:10Z",
+  "generated_at": "2026-12-26T12:10:38.502581Z",
   "limitations": [
     "Source health describes collection status, not data truth.",
     "Failure duration is bounded by observation cadence.",
@@ -60,7 +60,7 @@
     ],
     "with_missing_intervals": []
   },
-  "report_hash": "3b97f0ea67b8713bfd43007055939c0c8068a97cff8bcb5a36218820a7f4c470",
+  "report_hash": "3e2cbb13cd3c6063e0bc019850f871f52dd9c2bde40dfa4bff1b6d5f44007bb8",
   "schema": "volatiai-source-health-v1",
   "snapshot_count": 7,
   "snapshot_hashes": [
@@ -71,6 +71,64 @@
     "ec6eed93df3086799fa4c1e03e1555f25c11acdcc67c047746ab5effa8d73753",
     "f1ff5d62aa7231ae725c49520367d1f16f61f0705b9fe237ffd9695ec0b19b2b",
     "fc00111751c9bc4418ac0d02be459dd7a079523e94df45aef764fac449c70be4"
+  ],
+  "snapshot_trend": [
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "fc00111751c9bc4418ac0d02be459dd7a079523e94df45aef764fac449c70be4",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "bbc4006d8f0935061c8e5e18309f274262eb5d1247472929bd4edda9d6a608bb",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "010b6675b185fc0e0eb0467262ca38d3e2d7a412762b8c8e8e89bb7a2d4f95f4",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "08511b5cc06cf172a8797d1d569fd7190efe6b32d0152f85d60483bf5c5bbdce",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "ddacc09192c9d3be3d80d18b7487db4b1e3d8b53cd03cdc5bdc1419360b7dc23",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "f1ff5d62aa7231ae725c49520367d1f16f61f0705b9fe237ffd9695ec0b19b2b",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "ec6eed93df3086799fa4c1e03e1555f25c11acdcc67c047746ab5effa8d73753",
+      "timestamp": "2026-12-26T12:10:38.502581Z",
+      "total": 663,
+      "unknown": 663
+    }
   ],
   "source_count": 211,
   "sources": [
@@ -379,15 +437,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 249093.317551,
+      "current_failure_duration_seconds": 222181.820132,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 0,
       "last_observed": "2026-12-23T22:27:36.682449Z",
-      "longest_failure_duration_seconds": 249093.317551,
-      "mean_failure_duration_seconds": 249093.317551,
+      "longest_failure_duration_seconds": 222181.820132,
+      "mean_failure_duration_seconds": 222181.820132,
       "missing_intervals": [],
       "mixed_observations": false,
       "observation_count": 1,
@@ -531,15 +589,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 56582.350285,
+      "current_failure_duration_seconds": 29670.852866,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 1,
       "last_observed": "2026-12-26T03:56:07.649715Z",
-      "longest_failure_duration_seconds": 56582.350285,
-      "mean_failure_duration_seconds": 56582.350285,
+      "longest_failure_duration_seconds": 29670.852866,
+      "mean_failure_duration_seconds": 29670.852866,
       "missing_intervals": [],
       "mixed_observations": true,
       "observation_count": 2,
@@ -550,15 +608,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 249093.317551,
+      "current_failure_duration_seconds": 222181.820132,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 0,
       "last_observed": "2026-12-23T22:27:36.682449Z",
-      "longest_failure_duration_seconds": 249093.317551,
-      "mean_failure_duration_seconds": 249093.317551,
+      "longest_failure_duration_seconds": 222181.820132,
+      "mean_failure_duration_seconds": 222181.820132,
       "missing_intervals": [],
       "mixed_observations": false,
       "observation_count": 1,
@@ -2431,15 +2489,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 249093.317551,
+      "current_failure_duration_seconds": 222181.820132,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 0,
       "last_observed": "2026-12-23T22:27:36.682449Z",
-      "longest_failure_duration_seconds": 249093.317551,
-      "mean_failure_duration_seconds": 249093.317551,
+      "longest_failure_duration_seconds": 222181.820132,
+      "mean_failure_duration_seconds": 222181.820132,
       "missing_intervals": [],
       "mixed_observations": false,
       "observation_count": 1,
@@ -2545,7 +2603,7 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 26911.497419,
+      "current_failure_duration_seconds": 0.0,
       "current_state": "failed",
       "failed_count": 3,
       "failure_episodes": 3,
@@ -2553,7 +2611,7 @@
       "healthy_count": 2,
       "last_observed": "2026-12-26T12:10:38.502581Z",
       "longest_failure_duration_seconds": 106409.190703,
-      "mean_failure_duration_seconds": 51416.75060266667,
+      "mean_failure_duration_seconds": 42446.251463,
       "missing_intervals": [],
       "mixed_observations": true,
       "observation_count": 5,
@@ -3039,15 +3097,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 249093.317551,
+      "current_failure_duration_seconds": 222181.820132,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 0,
       "last_observed": "2026-12-23T22:27:36.682449Z",
-      "longest_failure_duration_seconds": 249093.317551,
-      "mean_failure_duration_seconds": 249093.317551,
+      "longest_failure_duration_seconds": 222181.820132,
+      "mean_failure_duration_seconds": 222181.820132,
       "missing_intervals": [],
       "mixed_observations": false,
       "observation_count": 1,
@@ -3267,15 +3325,15 @@
       "unknown_count": 0
     },
     {
-      "current_failure_duration_seconds": 249093.317551,
+      "current_failure_duration_seconds": 222181.820132,
       "current_state": "failed",
       "failed_count": 1,
       "failure_episodes": 1,
       "first_observed": "2026-12-23T22:27:36.682449Z",
       "healthy_count": 0,
       "last_observed": "2026-12-23T22:27:36.682449Z",
-      "longest_failure_duration_seconds": 249093.317551,
-      "mean_failure_duration_seconds": 249093.317551,
+      "longest_failure_duration_seconds": 222181.820132,
+      "mean_failure_duration_seconds": 222181.820132,
       "missing_intervals": [],
       "mixed_observations": false,
       "observation_count": 1,

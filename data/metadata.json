@@ -7,14 +7,14 @@
     "sources_with_repeated_failures": 3,
     "sources_with_transitions": 17
   },
-  "generated_at": "2026-12-26T19:39:10Z",
+  "generated_at": "2026-12-26T12:10:38.502581Z",
   "limitations": [
     "Metadata describes observed source states, not source truth.",
     "Snapshot hashes are deterministic identifiers, not cryptographic signatures.",
     "Transition timestamps are bounded by snapshot cadence.",
     "Source-health success never substitutes for evidence verification."
   ],
-  "metadata_hash": "ed1a49c2b422cfa3e35359ec5e91b8bb9200d0bd979ef4cce891ef326644b1bd",
+  "metadata_hash": "b1f25ef66fb5e2f3c1832d8f0aae06beccf2b5fc8c75fc4063c324d88e060b14",
   "observation_count": 249,
   "observations": [
     {
@@ -2790,6 +2790,64 @@
     "ec6eed93df3086799fa4c1e03e1555f25c11acdcc67c047746ab5effa8d73753",
     "f1ff5d62aa7231ae725c49520367d1f16f61f0705b9fe237ffd9695ec0b19b2b",
     "fc00111751c9bc4418ac0d02be459dd7a079523e94df45aef764fac449c70be4"
+  ],
+  "snapshot_trend": [
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "fc00111751c9bc4418ac0d02be459dd7a079523e94df45aef764fac449c70be4",
+      "timestamp": "2026-12-23T22:27:36.682449Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "bbc4006d8f0935061c8e5e18309f274262eb5d1247472929bd4edda9d6a608bb",
+      "timestamp": "2026-12-24T04:16:26.246135Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "010b6675b185fc0e0eb0467262ca38d3e2d7a412762b8c8e8e89bb7a2d4f95f4",
+      "timestamp": "2026-12-24T22:22:38.459012Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "08511b5cc06cf172a8797d1d569fd7190efe6b32d0152f85d60483bf5c5bbdce",
+      "timestamp": "2026-12-25T03:58:03.132493Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "ddacc09192c9d3be3d80d18b7487db4b1e3d8b53cd03cdc5bdc1419360b7dc23",
+      "timestamp": "2026-12-25T22:20:33.231741Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "f1ff5d62aa7231ae725c49520367d1f16f61f0705b9fe237ffd9695ec0b19b2b",
+      "timestamp": "2026-12-26T03:56:07.649715Z",
+      "total": 663,
+      "unknown": 663
+    },
+    {
+      "failed": 0,
+      "healthy": 0,
+      "snapshot_hash": "ec6eed93df3086799fa4c1e03e1555f25c11acdcc67c047746ab5effa8d73753",
+      "timestamp": "2026-12-26T12:10:38.502581Z",
+      "total": 663,
+      "unknown": 663
+    }
   ],
   "transition_count": 249,
   "transitions": [
