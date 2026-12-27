@@ -10,6 +10,9 @@ fi
 
 cd "${REPO_ROOT}"
 
+echo "=== VERIFIED ACTIVE RELEASE ==="
+bash scripts/verify_v6_active.sh
+
 echo "=== VERIFY INTELLIGENCE V6 ==="
 python3 -m compileall -q intelligence_v6
 python3 -m unittest discover -s intelligence_v6/tests -t .
