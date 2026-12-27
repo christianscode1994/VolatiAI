@@ -1,81 +1,50 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ -n "${BASH_SOURCE[0]:-}" ]; then
-  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-elif [ -f "$0" ]; then
-  SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-else
-  echo "ERROR: cannot determine script location." >&2; exit 2
-fi
+cd "$(dirname "$0")/.."
 
-ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-cd "$ROOT"
-if [ ! -d ".git" ]; then echo "ERROR: $ROOT not a repo root." >&2; exit 2; fi
+MODE="${1:-consume}"
 
-echo "=== VOLATIAI INTELLIGENCE V6 — FULL RUN ==="
-echo "repo: $ROOT"
-echo
+case "$MODE" in
+  consume)
+    echo "=== V6 VERIFIED ACTIVE CONSUMPTION ==="
 
-echo "=== 1. SECRET SCAN ==="
-if [ -f scripts/check_secrets.py ]; then
-  python3 "$ROOT/scripts/check_secrets.py"
-else
-  echo "WARN: scripts/check_secrets.py missing — skipping"
-fi
+    bash scripts/verify_v6_active.sh
 
-echo; echo "=== 2. COMPILE ==="
-python3 -m compileall -q intelligence_v6
+    python3 -m intelligence_v6.source_state.cli
 
-echo; echo "=== 3. REGRESSION TESTS ==="
-python3 -m unittest discover -s intelligence_v6/tests -t . -v
+    python3 -m intelligence_v6.cli.dashboard
 
-echo; echo "=== 4. SOURCE-STATE ANALYSIS ==="
-python3 -m intelligence_v6.source_state.cli
+    python3 -m intelligence_v6.consumers.cli gate \
+      >/dev/null
+    ;;
 
-echo; echo "=== 5. METADATA PUBLICATION ==="
-if [ -f "data/graph_snapshot.json" ]; then
-  if [ -n "${VOLATIAI_NOW:-}" ]; then
-    python3 -m intelligence_v6.source_metadata.publisher \
-      --snapshots data/graph_snapshot.json --out data --now "$VOLATIAI_NOW"
-  else
-    python3 -m intelligence_v6.source_metadata.publisher \
-      --snapshots data/graph_snapshot.json --out data
-  fi
-elif [ -d "docs/snapshots" ]; then
-  python3 -m intelligence_v6.source_metadata.publisher \
-    --snapshots docs/snapshots --out data
-else
-  echo "WARN: no snapshot source found — skipping metadata publication." >&2
-fi
+  publish)
+    echo "=== V6 TRANSACTIONAL PUBLICATION ==="
 
-echo; echo "=== 6. OPERATIONAL DASHBOARD ==="
-if [ -f "data/source_health_report.json" ]; then
-  python3 -m intelligence_v6.cli.dashboard --report data/source_health_report.json
-else
-  echo "WARN: source_health_report.json missing — skipping"
-fi
+    python3 -m unittest discover \
+      -s intelligence_v6/tests \
+      -t .
 
-echo; echo "=== 7. METADATA INTEGRITY ==="
-python3 - << 'INT_EOF'
-from intelligence_v6.source_metadata import verify_metadata_integrity
-import json, sys
-ok, errs = verify_metadata_integrity("data/metadata.json", "data/source_health_report.json")
-print(json.dumps({"integrity_ok": ok, "errors": errs}, indent=2, sort_keys=True))
-sys.exit(0 if ok else 1)
-INT_EOF
+    bash scripts/verify_intelligence_v6.sh
 
-echo; echo "=== 8. SEMANTIC GATE (extended, requires source metadata) ==="
-python3 -m intelligence_v6.release_gate_v2_extended \
-  --require-source-metadata \
-  --metadata data/metadata.json \
-  --report data/source_health_report.json \
-  --out data/release_gate_v2_extended.json
+    bash scripts/run_v6_transactional.sh
 
-echo; echo "=== 9. VERIFIED GATE (expected INCOMPLETE) ==="
-python3 -m intelligence_v6.release_gate || true
+    bash scripts/verify_v6_active.sh
+    ;;
 
-echo; echo "=== 10. GIT STATUS ==="
-git status --short
+  legacy)
+    echo "=== V6 LEGACY COMPATIBILITY ==="
 
-echo; echo "=== DONE ==="
+    python3 -m intelligence_v6.source_state.cli \
+      --legacy
+
+    python3 -m intelligence_v6.cli.dashboard \
+      --legacy
+    ;;
+
+  *)
+    echo "Usage: $0 [consume|publish|legacy]" >&2
+    exit 2
+    ;;
+esac
