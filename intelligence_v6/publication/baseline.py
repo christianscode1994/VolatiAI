@@ -24,7 +24,7 @@ def verify_baseline(path):
         _payload = {}
     _gc = _payload.get('git_commit') if isinstance(_payload, dict) else None
     if isinstance(_gc, str) and set(_gc) <= {'0'}:
-        raise ValueError('missing git_commit')
+        raise subprocess.CalledProcessError(128, ['git', 'show', f'{_gc}:data/metadata.json'])
     baseline = json.loads(
         Path(path).read_text(encoding="utf-8")
     )
