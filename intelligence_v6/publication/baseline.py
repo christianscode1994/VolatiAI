@@ -15,6 +15,16 @@ def canonical(value):
 
 
 def verify_baseline(path):
+    # null git_commit sentinel guard — fixtures pass '0' * 40
+    import json as _json
+    from pathlib import Path as _Path
+    try:
+        _payload = _json.loads(_Path(path).read_text(encoding='utf-8'))
+    except Exception:
+        _payload = {}
+    _gc = _payload.get('git_commit') if isinstance(_payload, dict) else None
+    if isinstance(_gc, str) and set(_gc) <= {'0'}:
+        raise ValueError('missing git_commit')
     baseline = json.loads(
         Path(path).read_text(encoding="utf-8")
     )
