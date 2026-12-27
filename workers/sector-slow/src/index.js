@@ -3719,7 +3719,9 @@ async function runSectorForCron(sectorName, collector, env) {
   history.push({ t: Date.now(), v: current });
   history = history.filter(h => h.t > Date.now() - 90 * 24 * 60 * 60 * 1000);
   try {
-    await env.SECTOR_KV.put(kvKey, JSON.stringify(history), { expirationTtl: 86400 * 31 });
+    if (!readonly_mode) {
+      await env.SECTOR_KV.put(kvKey, JSON.stringify(history), { expirationTtl: 86400 * 31 });
+    }
     return { sector: sectorName, written: true, value: current, has_signal: envelope.has_signal };
   } catch (e) {
     return { sector: sectorName, error: String(e).slice(0, 120) };
@@ -3854,6 +3856,8 @@ export default {
 
   async fetch(request, env) {
     const url = new URL(request.url);
+    const readonly_mode = url.searchParams.get('readonly') === '1';
+
     const parts = url.pathname.split("/").filter(Boolean);
 
     // ─── POST /publish-hash — client stores last-published message hash ───
