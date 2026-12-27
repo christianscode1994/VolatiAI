@@ -37,3 +37,7 @@ if gate.get("semantic", {}).get("status") != "PASS":
 
 print("verify_intelligence_v6: OK")
 PY
+
+
+echo "=== CROSS-ARTIFACT AUDIT ==="
+python3 -m intelligence_v6.integration.monitor

@@ -57,7 +57,7 @@ else
 fi
 
 echo; echo "=== 7. METADATA INTEGRITY ==="
-python3 - << 'INT_EOF' || true
+python3 - << 'INT_EOF'
 from intelligence_v6.source_metadata import verify_metadata_integrity
 import json, sys
 ok, errs = verify_metadata_integrity("data/metadata.json", "data/source_health_report.json")
