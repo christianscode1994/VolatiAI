@@ -89,18 +89,36 @@ class PublicationSecurityTests(unittest.TestCase):
                     verify_release_baseline(release)
 
     def test_publication_lock_rejects_concurrent_attempt(self):
+        import subprocess
+        import sys
+
+        from intelligence_v6.publication.transaction import (
+            scoped_lock,
+        )
+
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            root.mkdir(exist_ok=True)
 
-            lock = root / ".publication.lock"
-            lock.mkdir()
+            with scoped_lock(root):
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-c",
+                        (
+                            "from pathlib import Path; "
+                            "from intelligence_v6.publication.transaction "
+                            "import scoped_lock; "
+                            f"scoped_lock(Path({str(root)!r})).__enter__()"
+                        ),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
 
-            candidate = root / "candidate"
-            candidate.mkdir()
-
-            with self.assertRaises(RuntimeError):
-                publish(candidate, root)
+                self.assertNotEqual(
+                    result.returncode,
+                    0,
+                )
 
 
 if __name__ == "__main__":

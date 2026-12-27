@@ -37,17 +37,31 @@ def sha256(data):
 
 @contextmanager
 def scoped_lock(root):
-    lock = root / ".publication.lock"
+    import fcntl
 
-    try:
-        lock.mkdir()
-    except FileExistsError:
-        raise RuntimeError("Publication already in progress")
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
 
-    try:
-        yield
-    finally:
-        lock.rmdir()
+    lock_path = root / ".publication.flock"
+
+    with open(lock_path, "a+b") as handle:
+        try:
+            fcntl.flock(
+                handle.fileno(),
+                fcntl.LOCK_EX | fcntl.LOCK_NB,
+            )
+        except BlockingIOError:
+            raise RuntimeError(
+                "Publication already in progress"
+            )
+
+        try:
+            yield
+        finally:
+            fcntl.flock(
+                handle.fileno(),
+                fcntl.LOCK_UN,
+            )
 
 
 def validate_candidate(candidate):
@@ -88,6 +102,31 @@ def manifest(candidate):
     return result
 
 
+def recover_abandoned_staging(destination):
+    """Remove abandoned candidate staging directories.
+
+    Caller must hold the publication lock.
+    """
+
+    releases = Path(destination) / "releases"
+
+    if not releases.exists():
+        return 0
+
+    removed = 0
+
+    for entry in releases.iterdir():
+        if (
+            entry.is_dir()
+            and entry.name.startswith(".candidate-")
+            and not entry.is_symlink()
+        ):
+            shutil.rmtree(entry)
+            removed += 1
+
+    return removed
+
+
 def publish(candidate, destination):
     candidate = Path(candidate)
     destination = Path(destination)
@@ -95,6 +134,7 @@ def publish(candidate, destination):
     destination.mkdir(parents=True, exist_ok=True)
 
     with scoped_lock(destination):
+        recover_abandoned_staging(destination)
         validate_candidate(candidate)
 
         from .security import verify_release_baseline
@@ -152,6 +192,11 @@ def publish(candidate, destination):
 
                 stream.flush()
                 os.fsync(stream.fileno())
+
+            if os.environ.get(
+                "VOLATIAI_V6_TEST_CRASH_BEFORE_ACTIVATION"
+            ) == "1":
+                os._exit(91)
 
             os.replace(temporary, pointer)
 
