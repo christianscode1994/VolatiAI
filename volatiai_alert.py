@@ -34,7 +34,7 @@ def http_post(url, data, headers):
         return out.stdout if out.returncode == 0 else None
 
 def fetch_signal(sector):
-    raw = http_get(f"{BASE}/{sector}/signal")
+    raw = http_get(f"{BASE}/{sector}/signal?readonly=1")
     if raw is None:
         return None
     try:

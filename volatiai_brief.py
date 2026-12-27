@@ -278,7 +278,7 @@ def fetch_latest():
     return out
 
 def brief_one(sector):
-    data = fetch_json(f"{BASE}/{sector}/signal")
+    data = fetch_json(f"{BASE}/{sector}/signal?readonly=1")
     if data is None:
         return {"sector": sector, "error": "fetch_failed", "has_signal": False,
                 "severity": "error", "points": 0, "failed": []}
