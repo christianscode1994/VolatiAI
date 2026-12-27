@@ -20,8 +20,10 @@ from pathlib import Path
 
 from intelligence_v6.source_metadata.publisher import verify_metadata_integrity
 
-meta = json.loads(Path("data/metadata.json").read_text(encoding="utf-8"))
-ok, errors = verify_metadata_integrity(meta)
+ok, errors = verify_metadata_integrity(
+    "data/metadata.json",
+    "data/source_health_report.json",
+)
 if not ok or errors:
     raise SystemExit(f"metadata integrity failed: {errors}")
 
