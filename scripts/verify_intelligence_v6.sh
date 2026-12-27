@@ -44,3 +44,18 @@ PY
 
 echo "=== CROSS-ARTIFACT AUDIT ==="
 python3 -m intelligence_v6.integration.monitor
+
+
+echo "=== INDEPENDENT SEMANTIC HASH ==="
+python3 - <<'SEMANTIC_EOF'
+from intelligence_v6.verification.semantic_binding import (
+    verify_semantic_binding,
+)
+
+result = verify_semantic_binding()
+
+if not result["verified"]:
+    raise SystemExit("Semantic verification failed")
+
+print("Semantic hash:", result["index_hash"])
+SEMANTIC_EOF
