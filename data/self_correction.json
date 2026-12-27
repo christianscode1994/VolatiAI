@@ -183,7 +183,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 15/24 runs (62%)",
+      "reason": "conf=0 in 14/24 runs (58%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -298,11 +298,6 @@
     },
     {
       "sector": "nasa-eonet",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -503,16 +498,21 @@
     },
     {
       "sector": "fred-dgs10",
-      "reason": "conf=0 in 9/24 runs (38%)",
+      "reason": "conf=0 in 8/24 runs (33%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "fred-fedfunds",
-      "reason": "conf=0 in 9/24 runs (38%)",
+      "reason": "conf=0 in 8/24 runs (33%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "librariesio-sourcerank-react",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -546,7 +546,7 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -558,11 +558,11 @@
     },
     {
       "sector": "dex-ethereum-volume",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
@@ -574,11 +574,11 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eursek",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -590,7 +590,7 @@
     },
     {
       "sector": "hackernews-top-scores",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "home-assistant",
@@ -618,7 +618,7 @@
     },
     {
       "sector": "kraken-eth-usd",
-      "reason": "spam (96%) but no config found in workers"
+      "reason": "spam (92%) but no config found in workers"
     },
     {
       "sector": "kraken-link-usd",
@@ -634,11 +634,15 @@
     },
     {
       "sector": "nbp-gold-spot",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "noaa-spaceweather-alerts",
       "reason": "spam (96%) but no config found in workers"
+    },
+    {
+      "sector": "npm-downloads-react",
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -646,11 +650,11 @@
     },
     {
       "sector": "ossf-scorecard-linux",
-      "reason": "spam (50%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
@@ -658,11 +662,11 @@
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "stablecoin-usdt-supply",
@@ -670,11 +674,11 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "tweetfeed-c2",
@@ -683,10 +687,6 @@
     {
       "sector": "worldbank-se-gdp",
       "reason": "spam (100%) but no config found in workers"
-    },
-    {
-      "sector": "npm-downloads-react",
-      "reason": "spam (58%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -719,11 +719,6 @@
       "sector": "cern-opendata",
       "runs": 24,
       "avg_conf": 1.0
-    },
-    {
-      "sector": "clearlydefined-react-license",
-      "runs": 24,
-      "avg_conf": 0.83
     },
     {
       "sector": "cleveland-artworks",
@@ -934,6 +929,11 @@
       "sector": "zenodo-records",
       "runs": 24,
       "avg_conf": 0.96
+    },
+    {
+      "sector": "clearlydefined-react-license",
+      "runs": 24,
+      "avg_conf": 0.79
     }
   ]
 }
