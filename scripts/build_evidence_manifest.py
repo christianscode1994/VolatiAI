@@ -54,6 +54,20 @@ def file_hashes(root):
             out[rel] = sha256(f)
     return out
 
+def _validate_candidate(candidate):
+    """Fail fast on obviously bad candidate path. Return (ok, error)."""
+    p = Path(candidate)
+    if not p.exists():
+        return False, f"candidate_root does not exist: {candidate}"
+    if not p.is_dir():
+        return False, f"candidate_root is not a directory: {candidate}"
+    for rel in ("workers/sector-slow/src/index.js",
+                "workers/sector-dense/src/index.js"):
+        if not (p / rel).exists():
+            return False, f"candidate missing required file: {rel}"
+    return True, None
+
+
 def main():
     env = os.environ.copy()
     candidate = env.get("VOLATIAI_CANDIDATE")
@@ -63,6 +77,13 @@ def main():
         candidate = str(REPO)
         env["VOLATIAI_CANDIDATE"] = candidate
     env["VOLATIAI_BASELINE"] = baseline
+
+    ok, err = _validate_candidate(candidate)
+    if not ok:
+        print(f"INVALID CANDIDATE: {err}", file=sys.stderr)
+        print(f"Manifest NOT written (kept previous state at {MANIFEST_PATH})",
+              file=sys.stderr)
+        return 2
 
     checks = {}
     for name, cmd in REQUIRED:
