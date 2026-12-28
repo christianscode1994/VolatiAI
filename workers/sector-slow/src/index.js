@@ -3719,16 +3719,37 @@ async function runSectorForCron(sectorName, collector, env) {
   history.push({ t: Date.now(), v: current });
   history = history.filter(h => h.t > Date.now() - 90 * 24 * 60 * 60 * 1000);
   try {
-    if (!readonly_mode) {
-      await env.SECTOR_KV.put(kvKey, JSON.stringify(history), { expirationTtl: 86400 * 31 });
-    }
+    await env.SECTOR_KV.put(kvKey, JSON.stringify(history), { expirationTtl: 86400 * 31 });
     return { sector: sectorName, written: true, value: current, has_signal: envelope.has_signal };
   } catch (e) {
     return { sector: sectorName, error: String(e).slice(0, 120) };
   }
 }
 
-export default {
+
+function readonlyKV(kv) {
+  return new Proxy(kv, {
+    get(target, property) {
+      if (property === "put" || property === "delete") {
+        return async () => {
+          throw new Error("READ_ONLY_KV_MUTATION_BLOCKED");
+        };
+      }
+      const value = Reflect.get(target, property, target);
+      return typeof value === "function"
+        ? value.bind(target)
+        : value;
+    },
+  });
+}
+
+function authorizedMaintenance(request, env) {
+  const header = request.headers.get("authorization") || "";
+  const token = header.replace(/^Bearer\s+/i, "");
+  return Boolean(env.RUN_TOKEN) && token === env.RUN_TOKEN;
+}
+
+const __volatiaiWorker = {
 
   async scheduled(event, env, ctx) {
     const results = [];
@@ -3855,13 +3876,39 @@ export default {
   },
 
   async fetch(request, env) {
+    const originalEnv = env;
     const url = new URL(request.url);
+    const requestParts = url.pathname.split("/").filter(Boolean);
+
+    const privileged =
+      authorizedMaintenance(request, originalEnv) &&
+      (
+        (requestParts[0] === "internal" &&
+         requestParts[1] === "run" &&
+         request.method === "POST") ||
+        (requestParts[0] === "publish-hash" &&
+         request.method === "POST") ||
+        (requestParts[0] === "_sweep" &&
+         request.method === "POST") ||
+        (requestParts[0] === "_correlation" &&
+         url.searchParams.get("snapshot") === "1")
+      );
+
+    if (!privileged && originalEnv.SECTOR_KV) {
+      env = {
+        ...originalEnv,
+        SECTOR_KV: readonlyKV(originalEnv.SECTOR_KV),
+      };
+    }
     const readonly_mode = url.searchParams.get('readonly') === '1';
 
     const parts = url.pathname.split("/").filter(Boolean);
 
     // ─── POST /publish-hash — client stores last-published message hash ───
     if (parts[0] === "publish-hash") {
+      if (!authorizedMaintenance(request, env)) {
+        return json({ error: "unauthorized" }, 401);
+      }
       if (request.method !== "POST") {
         return json({ error: "method_not_allowed", allow: "POST" }, 405);
       }
@@ -4404,6 +4451,12 @@ export default {
     }
 
     if (sectorName === "_sweep") {
+      if (request.method !== "POST") {
+        return json({ error: "method_not_allowed" }, 405);
+      }
+      if (!authorizedMaintenance(request, env)) {
+        return json({ error: "unauthorized" }, 401);
+      }
       const start = Date.now();
       const results = [];
       for (const [name, collector] of Object.entries(COLLECTORS)) {
@@ -4825,6 +4878,9 @@ export default {
 
       // ─── ?snapshot=1 — persist today's surfaced pairs for stability tracking ───
       if (url.searchParams.get("snapshot") === "1") {
+        if (!authorizedMaintenance(request, env)) {
+          return json({ error: "unauthorized" }, 401);
+        }
         try {
           const day = new Date().toISOString().slice(0, 10);
           const snapshot = {
@@ -4948,7 +5004,11 @@ export default {
       const envelope = buildSlowEnvelope(sectorName, config, result, history);
 
       const current = result.sources[config.metric]?.ok ? result.sources[config.metric].data : null;
-      if (current !== null && current !== undefined) {
+      if (
+        current !== null &&
+        current !== undefined &&
+        authorizedMaintenance(request, env)
+      ) {
         // Skip the KV write entirely when today's value is unchanged.
         // Without this, hourly workflows that hit /signal on all sectors
         // would consume 6k+ writes/day. With it, one write per sector per
@@ -5125,3 +5185,41 @@ function computeTransitivity(pairs) {
   }
   return { triples_checked: checked, obstructions };
 }
+
+
+import {
+  classifyRequest,
+} from "../../shared/security-policy.mjs";
+
+export default {
+  async fetch(request, env, ctx) {
+    const policy = classifyRequest(
+      request,
+      env,
+      "slow",
+    );
+
+    const guardedEnv = policy.canWrite
+      ? env
+      : {
+          ...env,
+          SECTOR_KV: env.SECTOR_KV
+            ? readonlyKV(env.SECTOR_KV)
+            : undefined,
+        };
+
+    return __volatiaiWorker.fetch(
+      request,
+      guardedEnv,
+      ctx,
+    );
+  },
+
+  async scheduled(event, env, ctx) {
+    return __volatiaiWorker.scheduled(
+      event,
+      env,
+      ctx,
+    );
+  },
+};

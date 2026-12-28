@@ -69,6 +69,7 @@ jobs:
           echo "Recording hash: [$HASH] (length: ${#HASH})"
           RESP=$(curl -sS -X POST "https://sector-slow.fourieranalys.workers.dev/publish-hash" \
             -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.RUN_TOKEN }}" \
             -d "{\"hash\":\"$HASH\"}")
           echo "Response: $RESP"
           if echo "$RESP" | grep -q '"ok":true'; then

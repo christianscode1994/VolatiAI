@@ -3694,7 +3694,30 @@ Object.assign(COLLECTORS, {
 });
 
 
-export default {
+
+function readonlyKV(kv) {
+  return new Proxy(kv, {
+    get(target, property) {
+      if (property === "put" || property === "delete") {
+        return async () => {
+          throw new Error("READ_ONLY_KV_MUTATION_BLOCKED");
+        };
+      }
+      const value = Reflect.get(target, property, target);
+      return typeof value === "function"
+        ? value.bind(target)
+        : value;
+    },
+  });
+}
+
+function authorizedMaintenance(request, env) {
+  const header = request.headers.get("authorization") || "";
+  const token = header.replace(/^Bearer\s+/i, "");
+  return Boolean(env.RUN_TOKEN) && token === env.RUN_TOKEN;
+}
+
+const __volatiaiWorker = {
   async scheduled(event, env, ctx) {
     const results = [];
     const cron = event && event.cron ? event.cron : "unknown";
@@ -3743,7 +3766,30 @@ export default {
   },
 
   async fetch(request, env) {
+    const originalEnv = env;
     const url = new URL(request.url);
+    const requestParts = url.pathname.split("/").filter(Boolean);
+
+    const privileged =
+      authorizedMaintenance(request, originalEnv) &&
+      (
+        (requestParts[0] === "internal" &&
+         requestParts[1] === "run" &&
+         request.method === "POST") ||
+        (requestParts[0] === "publish-hash" &&
+         request.method === "POST") ||
+        (requestParts[0] === "_sweep" &&
+         request.method === "POST") ||
+        (requestParts[0] === "_correlation" &&
+         url.searchParams.get("snapshot") === "1")
+      );
+
+    if (!privileged && originalEnv.SECTOR_KV) {
+      env = {
+        ...originalEnv,
+        SECTOR_KV: readonlyKV(originalEnv.SECTOR_KV),
+      };
+    }
     const parts = url.pathname.split("/").filter(Boolean);
 
     // ─── POST /internal/run?shard=N — token-gated shard trigger ───
@@ -3879,7 +3925,12 @@ export default {
         stage = "kv_write";
         const current = result.sources[config.metric]?.ok ? result.sources[config.metric].data : null;
         // Only write if value actually changed — saves ~99% of KV writes
-        if (current !== null && current !== undefined && String(current) !== prevStr) {
+        if (
+          current !== null &&
+          current !== undefined &&
+          String(current) !== prevStr &&
+          authorizedMaintenance(request, env)
+        ) {
           try {
             await env.SECTOR_KV.put(kvKey, String(current), { expirationTtl: config.ttl || 3600 });
           } catch (kvErr) {
@@ -3900,5 +3951,43 @@ export default {
     }
 
     return json({ error: "not found" }, 404);
+  },
+};
+
+
+import {
+  classifyRequest,
+} from "../../shared/security-policy.mjs";
+
+export default {
+  async fetch(request, env, ctx) {
+    const policy = classifyRequest(
+      request,
+      env,
+      "dense",
+    );
+
+    const guardedEnv = policy.canWrite
+      ? env
+      : {
+          ...env,
+          SECTOR_KV: env.SECTOR_KV
+            ? readonlyKV(env.SECTOR_KV)
+            : undefined,
+        };
+
+    return __volatiaiWorker.fetch(
+      request,
+      guardedEnv,
+      ctx,
+    );
+  },
+
+  async scheduled(event, env, ctx) {
+    return __volatiaiWorker.scheduled(
+      event,
+      env,
+      ctx,
+    );
   },
 };

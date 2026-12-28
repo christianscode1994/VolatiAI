@@ -25,7 +25,8 @@ jobs:
           echo "Triggering snapshot for $DAY"
 
           RESPONSE=$(curl -sf "https://sector-slow.fourieranalys.workers.dev/_correlation?snapshot=1" \
-            -H "User-Agent: VolatiAI/1.0 (GitHubActions)")
+            -H "User-Agent: VolatiAI/1.0 (GitHubActions)" \
+            -H "Authorization: Bearer ${{ secrets.RUN_TOKEN }}")
 
           PAIRS=$(echo "$RESPONSE" | jq -r '.pairs_count // "unknown"')
           echo "Snapshot written: $PAIRS pairs"

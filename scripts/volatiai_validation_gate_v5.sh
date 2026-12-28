@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+: "${VOLATIAI_CANDIDATE:?Candidate directory required}"
+
+echo "=== VOLATIAI VALIDATION GATE V5 ==="
+
+echo "[1] Candidate syntax"
+node --check "$VOLATIAI_CANDIDATE/workers/sector-slow/src/index.js"
+node --check "$VOLATIAI_CANDIDATE/workers/sector-dense/src/index.js"
+
+echo "[2] Runtime tests"
+node --test tests/worker_security_v5.test.mjs
+
+echo "[3] Previous security gate"
+./scripts/volatiai_validation_gate_v4.sh
+
+echo "[4] Git diff"
+git diff --check
+
+echo "[5] MCP isolation"
+git diff --quiet -- workers/volatiai-mcp
+
+echo "=== VALIDATION GATE V5 PASSED ==="
