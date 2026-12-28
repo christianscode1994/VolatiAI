@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "volatiai.outcome.v1",
+  "type": "object",
+  "required": ["signal_id", "sector", "outcome", "scored_at"],
+  "properties": {
+    "signal_id": {"type": "string"},
+    "sector": {"type": "string"},
+    "signal_type": {"type": "string"},
+    "fired_at": {"type": "integer"},
+    "fired_value": {"type": ["number", "null"]},
+    "severity": {"type": "string"},
+    "direction": {"enum": ["up", "down", "unknown"]},
+    "magnitude_pct": {"type": ["number", "null"]},
+    "outcome_window_ms": {"type": "integer"},
+    "scored_at": {"type": "integer"},
+    "current_value": {"type": ["number", "null"]},
+    "actual_change_pct": {"type": ["number", "null"]},
+    "outcome": {"enum": ["hit", "miss", "inconclusive"]},
+    "confirmed_threshold_pct": {"type": "number"},
+    "noise_threshold_pct": {"type": "number"},
+    "confidence_at_fire": {"type": ["number", "null"]}
+  }
+}

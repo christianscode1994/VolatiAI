@@ -4,6 +4,7 @@
 const WINDOW_DAYS_DEFAULT = 7;
 
 import { coherenceScore, detrendedCoherence, detrendedResiduals, pearson, correlationPValue, correlationWarning, buildClaimGraph, arbitrate } from "./arbitration.js";
+import { updateRegime, readRegime } from './regime.js';
 
 const DASHBOARD_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><title>VolatiAI · sector-slow</title>
@@ -3720,6 +3721,15 @@ async function runSectorForCron(sectorName, collector, env) {
   history = history.filter(h => h.t > Date.now() - 90 * 24 * 60 * 60 * 1000);
   try {
     await env.SECTOR_KV.put(kvKey, JSON.stringify(history), { expirationTtl: 86400 * 31 });
+    // VolatiAI v7 — update regime state (cron is the writable path)
+    try {
+      const reg = await updateRegime(sectorName, envelope, history, env, Date.now());
+      if (reg?.transitioned) {
+        console.log("regime_transition", sectorName, reg.record.state);
+      }
+    } catch (e) {
+      console.log("regime_update_failed", sectorName, String(e).slice(0, 120));
+    }
     return { sector: sectorName, written: true, value: current, has_signal: envelope.has_signal };
   } catch (e) {
     return { sector: sectorName, error: String(e).slice(0, 120) };

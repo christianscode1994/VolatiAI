@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "volatiai.precision.v1",
+  "type": "object",
+  "required": ["sector", "updated_at"],
+  "properties": {
+    "sector": {"type": "string"},
+    "updated_at": {"type": "integer"},
+    "by_signal_type": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["n", "hit", "miss", "inconclusive"],
+        "properties": {
+          "n": {"type": "integer"},
+          "hit": {"type": "integer"},
+          "miss": {"type": "integer"},
+          "inconclusive": {"type": "integer"},
+          "precision": {"type": ["number", "null"]},
+          "wilson_lower_95": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "overall": {"type": "object"}
+  }
+}
