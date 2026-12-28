@@ -5051,6 +5051,7 @@ const __volatiaiWorker = {
         }
       }
 
+      envelope.regime = await readRegime(sectorName, env);
       return json(envelope);
     }
 
