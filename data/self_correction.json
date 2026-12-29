@@ -117,11 +117,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "data-validity",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "defi-dex-volume",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -173,7 +168,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 13/24 runs (54%)",
+      "reason": "conf=0 in 12/24 runs (50%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -217,13 +212,8 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "government-data",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "grid-demand",
-      "reason": "conf=0 in 23/24 runs (96%)",
+      "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -273,7 +263,7 @@
     },
     {
       "sector": "micar-casps",
-      "reason": "conf=0 in 24/24 runs (100%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -288,6 +278,11 @@
     },
     {
       "sector": "nasa-eonet",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -487,6 +482,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "data-validity",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "energy-carbon",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -497,12 +497,12 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "librariesio-sourcerank-react",
+      "sector": "government-data",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
+      "sector": "librariesio-sourcerank-react",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -527,7 +527,7 @@
     },
     {
       "sector": "defi-fees-aave",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "defi-total-tvl",
@@ -543,11 +543,11 @@
     },
     {
       "sector": "dex-total-volume-24h",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "dex-uniswap-volume",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "ecosyste-ms-react",
@@ -559,7 +559,7 @@
     },
     {
       "sector": "frankfurter-eursek",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -599,7 +599,7 @@
     },
     {
       "sector": "kraken-eth-usd",
-      "reason": "spam (88%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "kraken-link-usd",
@@ -631,7 +631,7 @@
     },
     {
       "sector": "ossf-scorecard-linux",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "phishunt-domains",
@@ -639,11 +639,11 @@
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
@@ -655,7 +655,7 @@
     },
     {
       "sector": "steam-csgo-players",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (71%) but no config found in workers"
     },
     {
       "sector": "steam-dota2-players",
@@ -666,12 +666,16 @@
       "reason": "spam (92%) but no config found in workers"
     },
     {
+      "sector": "whiskyhunter-lot-count",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "worldbank-se-gdp",
       "reason": "spam (100%) but no config found in workers"
     },
     {
       "sector": "cve-feed",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     }
   ],
   "monitor_quiet": [
@@ -704,11 +708,6 @@
       "sector": "cern-opendata",
       "runs": 24,
       "avg_conf": 1.0
-    },
-    {
-      "sector": "clearlydefined-react-license",
-      "runs": 24,
-      "avg_conf": 0.88
     },
     {
       "sector": "cleveland-artworks",
@@ -916,19 +915,24 @@
       "avg_conf": 0.96
     },
     {
-      "sector": "dbnomics-us-debt",
+      "sector": "clearlydefined-react-license",
       "runs": 24,
       "avg_conf": 0.83
     },
     {
+      "sector": "dbnomics-us-debt",
+      "runs": 24,
+      "avg_conf": 0.88
+    },
+    {
       "sector": "fred-dgs10",
       "runs": 24,
-      "avg_conf": 0.79
+      "avg_conf": 0.83
     },
     {
       "sector": "fred-fedfunds",
       "runs": 24,
-      "avg_conf": 0.79
+      "avg_conf": 0.83
     }
   ]
 }
