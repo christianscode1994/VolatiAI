@@ -1,71 +1,9 @@
 {
-  "schemaVersion": "volatiai-observation-contracts-v1",
-  "generatedAt": "2026-12-31T00:00:00Z",
-  "contracts": {
-    "treasuries": {
-      "valueType": "number",
-      "unit": "percent_yield",
-      "dimension": "rate",
-      "direction": "raw",
-      "min": 0.0,
-      "max": 25.0,
-      "freshnessHours": 24,
-      "crossWorkerEqual": true
-    },
-    "treasuries-gov": {
-      "valueType": "number",
-      "unit": "percent_yield",
-      "dimension": "rate",
-      "direction": "raw",
-      "min": 0.0,
-      "max": 25.0,
-      "freshnessHours": 24,
-      "crossWorkerEqual": true
-    },
-    "cisa-kev-count": {
-      "valueType": "integer",
-      "unit": "count",
-      "dimension": "event_count",
-      "direction": "raw",
-      "min": 0,
-      "max": 100000,
-      "freshnessHours": 24
-    },
-    "cisa-kev-total": {
-      "valueType": "integer",
-      "unit": "count",
-      "dimension": "event_count",
-      "direction": "raw",
-      "min": 0,
-      "max": 100000,
-      "freshnessHours": 24
-    },
-    "gleif-leis": {
-      "valueType": "integer",
-      "unit": "count",
-      "dimension": "entity_count",
-      "direction": "raw",
-      "min": 0,
-      "max": 10000000,
-      "freshnessHours": 24
-    },
-    "gleif-total-leis": {
-      "valueType": "integer",
-      "unit": "count",
-      "dimension": "entity_count",
-      "direction": "raw",
-      "min": 0,
-      "max": 10000000,
-      "freshnessHours": 24
-    },
-    "usgs-earthquakes": {
-      "valueType": "integer",
-      "unit": "count",
-      "dimension": "event_count",
-      "direction": "raw",
-      "min": 0,
-      "max": 100000,
-      "freshnessHours": 6
-    }
-  }
+  "treasuries": { "type": "number", "min": 0, "max": 25 },
+  "treasuries-gov": { "type": "number", "min": 0, "max": 25 },
+  "cisa-kev-count": { "type": "number", "min": 0, "max": 100000 },
+  "cisa-kev-total": { "type": "number", "min": 0, "max": 100000 },
+  "gleif-leis": { "type": "number", "min": 0, "max": 10000000 },
+  "gleif-total-leis": { "type": "number", "min": 0, "max": 10000000 },
+  "usgs-earthquakes": { "type": "number", "min": 0, "max": 100000 }
 }
