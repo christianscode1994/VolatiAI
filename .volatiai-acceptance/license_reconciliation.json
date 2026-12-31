@@ -1,0 +1,1620 @@
+{
+  "approved": false,
+  "missing_sector_count": 9,
+  "sectors": [
+    {
+      "license_status": "unverified",
+      "reference_count": 32,
+      "references": [
+        {
+          "line": 1387,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "books: {"
+        },
+        {
+          "line": 1927,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "const r = await fetch(\"https://gutendex.com/books?sort=descending\");"
+        },
+        {
+          "line": 1931,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "if (!book) throw new Error(\"no books\");"
+        },
+        {
+          "line": 2378,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "\"openlibrary-books\": {"
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-books/src/index.js",
+          "text": "const SECTOR = \"books\";"
+        },
+        {
+          "line": 63,
+          "path": "workers/sector-books/src/index.js",
+          "text": "const lastSeen = await env.SECTOR_KV.get(\"books_last_event\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-books/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"books_last_event\", String(event.id), { expirationTtl: 2592000 });"
+        },
+        {
+          "line": 2091,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "\"openlibrary-ml-books\": {"
+        },
+        {
+          "line": 2592,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "\"gutendex-english-ebooks\": {"
+        },
+        {
+          "line": 2595,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "const r = await fetch(\"https://gutendex.com/books?languages=en&page=1\");"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 651,
+          "path": "config/source_licenses.json",
+          "text": "\"gutendex-english-ebooks\": {"
+        },
+        {
+          "line": 837,
+          "path": "config/source_licenses.json",
+          "text": "\"openlibrary-ml-books\": {"
+        },
+        {
+          "line": 1976,
+          "path": "config/source_licenses.json",
+          "text": "\"openlibrary-books\": {"
+        },
+        {
+          "line": 47,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"books\": \"knowledge\","
+        },
+        {
+          "line": 296,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"gutendex-english-ebooks\": \"commerce\","
+        },
+        {
+          "line": 427,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"openlibrary-books\": \"media\","
+        },
+        {
+          "line": 428,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"openlibrary-ml-books\": \"media\","
+        },
+        {
+          "line": 5,
+          "path": "config/theme_sectors.json",
+          "text": "\"books\", \"calendars\", \"chemistry\", \"china\", \"commodities\", \"compute\","
+        },
+        {
+          "line": 4,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-books.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 11,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"books\": \"https://sector-books.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 178,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"openlibrary-ml-books\": \"https://sector-slow.fourieranalys.workers.dev/openlibrary-ml-books/signal\","
+        },
+        {
+          "line": 60,
+          "path": "config/graph.json",
+          "text": "\"gutendex-english-ebooks\","
+        },
+        {
+          "line": 94,
+          "path": "config/graph.json",
+          "text": "\"openlibrary-ml-books\","
+        },
+        {
+          "line": 133,
+          "path": "config/sectors.json",
+          "text": "\"books\": {"
+        },
+        {
+          "line": 39,
+          "path": "config/.classify_prev.json",
+          "text": "\"books\": \"knowledge\","
+        },
+        {
+          "line": 255,
+          "path": "config/.classify_prev.json",
+          "text": "\"gutendex-english-ebooks\": \"commerce\","
+        },
+        {
+          "line": 355,
+          "path": "config/.classify_prev.json",
+          "text": "\"openlibrary-ml-books\": \"media\","
+        },
+        {
+          "line": 30,
+          "path": "config/active_sectors.json",
+          "text": "\"books\","
+        },
+        {
+          "line": 227,
+          "path": "config/active_sectors.json",
+          "text": "\"gutendex-english-ebooks\","
+        },
+        {
+          "line": 313,
+          "path": "config/active_sectors.json",
+          "text": "\"openlibrary-ml-books\","
+        },
+        {
+          "line": 24,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"books\","
+        }
+      ],
+      "sector": "books"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 3,
+      "references": [
+        {
+          "line": 2790,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "\"clinicaltrials-status-flips\": {"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 57,
+          "path": "config/active_sectors.json",
+          "text": "\"clinicaltrials-status-flips\","
+        }
+      ],
+      "sector": "clinicaltrials-status-flips"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 184,
+      "references": [
+        {
+          "line": 1256,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "develop: {"
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-develop/src/index.js",
+          "text": "const SECTOR = \"develop\";"
+        },
+        {
+          "line": 63,
+          "path": "workers/sector-develop/src/index.js",
+          "text": "const lastSeen = await env.SECTOR_KV.get(\"develop_last_event\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-develop/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"develop_last_event\", String(event.id), { expirationTtl: 2592000 });"
+        },
+        {
+          "line": 10,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/skills/volatiai/SKILL.md\": { ct: \"text/markdown; charset=utf-8\", etag: \"\\\"5e5481165dfc54c0\\\"\", body: \"---\\nname: volatiai\\ndescription: Deterministic, verifiable intelligence for autonomous agents. Pay-per-use signals from 421 public data"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 31,
+          "path": "collectors/devActivity.js",
+          "text": "metric: \"developer\","
+        },
+        {
+          "line": 89,
+          "path": "collectors/devActivity.js",
+          "text": "? `Developer activity surge in ${repo}: ${commitsLast24h} commits`"
+        },
+        {
+          "line": 90,
+          "path": "collectors/devActivity.js",
+          "text": ": `Developer activity normal in ${repo}`;"
+        },
+        {
+          "line": 93,
+          "path": "collectors/devActivity.js",
+          "text": "metric: \"developer\","
+        },
+        {
+          "line": 130,
+          "path": "collectors/devActivity.js",
+          "text": "metric: \"developer\","
+        },
+        {
+          "line": 94,
+          "path": "collectors/index.js",
+          "text": "metric: \"developer\","
+        },
+        {
+          "line": 35,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"benchgecko-model-count\": \"developer\","
+        },
+        {
+          "line": 79,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"clearlydefined-react-license\": \"developer\","
+        },
+        {
+          "line": 84,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"clojars-artifact-count\": \"developer\","
+        },
+        {
+          "line": 95,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cpan-release-count\": \"developer\","
+        },
+        {
+          "line": 96,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cran-package-count\": \"developer\","
+        },
+        {
+          "line": 97,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"crates-io\": \"developer\","
+        },
+        {
+          "line": 98,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"crates-io-total-crates\": \"developer\","
+        },
+        {
+          "line": 99,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"crates-tokio-downloads\": \"developer\","
+        },
+        {
+          "line": 135,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"deps-dev-react-versions\": \"developer\","
+        },
+        {
+          "line": 136,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"depsdev-react-versions\": \"developer\","
+        },
+        {
+          "line": 137,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"dev-metaverse\": \"developer\","
+        },
+        {
+          "line": 138,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"dev-vr-ar\": \"developer\","
+        },
+        {
+          "line": 139,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"develop\": \"developer\","
+        },
+        {
+          "line": 140,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"devto-articles\": \"developer\","
+        },
+        {
+          "line": 161,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"ecosyste-ms-react\": \"developer\","
+        },
+        {
+          "line": 166,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"elm-package-count\": \"developer\","
+        },
+        {
+          "line": 249,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-ada-repo-count\": \"developer\","
+        },
+        {
+          "line": 251,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-android-repo-count\": \"developer\","
+        },
+        {
+          "line": 252,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-apl-repo-count\": \"developer\","
+        },
+        {
+          "line": 253,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-apple-repo-count\": \"developer\","
+        },
+        {
+          "line": 254,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-autogen-stars\": \"developer\","
+        },
+        {
+          "line": 255,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-cobol-repo-count\": \"developer\","
+        },
+        {
+          "line": 256,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-cpp-repo-count\": \"developer\","
+        },
+        {
+          "line": 257,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-crewai-stars\": \"developer\","
+        },
+        {
+          "line": 258,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-crystal-repo-count\": \"developer\","
+        },
+        {
+          "line": 259,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-erlang-repo-count\": \"developer\","
+        },
+        {
+          "line": 260,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-forth-repo-count\": \"developer\","
+        },
+        {
+          "line": 261,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-fortran-repo-count\": \"developer\","
+        },
+        {
+          "line": 262,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-google-repo-count\": \"developer\","
+        },
+        {
+          "line": 263,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-groovy-repo-count\": \"developer\","
+        },
+        {
+          "line": 264,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-haskell-repo-count\": \"developer\","
+        },
+        {
+          "line": 265,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-hdl-repo-count\": \"developer\","
+        },
+        {
+          "line": 266,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-julia-repo-count\": \"developer\","
+        },
+        {
+          "line": 267,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-langchain-stars\": \"developer\","
+        },
+        {
+          "line": 268,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-linux-kernel-stars\": \"developer\","
+        },
+        {
+          "line": 269,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-lisp-repo-count\": \"developer\","
+        },
+        {
+          "line": 270,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-lua-repo-count\": \"developer\","
+        },
+        {
+          "line": 271,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-mcp-repo-count\": \"developer\","
+        },
+        {
+          "line": 272,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-microsoft-repo-count\": \"developer\","
+        },
+        {
+          "line": 273,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-nim-repo-count\": \"developer\","
+        },
+        {
+          "line": 274,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-ocaml-repo-count\": \"developer\","
+        },
+        {
+          "line": 275,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-open-silicon-repo-count\": \"developer\","
+        },
+        {
+          "line": 276,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-prolog-repo-count\": \"developer\","
+        },
+        {
+          "line": 277,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-recent-commits\": \"developer\","
+        },
+        {
+          "line": 278,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-riscv-repo-count\": \"developer\","
+        },
+        {
+          "line": 279,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-scheme-repo-count\": \"developer\","
+        },
+        {
+          "line": 280,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-scraping-repo-count\": \"developer\","
+        },
+        {
+          "line": 281,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-smalltalk-repo-count\": \"developer\","
+        },
+        {
+          "line": 282,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-solidity-repo-count\": \"developer\","
+        },
+        {
+          "line": 283,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-status-indicator\": \"developer\","
+        },
+        {
+          "line": 284,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-trending\": \"developer\","
+        },
+        {
+          "line": 285,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-vala-repo-count\": \"developer\","
+        },
+        {
+          "line": 286,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"github-zig-repo-count\": \"developer\","
+        },
+        {
+          "line": 291,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"go-module-publishes-24h\": \"developer\","
+        },
+        {
+          "line": 305,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"hex-phoenix-downloads\": \"developer\","
+        },
+        {
+          "line": 315,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"ietf-datatracker\": \"developer\","
+        },
+        {
+          "line": 321,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"interop-messaging\": \"developer\","
+        },
+        {
+          "line": 344,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"librariesio-sourcerank-react\": \"developer\","
+        },
+        {
+          "line": 350,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"maven-kotlin-artifact-count\": \"developer\","
+        },
+        {
+          "line": 351,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"maven-scala-artifact-count\": \"developer\","
+        },
+        {
+          "line": 393,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-downloads-react\": \"developer\","
+        },
+        {
+          "line": 395,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-packages\": \"developer\","
+        },
+        {
+          "line": 396,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-react-weekly-downloads\": \"developer\","
+        },
+        {
+          "line": 397,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-scraper-package-count\": \"developer\","
+        },
+        {
+          "line": 398,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-scraper-packages\": \"developer\","
+        },
+        {
+          "line": 399,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-search\": \"developer\","
+        },
+        {
+          "line": 400,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"npm-vue-weekly-downloads\": \"developer\","
+        },
+        {
+          "line": 403,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nuget-fsharp-package-count\": \"developer\","
+        },
+        {
+          "line": 404,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nuget-package-count\": \"developer\","
+        },
+        {
+          "line": 414,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"open-digger-openrank-vscode\": \"developer\","
+        },
+        {
+          "line": 417,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"open-source\": \"developer\","
+        },
+        {
+          "line": 418,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"open-source-packages\": \"developer\","
+        },
+        {
+          "line": 434,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"ossf-scorecard-linux\": \"developer\","
+        },
+        {
+          "line": 437,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"packagist-laravel-downloads\": \"developer\","
+        },
+        {
+          "line": 450,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"programming\": \"developer\","
+        },
+        {
+          "line": 458,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypi-activity\": \"developer\","
+        },
+        {
+          "line": 459,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypi-daily-requests\": \"developer\","
+        },
+        {
+          "line": 460,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypi-downloads-requests\": \"developer\","
+        },
+        {
+          "line": 461,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypi-packages\": \"developer\","
+        },
+        {
+          "line": 462,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypi-requests-releases\": \"developer\","
+        },
+        {
+          "line": 463,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pypistats-requests-downloads\": \"developer\","
+        },
+        {
+          "line": 475,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"rubygems-rails-downloads\": \"developer\","
+        },
+        {
+          "line": 526,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"theoretical-cs\": \"developer\","
+        },
+        {
+          "line": 580,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"web-apps\": \"developer\","
+        },
+        {
+          "line": 6,
+          "path": "config/theme_sectors.json",
+          "text": "\"construction\", \"crossref\", \"cryptocurrency\", \"demographics\", \"develop\","
+        },
+        {
+          "line": 13,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-develop.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 50,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"develop\": \"https://sector-develop.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 36,
+          "path": "config/sectors.json",
+          "text": "\"develop\": {"
+        }
+      ],
+      "sector": "develop"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 18,
+      "references": [
+        {
+          "line": 1,
+          "path": "workers/sector-education/src/index.js",
+          "text": "const SECTOR = \"education\";"
+        },
+        {
+          "line": 53,
+          "path": "workers/sector-education/src/index.js",
+          "text": "const eventSrc = result.sources[\"arxiv_education\"];"
+        },
+        {
+          "line": 63,
+          "path": "workers/sector-education/src/index.js",
+          "text": "const lastSeen = await env.SECTOR_KV.get(\"education_last_event\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-education/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"education_last_event\", String(event.id), { expirationTtl: 2592000 });"
+        },
+        {
+          "line": 84,
+          "path": "workers/sector-education/src/index.js",
+          "text": "arxiv_education: await fetchSafe(async () => {"
+        },
+        {
+          "line": 536,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "return { value: n, sources: { uis: { ok: n !== null } }, context: { scope: \"education_indicators\" } };"
+        },
+        {
+          "line": 1325,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "education: {"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 162,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"education\": \"demographics\","
+        },
+        {
+          "line": 7,
+          "path": "config/theme_sectors.json",
+          "text": "\"diseases\", \"earthquakes\", \"education\", \"electricity\", \"energy\","
+        },
+        {
+          "line": 5,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-education.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 61,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"education\": \"https://sector-education.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 97,
+          "path": "config/sectors.json",
+          "text": "\"education\": {"
+        },
+        {
+          "line": 100,
+          "path": "config/sectors.json",
+          "text": "\"event_source\": \"arxiv_education\","
+        },
+        {
+          "line": 103,
+          "path": "config/sectors.json",
+          "text": "\"arxiv_education\": \"const r = await fetch('http://export.arxiv.org/api/query?search_query=cat:cs.CY&sortBy=submittedDate&sortOrder=descending&max_results=1');\\n        if (!r.ok) throw new Error('status ' + r.status);\\n        const text = "
+        },
+        {
+          "line": 136,
+          "path": "config/.classify_prev.json",
+          "text": "\"education\": \"demographics\","
+        },
+        {
+          "line": 118,
+          "path": "config/active_sectors.json",
+          "text": "\"education\","
+        },
+        {
+          "line": 72,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"education\","
+        }
+      ],
+      "sector": "education"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 20,
+      "references": [
+        {
+          "line": 445,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "finance: {"
+        },
+        {
+          "line": 1747,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "\"institutional-finance\": {"
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-finance/src/index.js",
+          "text": "const SECTOR = \"finance\";"
+        },
+        {
+          "line": 60,
+          "path": "workers/sector-finance/src/index.js",
+          "text": "prevStr = await env.SECTOR_KV.get(\"finance_treasury_10y\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-finance/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"finance_treasury_10y\", String(metric), { expirationTtl: 3600 });"
+        },
+        {
+          "line": 7,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"x-guidance\": \"VolatiAI returns signals about 421 sectors (crypto, finance, weather, science, security) with an Ed25519 signature. Each result includes the payload, the signature, and the pubkey ID needed to verify it. To verify offline: fe"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 1466,
+          "path": "config/source_licenses.json",
+          "text": "\"institutional-finance\": {"
+        },
+        {
+          "line": 216,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"finance\": \"macro\","
+        },
+        {
+          "line": 320,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"institutional-finance\": \"crypto\","
+        },
+        {
+          "line": 8,
+          "path": "config/theme_sectors.json",
+          "text": "\"entertainment\", \"environment\", \"ev\", \"events\", \"fertilizer\", \"finance\","
+        },
+        {
+          "line": 23,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-finance.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 77,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"finance\": \"https://sector-finance.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 63,
+          "path": "config/sectors.json",
+          "text": "\"finance\": {"
+        },
+        {
+          "line": 183,
+          "path": "config/.classify_prev.json",
+          "text": "\"finance\": \"macro\","
+        },
+        {
+          "line": 275,
+          "path": "config/.classify_prev.json",
+          "text": "\"institutional-finance\": \"crypto\","
+        },
+        {
+          "line": 158,
+          "path": "config/active_sectors.json",
+          "text": "\"finance\","
+        },
+        {
+          "line": 244,
+          "path": "config/active_sectors.json",
+          "text": "\"institutional-finance\","
+        },
+        {
+          "line": 90,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"finance\","
+        },
+        {
+          "line": 117,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"institutional-finance\","
+        }
+      ],
+      "sector": "finance"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 3,
+      "references": [
+        {
+          "line": 2781,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "\"ofac-new-designations\": {"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 301,
+          "path": "config/active_sectors.json",
+          "text": "\"ofac-new-designations\","
+        }
+      ],
+      "sector": "ofac-new-designations"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 71,
+      "references": [
+        {
+          "line": 1308,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "security: {"
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-security/src/index.js",
+          "text": "const SECTOR = \"security\";"
+        },
+        {
+          "line": 63,
+          "path": "workers/sector-security/src/index.js",
+          "text": "const lastSeen = await env.SECTOR_KV.get(\"security_last_event\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-security/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"security_last_event\", String(event.id), { expirationTtl: 2592000 });"
+        },
+        {
+          "line": 3960,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "} from \"../../shared/security-policy.mjs\";"
+        },
+        {
+          "line": 1552,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "const r = await fetch(\"https://api.securityscorecards.dev/projects/github.com/torvalds/linux\","
+        },
+        {
+          "line": 5203,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "} from \"../../shared/security-policy.mjs\";"
+        },
+        {
+          "line": 7,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"x-guidance\": \"VolatiAI returns signals about 421 sectors (crypto, finance, weather, science, security) with an Ed25519 signature. Each result includes the payload, the signature, and the pubkey ID needed to verify it. To verify offline: fe"
+        },
+        {
+          "line": 70,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"security\": []"
+        },
+        {
+          "line": 176,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"security\": ["
+        },
+        {
+          "line": 186,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"description\": \"Monitor ongoing signals across 421 public data sources: crypto, security, markets, health, governance. Use when an agent needs to monitor changes, watch for crypto volatility shifts, detect sector events, or list recent moni"
+        },
+        {
+          "line": 212,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"description\": \"Security, Crypto, Environment, Tech, Markets, Health, Governance, or Other\""
+        },
+        {
+          "line": 653,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"securitySchemes\": {"
+        },
+        {
+          "line": 35,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "category: { type: \"string\", description: \"Security, Crypto, Environment, Tech, Markets, Health, Governance, or Other\" },"
+        },
+        {
+          "line": 174,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "[\"Security\", [\"nvd-\", \"cisa-\", \"phishunt\", \"tweetfeed\", \"cve-\", \"osv-\", \"cyber-\", \"security\"]],"
+        },
+        {
+          "line": 815,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "security_contact: \"https://christianscode1994.github.io/VolatiAI/.well-known/security.txt\","
+        },
+        {
+          "line": 2393,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "securitySchemes: {"
+        },
+        {
+          "line": 2400,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "security: [{ x402: [] }],"
+        },
+        {
+          "line": 12,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/.well-known/agent-card.json\": { ct: \"application/json\", etag: \"\\\"ce27752cdea31a17\\\"\", body: \"{\\n  \\\"name\\\": \\\"VolatiAI\\\",\\n  \\\"description\\\": \\\"Serverless, stateless AI/DePIN intelligence for autonomous agents.\\\",\\n  \\\"url\\\": \\\"https://vo"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 18,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/agents.json\": { ct: \"application/json\", etag: \"\\\"ce27752cdea31a17\\\"\", body: \"{\\n  \\\"name\\\": \\\"VolatiAI\\\",\\n  \\\"description\\\": \\\"Serverless, stateless AI/DePIN intelligence for autonomous agents.\\\",\\n  \\\"url\\\": \\\"https://volatiai-mcp.fouri"
+        },
+        {
+          "line": 19,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/.well-known/agents.json\": { ct: \"application/json\", etag: \"\\\"ce27752cdea31a17\\\"\", body: \"{\\n  \\\"name\\\": \\\"VolatiAI\\\",\\n  \\\"description\\\": \\\"Serverless, stateless AI/DePIN intelligence for autonomous agents.\\\",\\n  \\\"url\\\": \\\"https://volati"
+        },
+        {
+          "line": 114,
+          "path": "config/provenance.json",
+          "text": "\"url\": \"https://api.securityscorecards.dev/projects/github.com/torvalds/linux\","
+        },
+        {
+          "line": 5,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"abuse-ch-feodo\": \"security\","
+        },
+        {
+          "line": 76,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cisa-kev\": \"security\","
+        },
+        {
+          "line": 77,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cisa-kev-count\": \"security\","
+        },
+        {
+          "line": 78,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cisa-kev-total\": \"security\","
+        },
+        {
+          "line": 109,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"cve-feed\": \"security\","
+        },
+        {
+          "line": 116,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"dbcve-vulnerabilities\": \"security\","
+        },
+        {
+          "line": 176,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"epss-log4shell\": \"security\","
+        },
+        {
+          "line": 212,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"feodo-c2-count\": \"security\","
+        },
+        {
+          "line": 219,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"first-csirt-teams\": \"security\","
+        },
+        {
+          "line": 307,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"hibp-breach-catalog-size\": \"security\","
+        },
+        {
+          "line": 308,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"hibp-breach-range\": \"security\","
+        },
+        {
+          "line": 325,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"issued-live-certs-24h\": \"security\","
+        },
+        {
+          "line": 343,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"laws\": \"security\","
+        },
+        {
+          "line": 376,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nato-cyber-standards\": \"security\","
+        },
+        {
+          "line": 405,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nvd-cve-count\": \"security\","
+        },
+        {
+          "line": 406,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nvd-new-cves\": \"security\","
+        },
+        {
+          "line": 407,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"nvd-new-cves-count\": \"security\","
+        },
+        {
+          "line": 435,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"osv-lodash-vuln-count\": \"security\","
+        },
+        {
+          "line": 436,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"osv-vulnerabilities\": \"security\","
+        },
+        {
+          "line": 442,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"phishdestroy-active-domains\": \"security\","
+        },
+        {
+          "line": 443,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"phishunt-domains\": \"security\","
+        },
+        {
+          "line": 485,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"sec-aapl-filings-30d\": \"security\","
+        },
+        {
+          "line": 486,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"sec-aapl-filings-90d\": \"security\","
+        },
+        {
+          "line": 493,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"security\": \"security\","
+        },
+        {
+          "line": 13,
+          "path": "config/theme_sectors.json",
+          "text": "\"refugees\", \"religions\", \"research\", \"science\", \"security\", \"shopping\","
+        },
+        {
+          "line": 11,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-security.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 201,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"security\": \"https://sector-security.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 88,
+          "path": "config/sectors.json",
+          "text": "\"security\": {"
+        },
+        {
+          "line": 5,
+          "path": "config/.classify_prev.json",
+          "text": "\"abuse-ch-feodo\": \"security\","
+        },
+        {
+          "line": 63,
+          "path": "config/.classify_prev.json",
+          "text": "\"cisa-kev\": \"security\","
+        },
+        {
+          "line": 64,
+          "path": "config/.classify_prev.json",
+          "text": "\"cisa-kev-count\": \"security\","
+        },
+        {
+          "line": 65,
+          "path": "config/.classify_prev.json",
+          "text": "\"cisa-kev-total\": \"security\","
+        },
+        {
+          "line": 93,
+          "path": "config/.classify_prev.json",
+          "text": "\"cve-feed\": \"security\","
+        },
+        {
+          "line": 148,
+          "path": "config/.classify_prev.json",
+          "text": "\"epss-log4shell\": \"security\","
+        },
+        {
+          "line": 179,
+          "path": "config/.classify_prev.json",
+          "text": "\"feodo-c2-count\": \"security\","
+        },
+        {
+          "line": 265,
+          "path": "config/.classify_prev.json",
+          "text": "\"hibp-breach-catalog-size\": \"security\","
+        },
+        {
+          "line": 293,
+          "path": "config/.classify_prev.json",
+          "text": "\"laws\": \"security\","
+        },
+        {
+          "line": 338,
+          "path": "config/.classify_prev.json",
+          "text": "\"nvd-cve-count\": \"security\","
+        },
+        {
+          "line": 339,
+          "path": "config/.classify_prev.json",
+          "text": "\"nvd-new-cves\": \"security\","
+        },
+        {
+          "line": 340,
+          "path": "config/.classify_prev.json",
+          "text": "\"nvd-new-cves-count\": \"security\","
+        },
+        {
+          "line": 360,
+          "path": "config/.classify_prev.json",
+          "text": "\"osv-lodash-vuln-count\": \"security\","
+        },
+        {
+          "line": 361,
+          "path": "config/.classify_prev.json",
+          "text": "\"osv-vulnerabilities\": \"security\","
+        },
+        {
+          "line": 365,
+          "path": "config/.classify_prev.json",
+          "text": "\"phishunt-domains\": \"security\","
+        },
+        {
+          "line": 403,
+          "path": "config/.classify_prev.json",
+          "text": "\"sec-aapl-filings-30d\": \"security\","
+        },
+        {
+          "line": 404,
+          "path": "config/.classify_prev.json",
+          "text": "\"sec-aapl-filings-90d\": \"security\","
+        },
+        {
+          "line": 410,
+          "path": "config/.classify_prev.json",
+          "text": "\"security\": \"security\","
+        },
+        {
+          "line": 353,
+          "path": "config/active_sectors.json",
+          "text": "\"security\","
+        },
+        {
+          "line": 174,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"security\","
+        }
+      ],
+      "sector": "security"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 12,
+      "references": [
+        {
+          "line": 1367,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "vehicles: {"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-vehicles/src/index.js",
+          "text": "const SECTOR = \"vehicles\";"
+        },
+        {
+          "line": 63,
+          "path": "workers/sector-vehicles/src/index.js",
+          "text": "const lastSeen = await env.SECTOR_KV.get(\"vehicles_last_event\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-vehicles/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"vehicles_last_event\", String(event.id), { expirationTtl: 2592000 });"
+        },
+        {
+          "line": 570,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"vehicles\": \"transport\","
+        },
+        {
+          "line": 16,
+          "path": "config/theme_sectors.json",
+          "text": "\"tv\", \"unemployment\", \"universities\", \"utilities\", \"vehicles\", \"water\","
+        },
+        {
+          "line": 224,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"vehicles\": \"https://sector-vehicles.fourieranalys.workers.dev/signal\","
+        },
+        {
+          "line": 124,
+          "path": "config/sectors.json",
+          "text": "\"vehicles\": {"
+        },
+        {
+          "line": 468,
+          "path": "config/.classify_prev.json",
+          "text": "\"vehicles\": \"transport\","
+        },
+        {
+          "line": 395,
+          "path": "config/active_sectors.json",
+          "text": "\"vehicles\","
+        },
+        {
+          "line": 203,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"vehicles\","
+        }
+      ],
+      "sector": "vehicles"
+    },
+    {
+      "license_status": "unverified",
+      "reference_count": 51,
+      "references": [
+        {
+          "line": 1655,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "spaceweather: {"
+        },
+        {
+          "line": 1667,
+          "path": "workers/sector-sparse/src/index.js",
+          "text": "return { id: String(latest.issue_datetime || j.length), title: msg || \"NOAA space weather alert\" };"
+        },
+        {
+          "line": 494,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "weather: {"
+        },
+        {
+          "line": 2254,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "weather: {"
+        },
+        {
+          "line": 2363,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "\"aviation-weather\": {"
+        },
+        {
+          "line": 2368,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "const r = await fetch(\"https://aviationweather.gov/api/data/metar?bbox=35,-15,60,30&format=json\","
+        },
+        {
+          "line": 3236,
+          "path": "workers/sector-dense/src/index.js",
+          "text": "const r = await fetch(\"https://api.weather.gov/alerts/active/count\","
+        },
+        {
+          "line": 1,
+          "path": "workers/sector-weather/src/index.js",
+          "text": "const SECTOR = \"weather\";"
+        },
+        {
+          "line": 60,
+          "path": "workers/sector-weather/src/index.js",
+          "text": "prevStr = await env.SECTOR_KV.get(\"weather_temp_stockholm\");"
+        },
+        {
+          "line": 66,
+          "path": "workers/sector-weather/src/index.js",
+          "text": "await env.SECTOR_KV.put(\"weather_temp_stockholm\", String(metric), { expirationTtl: 3600 });"
+        },
+        {
+          "line": 785,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "\"noaa-spaceweather-alerts\": {"
+        },
+        {
+          "line": 1840,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "\"pocketworld-space-weather\": {"
+        },
+        {
+          "line": 1845,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "const r = await fetch(\"https://pocketworld.org/api/space-weather\","
+        },
+        {
+          "line": 2561,
+          "path": "workers/sector-slow/src/index.js",
+          "text": "const r = await fetch(\"https://api.weather.gov/alerts/active?severity=Severe\","
+        },
+        {
+          "line": 7,
+          "path": "workers/volatiai-mcp/openapi.json",
+          "text": "\"x-guidance\": \"VolatiAI returns signals about 421 sectors (crypto, finance, weather, science, security) with an Ed25519 signature. Each result includes the payload, the signature, and the pubkey ID needed to verify it. To verify offline: fe"
+        },
+        {
+          "line": 176,
+          "path": "workers/volatiai-mcp/src/index.js",
+          "text": "[\"Environment\", [\"uk-carbon\", \"energinet\", \"nws-\", \"usgs-\", \"noaa-\", \"gdacs\", \"nasa-eonet\", \"nature-\", \"obis-\", \"climate-\", \"weather\", \"wttr-\", \"7timer-\"]],"
+        },
+        {
+          "line": 14,
+          "path": "workers/volatiai-mcp/src/discovery-manifests.js",
+          "text": "\"/schema/sectors.json\": { ct: \"application/json\", etag: \"\\\"be7d79a246b1ae2f\\\"\", body: \"{\\n  \\\"schemaVersion\\\": \\\"1.0\\\",\\n  \\\"asOf\\\": \\\"2026-12-24T09:54:39.894Z\\\",\\n  \\\"source\\\": \\\"config/active_sectors.json\\\",\\n  \\\"count\\\": 421,\\n  \\\"descri"
+        },
+        {
+          "line": 243,
+          "path": "config/source_licenses.json",
+          "text": "\"noaa-spaceweather-alerts\": {"
+        },
+        {
+          "line": 514,
+          "path": "config/source_licenses.json",
+          "text": "\"pocketworld-space-weather\": {"
+        },
+        {
+          "line": 1418,
+          "path": "config/source_licenses.json",
+          "text": "\"aviation-weather\": {"
+        },
+        {
+          "line": 1421,
+          "path": "config/source_licenses.json",
+          "text": "\"attribution\": \"aviationweather.gov\","
+        },
+        {
+          "line": 1499,
+          "path": "config/source_licenses.json",
+          "text": "\"attribution\": \"api.weather.gov\","
+        },
+        {
+          "line": 202,
+          "path": "config/provenance.json",
+          "text": "\"pocketworld-space-weather\": {"
+        },
+        {
+          "line": 204,
+          "path": "config/provenance.json",
+          "text": "\"url\": \"https://pocketworld.org/api/space-weather\","
+        },
+        {
+          "line": 28,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"aviation-weather\": \"transport\","
+        },
+        {
+          "line": 391,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"noaa-spaceweather-alerts\": \"environment\","
+        },
+        {
+          "line": 444,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"pocketworld-space-weather\": \"environment\","
+        },
+        {
+          "line": 504,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"spaceweather\": \"environment\","
+        },
+        {
+          "line": 579,
+          "path": "config/sector_categories_ollama.json",
+          "text": "\"weather\": \"environment\","
+        },
+        {
+          "line": 61,
+          "path": "config/planned_sectors.json",
+          "text": "\"spaceweather\","
+        },
+        {
+          "line": 14,
+          "path": "config/theme_sectors.json",
+          "text": "\"simulations\", \"smr\", \"space\", \"spaceweather\", \"statistics\", \"stocks\","
+        },
+        {
+          "line": 17,
+          "path": "config/theme_sectors.json",
+          "text": "\"weather\", \"wikipedia\""
+        },
+        {
+          "line": 38,
+          "path": "config/sectors.js",
+          "text": "\"https://sector-weather.fourieranalys.workers.dev\","
+        },
+        {
+          "line": 158,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"noaa-spaceweather-alerts\": \"https://sector-slow.fourieranalys.workers.dev/noaa-spaceweather-alerts/signal\","
+        },
+        {
+          "line": 184,
+          "path": "config/notifier_endpoints.json",
+          "text": "\"pocketworld-space-weather\": \"https://sector-slow.fourieranalys.workers.dev/pocketworld-space-weather/signal\","
+        },
+        {
+          "line": 80,
+          "path": "config/graph.json",
+          "text": "\"noaa-spaceweather-alerts\","
+        },
+        {
+          "line": 98,
+          "path": "config/graph.json",
+          "text": "\"pocketworld-space-weather\","
+        },
+        {
+          "line": 20,
+          "path": "config/sectors.json",
+          "text": "\"weather\": {"
+        },
+        {
+          "line": 24,
+          "path": "config/.classify_prev.json",
+          "text": "\"aviation-weather\": \"transport\","
+        },
+        {
+          "line": 325,
+          "path": "config/.classify_prev.json",
+          "text": "\"noaa-spaceweather-alerts\": \"environment\","
+        },
+        {
+          "line": 366,
+          "path": "config/.classify_prev.json",
+          "text": "\"pocketworld-space-weather\": \"environment\","
+        },
+        {
+          "line": 419,
+          "path": "config/.classify_prev.json",
+          "text": "\"spaceweather\": \"environment\","
+        },
+        {
+          "line": 474,
+          "path": "config/.classify_prev.json",
+          "text": "\"weather\": \"environment\","
+        },
+        {
+          "line": 18,
+          "path": "config/active_sectors.json",
+          "text": "\"aviation-weather\","
+        },
+        {
+          "line": 282,
+          "path": "config/active_sectors.json",
+          "text": "\"noaa-spaceweather-alerts\","
+        },
+        {
+          "line": 322,
+          "path": "config/active_sectors.json",
+          "text": "\"pocketworld-space-weather\","
+        },
+        {
+          "line": 400,
+          "path": "config/active_sectors.json",
+          "text": "\"weather\","
+        },
+        {
+          "line": 19,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"aviation-weather\","
+        },
+        {
+          "line": 140,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"noaa-spaceweather-alerts\","
+        },
+        {
+          "line": 160,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"pocketworld-space-weather\","
+        },
+        {
+          "line": 205,
+          "path": "config/v6/trusted_baseline.json",
+          "text": "\"weather\","
+        }
+      ],
+      "sector": "weather"
+    }
+  ],
+  "version": 1
+}

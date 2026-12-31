@@ -3696,6 +3696,13 @@ async function runSectorForCron(sectorName, collector, env) {
   } else {
     valueChanged = Math.abs(current - todayEntry.v) / Math.abs(todayEntry.v) > threshold;
   }
+  // NEW: time-based cooldown — caps write rate when value changes
+  // continuously (e.g. BTC). Uses history's last entry timestamp,
+  // no new KV key. Defense-in-depth on top of the value gate.
+  const __lastWrite = history.length > 0 ? history[history.length - 1].t : 0;
+  const __cooldownMs = Number((env && env.RATE_LIMIT_COOLDOWN_MS) || 600000);
+  const __withinCooldown = __lastWrite > 0 && (Date.now() - __lastWrite) < __cooldownMs;
+  if (__withinCooldown) { valueChanged = false; }
   if (!valueChanged) {
     if (envelope.has_signal) {
       try {
@@ -5037,7 +5044,7 @@ const __volatiaiWorker = {
           valueChanged = Math.abs(current - todayEntry.v) / Math.abs(todayEntry.v) > threshold;
         }
         if (!valueChanged) {
-          envelope.context = { ...envelope.context, kv_put_skipped: "unchanged_today" };
+          envelope.context = { ...envelope.context, kv_put_skipped: __withinCooldown ? "cooldown" : "unchanged_today" };
         } else {
           history = history.filter(h => new Date(h.t).toISOString().slice(0, 10) !== today);
           history.push({ t: Date.now(), v: current });
