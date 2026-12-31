@@ -37,7 +37,12 @@ def verify_deployment(
     if not isinstance(deployments, list) or not deployments:
         return blocked("No deployment records")
 
-    active = deployments[0]
+    # Select newest deployment by created_on when present;
+    # fall back to index 0 for API responses without the field.
+    active = max(
+        deployments,
+        key=lambda d: d.get("created_on", "") if isinstance(d, dict) else "",
+    )
 
     if not isinstance(active, dict):
         return blocked("Malformed active deployment")
