@@ -355,12 +355,83 @@ def gate_approval(manifest):
     )
 
 def gate_deployment():
-    record(
-        "G08_DEPLOYMENT_ATTESTATION",
-        "BLOCKED",
-        "No authenticated Cloudflare deployment "
-        "and version binding supplied",
-    )
+    import json as _json
+    import os as _os
+    import subprocess as _subprocess
+
+    required = [
+        "CLOUDFLARE_API_TOKEN",
+        "CLOUDFLARE_ACCOUNT_ID",
+        "VOLATIAI_WORKER_NAME",
+        "VOLATIAI_EXPECTED_DEPLOYMENT_ID",
+        "VOLATIAI_EXPECTED_VERSION_ID",
+    ]
+    missing = [n for n in required if not _os.environ.get(n)]
+
+    if missing:
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "BLOCKED",
+            {
+                "reason": "Missing deployment credentials",
+                "missing": missing,
+            },
+        )
+        return
+
+    try:
+        result = _subprocess.run(
+            ["python3", "scripts/verify_cloudflare_deployment_v11.py"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+    except (_os.error if False else Exception) as exc:
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "BLOCKED",
+            f"Verifier invocation failed: {exc}",
+        )
+        return
+
+    if result.returncode != 0 and not result.stdout.strip():
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "BLOCKED",
+            {
+                "reason": "Verifier exited nonzero with no output",
+                "exitCode": result.returncode,
+                "stderr": result.stderr[-500:],
+            },
+        )
+        return
+
+    try:
+        payload = _json.loads(result.stdout)
+    except _json.JSONDecodeError:
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "BLOCKED",
+            {
+                "reason": "Verifier output not valid JSON",
+                "stdoutHead": result.stdout[:500],
+            },
+        )
+        return
+
+    if payload.get("verified") is True and payload.get("status") == "PASS":
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "PASS",
+            payload,
+        )
+    else:
+        record(
+            "G08_DEPLOYMENT_ATTESTATION",
+            "BLOCKED",
+            payload,
+        )
 
 def gate_runtime():
     record(
