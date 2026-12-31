@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from unified_release_gate_v10 import source_manifest
+from release_authority_v109 import source_manifest
 
 
 def generate(worker_name: str) -> None:

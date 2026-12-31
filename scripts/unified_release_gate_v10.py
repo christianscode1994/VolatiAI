@@ -510,7 +510,8 @@ def gate_runtime():
         )
         return
 
-    manifest = source_manifest()
+    from release_authority_v109 import source_manifest as _canonical_manifest
+    manifest = _canonical_manifest()
     expected_digest = manifest["sourceDigest"]
     served_digest = payload.get("sourceDigest")
 
