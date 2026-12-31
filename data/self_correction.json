@@ -1,12 +1,5 @@
 {
-  "raise_thresholds": [
-    {
-      "sector": "eu-open-data",
-      "reason": "signal rate 71% (17/24)",
-      "current_pct": 0.1,
-      "suggested_pct": 0.15
-    }
-  ],
+  "raise_thresholds": [],
   "remove_sector": [
     {
       "sector": "13f-holdings",
@@ -184,6 +177,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "eu-open-data",
+      "reason": "conf=0 in 8/24 runs (33%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "eurostat-hicp",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -309,6 +307,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -365,7 +368,7 @@
     },
     {
       "sector": "radio-stations",
-      "reason": "conf=0 in 22/24 runs (92%)",
+      "reason": "conf=0 in 21/24 runs (88%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -375,11 +378,6 @@
     },
     {
       "sector": "scaling-l2",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "science-news",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -504,7 +502,7 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
+      "sector": "science-news",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -544,12 +542,16 @@
       "reason": "spam (100%) but no config found in workers"
     },
     {
+      "sector": "dex-uniswap-volume",
+      "reason": "spam (50%) but no config found in workers"
+    },
+    {
       "sector": "ecosyste-ms-react",
       "reason": "spam (100%) but no config found in workers"
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -589,7 +591,7 @@
     },
     {
       "sector": "kraken-eth-usd",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "kraken-link-usd",
@@ -613,7 +615,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -625,19 +627,19 @@
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (79%) but no config found in workers"
+      "reason": "spam (83%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "pypi-downloads-requests",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (67%) but no config found in workers"
     },
     {
       "sector": "ripe-atlas-public",
@@ -658,6 +660,10 @@
     {
       "sector": "tweetfeed-c2",
       "reason": "spam (96%) but no config found in workers"
+    },
+    {
+      "sector": "usgs-earthquake-count",
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "whiskyhunter-lot-count",
@@ -870,6 +876,11 @@
       "avg_conf": 1.0
     },
     {
+      "sector": "security",
+      "runs": 24,
+      "avg_conf": 1.0
+    },
+    {
       "sector": "spaceflight-news-count",
       "runs": 24,
       "avg_conf": 1.0
@@ -901,11 +912,6 @@
     },
     {
       "sector": "usgs-elevated-volcanoes",
-      "runs": 24,
-      "avg_conf": 1.0
-    },
-    {
-      "sector": "vehicles",
       "runs": 24,
       "avg_conf": 1.0
     },
