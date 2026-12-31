@@ -5,6 +5,7 @@ const WINDOW_DAYS_DEFAULT = 7;
 
 import { coherenceScore, detrendedCoherence, detrendedResiduals, pearson, correlationPValue, correlationWarning, buildClaimGraph, arbitrate } from "./arbitration.js";
 import { updateRegime, readRegime } from './regime.js';
+import { BUILD_INFO } from "./build-info.js";
 
 const DASHBOARD_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><title>VolatiAI · sector-slow</title>
@@ -5211,6 +5212,19 @@ import {
 
 export default {
   async fetch(request, env, ctx) {
+    // Gap A: serve the source digest that was deployed. Lets the release gate
+    // verify deployed bytes match approved source. No KV, no auth, no side effects.
+    if (new URL(request.url).pathname === "/.well-known/volatiai-build.json") {
+      return new Response(
+        JSON.stringify(BUILD_INFO, null, 2),
+        {
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "public, max-age=60",
+          },
+        },
+      );
+    }
     const policy = classifyRequest(
       request,
       env,

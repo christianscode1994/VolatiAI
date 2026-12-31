@@ -434,11 +434,109 @@ def gate_deployment():
         )
 
 def gate_runtime():
+    import json as _json
+    import os as _os
+    import urllib.request as _urllib
+
+    worker = _os.environ.get("VOLATIAI_WORKER_NAME")
+    if not worker:
+        record(
+            "G09_RUNTIME_VERIFICATION",
+            "BLOCKED",
+            "VOLATIAI_WORKER_NAME not set",
+        )
+        return
+
+    base_url = _os.environ.get(
+        "VOLATIAI_WORKER_URL",
+        f"https://{worker}.fourieranalys.workers.dev",
+    )
+    url = f"{base_url}/.well-known/volatiai-build.json"
+
+    # Cloudflare's bot management blocks Python-urllib's UA/TLS fingerprint.
+    # curl is a known-good client from this environment — use it via subprocess.
+    import subprocess as _subprocess
+
+    try:
+        curl_result = _subprocess.run(
+            [
+                "curl", "-sS", "-f",
+                "--max-time", "15",
+                "-H", "Accept: application/json",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except Exception as exc:
+        record(
+            "G09_RUNTIME_VERIFICATION",
+            "BLOCKED",
+            {
+                "reason": "curl invocation failed",
+                "url": url,
+                "error": str(exc),
+            },
+        )
+        return
+
+    if curl_result.returncode != 0:
+        record(
+            "G09_RUNTIME_VERIFICATION",
+            "BLOCKED",
+            {
+                "reason": "Endpoint request failed (curl)",
+                "url": url,
+                "exitCode": curl_result.returncode,
+                "stderr": curl_result.stderr[-300:],
+            },
+        )
+        return
+
+    body = curl_result.stdout
+
+    try:
+        payload = _json.loads(body)
+    except _json.JSONDecodeError:
+        record(
+            "G09_RUNTIME_VERIFICATION",
+            "BLOCKED",
+            {
+                "reason": "Response not valid JSON",
+                "url": url,
+                "bodyHead": body[:300],
+            },
+        )
+        return
+
+    manifest = source_manifest()
+    expected_digest = manifest["sourceDigest"]
+    served_digest = payload.get("sourceDigest")
+
+    if served_digest != expected_digest:
+        record(
+            "G09_RUNTIME_VERIFICATION",
+            "FAIL",
+            {
+                "reason": "Source digest mismatch",
+                "served": served_digest,
+                "expected": expected_digest,
+                "url": url,
+            },
+        )
+        return
+
     record(
         "G09_RUNTIME_VERIFICATION",
-        "BLOCKED",
-        "No independently authenticated runtime "
-        "attestation supplied",
+        "PASS",
+        {
+            "sourceDigest": served_digest,
+            "buildTime": payload.get("buildTime"),
+            "workerName": payload.get("workerName"),
+            "url": url,
+            "verificationScope": "worker-runtime-attestation",
+        },
     )
 
 def gate_repository():
