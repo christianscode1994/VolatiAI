@@ -12,6 +12,8 @@ test $(grep -c 'function bhAdjust\|function checkContradiction\|function compute
 
 echo "→ Deploy"
 cd workers/sector-slow
+echo "→ Generating build-info.js..."
+python3 scripts/generate-build-info.py
 npx wrangler deploy
 
 echo "→ Verify production"
