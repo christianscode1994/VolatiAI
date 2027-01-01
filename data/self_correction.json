@@ -2,6 +2,11 @@
   "raise_thresholds": [],
   "remove_sector": [
     {
+      "sector": "13f-holdings",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "agent-census",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -112,6 +117,11 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "data-validity",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "defi-dex-volume",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -168,7 +178,7 @@
     },
     {
       "sector": "eu-open-data",
-      "reason": "conf=0 in 8/24 runs (33%)",
+      "reason": "conf=0 in 9/24 runs (38%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -218,6 +228,11 @@
     },
     {
       "sector": "frankfurter-fx",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "government-data",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -287,11 +302,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-eonet",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -309,6 +319,11 @@
     {
       "sector": "npm-search",
       "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nport-filings",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -443,7 +458,7 @@
     },
     {
       "sector": "web-apps",
-      "reason": "conf=0 in 22/24 runs (92%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -462,11 +477,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "13f-holdings",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "bgp-prefixes",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -477,28 +487,18 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "data-validity",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "government-data",
+      "sector": "librariesio-sourcerank-react",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "librariesio-sourcerank-react",
+      "sector": "nasa-eonet",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "nasa-neo",
       "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "nport-filings",
-      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -551,7 +551,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (54%) but no config found in workers"
+      "reason": "spam (50%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -591,7 +591,7 @@
     },
     {
       "sector": "kraken-eth-usd",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "kraken-link-usd",
@@ -627,7 +627,7 @@
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
@@ -667,7 +667,7 @@
     },
     {
       "sector": "whiskyhunter-lot-count",
-      "reason": "spam (75%) but no config found in workers"
+      "reason": "spam (79%) but no config found in workers"
     },
     {
       "sector": "worldbank-se-gdp",
@@ -898,7 +898,7 @@
     {
       "sector": "treasuries-gov",
       "runs": 24,
-      "avg_conf": 0.96
+      "avg_conf": 0.92
     },
     {
       "sector": "usgs-earthquakes",
