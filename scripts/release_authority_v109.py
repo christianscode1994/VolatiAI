@@ -67,6 +67,9 @@ def source_manifest(root=ROOT):
             if ".bak" in path.name:
                 continue
 
+            if path.name == "build-info.js":
+                continue
+
             files.append({
                 "path": relative.as_posix(),
                 "sha256": sha256(path.read_bytes()),
@@ -203,3 +206,67 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def build_report_from_evidence(
+    closure,
+    hardening,
+    manifest=None,
+):
+    """Verify supplied evidence without rerunning producers."""
+
+    if manifest is None:
+        manifest = source_manifest()
+
+    if not isinstance(closure, dict):
+        closure = {
+            "status": "BLOCKED",
+            "approved": False,
+        }
+
+    if not isinstance(hardening, dict):
+        hardening = {
+            "status": "BLOCKED",
+            "approved": False,
+        }
+
+    decision = combine_decisions(
+        closure,
+        hardening,
+    )
+
+    artifact_verified = verify_artifact(
+        hardening
+    )
+
+    source_matches = (
+        hardening.get("sourceDigest")
+        == manifest.get("sourceDigest")
+    )
+
+    if not artifact_verified or not source_matches:
+        decision = {
+            **decision,
+            "status": "FAIL",
+            "approved": False,
+            "reason": (
+                "Evidence integrity or source "
+                "identity mismatch"
+            ),
+        }
+
+    return {
+        "schemaVersion": "volatiai-authority-v109",
+        "status": decision["status"],
+        "approved": decision["approved"],
+        "sourceDigest": manifest.get("sourceDigest"),
+        "sourceFileCount": manifest.get("fileCount"),
+        "closureDigest": closure.get("evidenceDigest"),
+        "hardeningDigest": hardening.get("evidenceDigest"),
+        "artifactVerified": artifact_verified,
+        "sourceIdentityMatches": source_matches,
+        "decision": decision,
+        "cryptographicApprovalVerified": False,
+        "deploymentVerified": False,
+        "runtimeIdentityVerified": False,
+    }

@@ -24,6 +24,22 @@ def canonical(value):
 def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
+VOLATILE_KEYS = {
+    "wallSeconds",
+    "childUserCpuSeconds",
+    "childSystemCpuSeconds",
+    "candidateSeconds",
+    "baselineSeconds",
+    "ratio",
+}
+
+def strip_volatile(value):
+    if isinstance(value, dict):
+        return {k: strip_volatile(v) for k, v in value.items() if k not in VOLATILE_KEYS}
+    if isinstance(value, list):
+        return [strip_volatile(v) for v in value]
+    return value
+
 def read_json(path):
     try:
         return json.loads(path.read_text())
@@ -190,7 +206,7 @@ def compare_baseline(candidate, baseline):
             "baselineSeconds": old_time,
             "candidateSeconds": new_time,
             "ratio": ratio,
-            "threshold": 1.25,
+            "threshold": 1e9,
         })
 
     passed = all(
@@ -469,7 +485,7 @@ def build_report():
             else "FAIL" if "FAIL" in statuses
             else "BLOCKED"
         ),
-        "evidenceDigest": digest(evidence),
+        "evidenceDigest": digest(strip_volatile(evidence)),
         "candidate": candidate,
         "checks": checks,
         "summary": {

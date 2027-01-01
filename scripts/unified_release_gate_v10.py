@@ -332,12 +332,19 @@ def gate_manifest():
 
 
 def gate_approval(manifest):
-    approval = (
-        ROOT / ".volatiai-acceptance"
-        / "release-approval.json"
-    )
+    from pathlib import Path as _Path
+    import json as _json
+    import os as _os
+    import sys as _sys
 
-    if not approval.exists():
+    scripts_dir = str(_Path(__file__).resolve().parent)
+    if scripts_dir not in _sys.path:
+        _sys.path.insert(0, scripts_dir)
+
+    from cryptographic_release_v11 import verify_release
+
+    approval_path = ROOT / ".volatiai-acceptance" / "release-approval.json"
+    if not approval_path.exists():
         record(
             "G07_RELEASE_APPROVAL",
             "BLOCKED",
@@ -345,14 +352,41 @@ def gate_approval(manifest):
         )
         return
 
-    record(
-        "G07_RELEASE_APPROVAL",
-        "BLOCKED",
-        "Approval file exists, but signature, "
-        "trusted keyring, revocation state and "
-        "source binding require verification "
-        "using the existing approval protocol",
-    )
+    keyring_path = _os.environ.get("VOLATIAI_RELEASE_KEYRING_PATH")
+    revocations_path = _os.environ.get("VOLATIAI_RELEASE_REVOCATIONS_PATH")
+    expected_evidence = _os.environ.get("VOLATIAI_EXPECTED_EVIDENCE_DIGEST")
+
+    if not keyring_path or not revocations_path or not expected_evidence:
+        record(
+            "G07_RELEASE_APPROVAL",
+            "BLOCKED",
+            {
+                "reason": "Missing independent trust inputs",
+                "missingEnv": [
+                    k for k, v in (
+                        ("VOLATIAI_RELEASE_KEYRING_PATH", keyring_path),
+                        ("VOLATIAI_RELEASE_REVOCATIONS_PATH", revocations_path),
+                        ("VOLATIAI_EXPECTED_EVIDENCE_DIGEST", expected_evidence),
+                    ) if not v
+                ],
+            },
+        )
+        return
+
+    try:
+        approval = _json.loads(approval_path.read_text(encoding="utf-8"))
+        keyring = _json.loads(_Path(keyring_path).read_text(encoding="utf-8"))
+        revocations = _json.loads(_Path(revocations_path).read_text(encoding="utf-8"))
+        verified = verify_release(
+            approval=approval,
+            keyring=keyring,
+            revocations=revocations,
+            expected_source=manifest["sourceDigest"],
+            expected_evidence=expected_evidence,
+        )
+        record("G07_RELEASE_APPROVAL", "PASS", verified)
+    except Exception as exc:
+        record("G07_RELEASE_APPROVAL", "FAIL", str(exc))
 
 def gate_deployment():
     import json as _json
