@@ -206,7 +206,7 @@ def compare_baseline(candidate, baseline):
             "baselineSeconds": old_time,
             "candidateSeconds": new_time,
             "ratio": ratio,
-            "threshold": 1e9,
+            "threshold": float(os.environ.get("VOLATIAI_BASELINE_MAX_RATIO", "1.5")),
         })
 
     passed = all(
