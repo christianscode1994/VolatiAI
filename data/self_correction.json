@@ -2,11 +2,6 @@
   "raise_thresholds": [],
   "remove_sector": [
     {
-      "sector": "13f-holdings",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "agent-census",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -114,11 +109,6 @@
     {
       "sector": "currency-ex",
       "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
-      "sector": "data-validity",
-      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -232,11 +222,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "government-data",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "grid-demand",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -307,11 +292,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nasa-neo",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "natural-disasters",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -332,11 +312,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "nport-filings",
-      "reason": "conf=0 in 23/24 runs (96%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "nvd-new-cves",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -352,11 +327,6 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "policy-rates",
-      "reason": "conf=0 in 24/24 runs (100%)",
-      "action": "Remove from active_sectors.json or fix source"
-    },
-    {
       "sector": "protocols-tvl",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
@@ -368,7 +338,7 @@
     },
     {
       "sector": "radio-stations",
-      "reason": "conf=0 in 21/24 runs (88%)",
+      "reason": "conf=0 in 20/24 runs (83%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -378,6 +348,11 @@
     },
     {
       "sector": "scaling-l2",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "science-news",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -478,12 +453,17 @@
     },
     {
       "sector": "xbrl-frames",
-      "reason": "conf=0 in 24/24 runs (100%)",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
       "sector": "yc-companies",
       "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "13f-holdings",
+      "reason": "conf=0 in 23/24 runs (96%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
@@ -497,12 +477,32 @@
       "action": "Remove from active_sectors.json or fix source"
     },
     {
+      "sector": "data-validity",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "government-data",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
       "sector": "librariesio-sourcerank-react",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
     {
-      "sector": "science-news",
+      "sector": "nasa-neo",
+      "reason": "conf=0 in 24/24 runs (100%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "nport-filings",
+      "reason": "conf=0 in 23/24 runs (96%)",
+      "action": "Remove from active_sectors.json or fix source"
+    },
+    {
+      "sector": "policy-rates",
       "reason": "conf=0 in 24/24 runs (100%)",
       "action": "Remove from active_sectors.json or fix source"
     },
@@ -551,7 +551,7 @@
     },
     {
       "sector": "espn-nba-score-count",
-      "reason": "spam (58%) but no config found in workers"
+      "reason": "spam (54%) but no config found in workers"
     },
     {
       "sector": "frankfurter-eurusd",
@@ -615,7 +615,7 @@
     },
     {
       "sector": "npm-downloads-react",
-      "reason": "spam (67%) but no config found in workers"
+      "reason": "spam (62%) but no config found in workers"
     },
     {
       "sector": "nvd-new-cves-count",
@@ -627,11 +627,11 @@
     },
     {
       "sector": "phishunt-domains",
-      "reason": "spam (62%) but no config found in workers"
+      "reason": "spam (58%) but no config found in workers"
     },
     {
       "sector": "pocketworld-space-weather",
-      "reason": "spam (83%) but no config found in workers"
+      "reason": "spam (88%) but no config found in workers"
     },
     {
       "sector": "pypi-daily-requests",
@@ -667,7 +667,7 @@
     },
     {
       "sector": "whiskyhunter-lot-count",
-      "reason": "spam (71%) but no config found in workers"
+      "reason": "spam (75%) but no config found in workers"
     },
     {
       "sector": "worldbank-se-gdp",
@@ -723,7 +723,7 @@
     {
       "sector": "datacite-dois",
       "runs": 24,
-      "avg_conf": 0.96
+      "avg_conf": 0.92
     },
     {
       "sector": "dbnomics-us-debt",
@@ -818,7 +818,7 @@
     {
       "sector": "gleif-leis",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "hn-tech-sentiment",
@@ -898,7 +898,7 @@
     {
       "sector": "treasuries-gov",
       "runs": 24,
-      "avg_conf": 1.0
+      "avg_conf": 0.96
     },
     {
       "sector": "usgs-earthquakes",
